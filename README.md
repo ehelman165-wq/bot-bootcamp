@@ -6,7 +6,7 @@ The game is `index.html` plus the `ai-or-real/` folder, which Game 5 uses. It ne
 ## The 5 games
 | # | Game | What the player does | AI idea it teaches |
 |---|------|---------------------|--------------------|
-| 1 | Teach Bobo | **Level 1:** label 6 monsters against a 5-second timer. **Level 2:** pick just 4 training examples from 10, then watch Bobo sit an exam of 8 monsters, half of them "tricky". Colour-biased picks score about 4–6 of 8. Including counter-examples scores 8 of 8. | Training data and bias |
+| 1 | Teach Bobo | **Level 1:** a visual key shows "horns = Grumpy, no horns = Friendly". Label 6 monsters against a 5-second timer. **Level 2:** pick 2 monsters from the Grumpy column and 2 from the Friendly column to teach Bobo. Bobo notices colour first. A live **"What Bobo will learn"** box turns red, amber or green as you pick: red if colour separates the groups, green if both sides share the same colours, so only the horns differ. Then Bobo sits an 8-monster exam with tricky monsters, and a "Why?" card explains the result. | Training data and bias |
 | 2 | AI or Not? | 10 everyday gadgets from a pool of 24, including tricky ones like a barcode scanner or a fraud alert. The mix of answers changes every game. The timer shrinks from 6 s to under 3 s, and streaks multiply points (x1.5, then x2). | What counts as AI |
 | 3 | Catch the Fib | 8 chatbot answers, including common myths such as "we only use 10% of our brains". The number of fibs varies (3–5), with a 12-second answer timer. A meter always shows Bobo as 94–99% confident, even when wrong. | AI hallucination |
 | 4 | Cookie Quest | Design a lava maze on a 7×7 board, with up to 14 lava squares. A live preview shows the route length, the difficulty, and "If Bobo learns it: X points · If not: Y". Points = 20 + 4 × (route − 12) + 2 × lava, or 10 + lava if Bobo fails. Bobo has a limited training budget. In testing, routes up to 24 steps were always learned, while the longest mazes (26–28 steps) were learned only about half the time, so going for maximum points is a real gamble. | Reinforcement learning |
@@ -43,7 +43,7 @@ These are real AI techniques: Game 1 trains a small Naive Bayes classifier on th
 - **Name filter:** nicknames with common rude words (English and BM) become "Trainer ###".
 - **Removing a name:** in the Firebase console, open Realtime Database → Data → `lb` → today's date, then delete the entry.
 - **Free plan limits:** up to 100 devices connected at once, which is plenty for a booth.
-- The standalone Real or AI? page (`/ai-or-real/`) still keeps its own on-device leaderboard.
+- The standalone Real or AI? page (`/ai-or-real/`) has its own shared live board, "Top photo detectives today", stored under `/dash/YYYY-MM-DD/` with the same protections (score 0–10000).
 
 ## Booth tips
 - Play it in a browser on a tablet or laptop. Tap ⛶ on the title screen for fullscreen.

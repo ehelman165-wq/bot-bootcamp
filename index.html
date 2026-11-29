@@ -184,6 +184,25 @@ ul.clean{list-style:none;margin:0;padding:0}
 .memrow svg{animation:enter var(--t-med) var(--ease) both}
 .spinner{width:56px;height:56px;border-radius:50%;border:5px solid var(--primary-soft);border-top-color:var(--primary);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.key{display:flex;gap:8px;flex-wrap:wrap}
+.key.big{justify-content:center;gap:12px;margin-top:16px}
+.key.big span{font-size:1.05rem;padding:4px 16px 4px 6px}
+.key span{display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 4px;border-radius:999px;background:#F6F7FC;border:1px solid var(--border);font-weight:600;font-size:.92rem}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.pcol{padding:14px;border-radius:var(--r-lg);border:2px solid}
+.pcol.g{background:#FFF1F2;border-color:#FECDD3}
+.pcol.f{background:#F0FDF4;border-color:#BBF7D0}
+.pcol-h{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:10px;font-size:.95rem}
+.pcnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--fg-2)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pick .cn{font-size:.82rem;font-weight:700;color:var(--fg-2)}
+.pcol .pick{background:#fff}
+.pv{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:16px;border-radius:var(--r-lg);border:2px solid var(--border);background:#F6F7FC;transition:background .2s,border-color .2s}
+.pv .tile{width:44px;height:44px;flex-shrink:0;--tbg:#fff;--tint:var(--fg-2)}
+.pv p:last-child{font-weight:600;margin-top:2px}
+.pv[data-s="1"]{background:#FEF2F2;border-color:#FCA5A5}.pv[data-s="1"] .tile{--tint:var(--danger)}
+.pv[data-s="2"]{background:#FFFBEB;border-color:#FCD34D}.pv[data-s="2"] .tile{--tint:var(--warn)}
+.pv[data-s="3"]{background:#F0FDF4;border-color:#86EFAC}.pv[data-s="3"] .tile{--tint:var(--success)}
 .exam{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
 .pool{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
 .pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:var(--r-lg);background:#F6F7FC;border:2px solid var(--border);cursor:pointer;font:inherit;color:inherit;transition:border-color var(--t-fast),background var(--t-fast),transform var(--t-fast)}
@@ -285,6 +304,7 @@ ul.clean{list-style:none;margin:0;padding:0}
   .brand .wm,.bar-c .t,.back .lbl,.hide-sm{display:none}
   .exam{grid-template-columns:repeat(2,1fr)}
   .pool{grid-template-columns:repeat(3,1fr)}
+  .pcols{grid-template-columns:1fr}
   .wrap{padding:20px 14px 40px}
   .choice{min-width:0;flex:1}
 }
@@ -338,8 +358,14 @@ const TX = {
   conf:["Bobo's confidence: {p}%","Keyakinan Bobo: {p}%"],
   r1L1:["Level 1 of 2","Tahap 1 daripada 2"], r1L2:["Level 2 of 2","Tahap 2 daripada 2"],
   r1Fast:["Label each monster before the timer runs out. Faster answers earn more.","Labelkan setiap raksasa sebelum masa tamat. Lebih pantas, lebih mata."],
-  r1Pick:["Now pick 4 examples to teach me. I notice colour first, then horns. Choose carefully: the exam has tricky monsters.","Sekarang pilih 4 contoh untuk ajar saya. Saya perasan warna dahulu, kemudian tanduk. Pilih dengan teliti: peperiksaan ada raksasa yang mengelirukan."],
-  r1Picked:["{n} of 4 picked","{n} daripada 4 dipilih"],
+  r1Pick:["Now pick my lessons: 2 grumpy and 2 friendly monsters. Careful, I notice colour first! Help me learn that horns are what really matter.","Sekarang pilih pelajaran saya: 2 raksasa garang dan 2 mesra. Hati-hati, saya perasan warna dahulu! Bantu saya belajar bahawa tanduk yang sebenarnya penting."],
+  colG:["pick 2","pilih 2"], colF:["pick 2","pilih 2"],
+  hasHorns:["horns","ada tanduk"], noHorns:["no horns","tiada tanduk"],
+  pvHead:["What Bobo will learn","Apa yang Bobo akan belajar"],
+  pv0:["Pick 2 from each side. This box will tell you what I'm about to learn.","Pilih 2 dari setiap sisi. Kotak ini akan beritahu apa yang saya akan belajar."],
+  pvBad:["Uh oh! Your grumpy and friendly picks are different colours, so I'll think colour decides. Try giving both sides the same colours.","Alamak! Pilihan garang dan mesra anda berlainan warna, jadi saya akan fikir warna yang menentukan. Cuba beri kedua-dua sisi warna yang sama."],
+  pvMix:["Getting closer. Some colours appear on only one side, so colour might still fool me. Match the colours on both sides.","Semakin hampir. Sesetengah warna hanya ada di satu sisi, jadi warna mungkin masih menipu saya. Padankan warna di kedua-dua sisi."],
+  pvGood:["Perfect! Both sides have the same colours, so colour can't be the rule. The only difference left is horns, and that's what I'll learn.","Sempurna! Kedua-dua sisi ada warna yang sama, jadi warna bukan peraturannya. Satu-satunya beza ialah tanduk, dan itulah yang saya akan belajar."],
   r1Train:["Train Bobo","Latih Bobo"],
   r1Good:["Great choice of data. I got {n} of 8 right, even the tricky ones.","Pilihan data yang bagus. Saya dapat {n} daripada 8 betul, termasuk yang mengelirukan."],
   r1Bad:["I got {n} of 8. I think I learned the wrong pattern, maybe from colour. More varied examples would help.","Saya dapat {n} daripada 8. Saya rasa saya belajar pola yang salah, mungkin daripada warna. Contoh yang lebih pelbagai akan membantu."],
@@ -419,10 +445,10 @@ const TX = {
 
 const ROUNDS = [
   { icon:"ml", tint:"#4F46E5", tbg:"#EEF2FF", title:["Teach Bobo","Ajar Bobo"],
-    how:[["Level 1: tap Friendly or Grumpy for each monster. Grumpy monsters have horns.","Tahap 1: ketik Mesra atau Garang untuk setiap raksasa. Raksasa garang ada tanduk."],["Level 2: pick 4 labelled monsters to teach Bobo.","Tahap 2: pilih 4 raksasa berlabel untuk mengajar Bobo."],["Watch Bobo's exam. Good examples make a smart robot.","Lihat peperiksaan Bobo. Contoh yang baik menghasilkan robot yang pintar."]],
+    how:[["Level 1: label 6 monsters quickly. Horns = Grumpy. No horns = Friendly.","Tahap 1: labelkan 6 raksasa dengan pantas. Ada tanduk = Garang. Tiada tanduk = Mesra."],["Level 2: pick 2 grumpy and 2 friendly monsters to teach Bobo. The \"What Bobo will learn\" box shows if your choice is good.","Tahap 2: pilih 2 raksasa garang dan 2 mesra untuk mengajar Bobo. Kotak \"Apa yang Bobo akan belajar\" menunjukkan sama ada pilihan anda bagus."],["Bobo sits an exam with tricky monsters. Good lessons mean a high score.","Bobo ambil peperiksaan dengan raksasa yang mengelirukan. Pelajaran yang baik bermaksud markah tinggi."]],
     real:["Spam filters, face unlock and photo apps all learn from labelled examples, just like Bobo.","Penapis spam, buka kunci muka dan aplikasi foto semuanya belajar daripada contoh berlabel, sama seperti Bobo."],
     blurb:["Label data fast, then pick the examples that teach a robot best.","Labelkan data dengan pantas, kemudian pilih contoh terbaik untuk ajar robot."], tag:["Machine learning","Pembelajaran mesin"], mins:2,
-    mission:["Two levels. First, label monsters against the clock. Then choose just 4 examples to train me, and watch my exam. Pick badly and I'll learn the wrong pattern.","Dua tahap. Mula-mula, labelkan raksasa sebelum masa tamat. Kemudian pilih hanya 4 contoh untuk melatih saya, dan lihat peperiksaan saya. Pilih dengan salah dan saya akan belajar pola yang salah."],
+    mission:["I want to learn which monsters are grumpy. The real rule is simple: grumpy monsters have horns. But I'm a robot, so I only learn from the examples you show me, and I notice colour first. Teach me well!","Saya mahu belajar raksasa mana yang garang. Peraturan sebenar mudah: raksasa garang ada tanduk. Tapi saya robot, jadi saya hanya belajar daripada contoh yang anda tunjuk, dan saya perasan warna dahulu. Ajar saya dengan baik!"],
     term:["Training data and bias","Data latihan dan bias"],
     lesson:["Nobody programmed the rule \"horns mean grumpy\". Bobo worked it out from the examples you chose. That's machine learning. But if every grumpy example happens to be pink, Bobo may decide pink means grumpy. That's bias, and it's why engineers collect varied, carefully labelled data.","Tiada siapa mengaturcara peraturan \"bertanduk bermaksud garang\". Bobo menyimpulkannya daripada contoh yang anda pilih. Itulah pembelajaran mesin. Tetapi jika setiap contoh garang kebetulan berwarna merah jambu, Bobo mungkin fikir merah jambu bermaksud garang. Itulah bias, dan sebab itu jurutera mengumpul data yang pelbagai dan dilabel dengan teliti."],
     recap:["AI learns from examples, and biased examples teach the wrong thing","AI belajar daripada contoh, dan contoh yang berat sebelah mengajar perkara salah"] },
@@ -870,9 +896,9 @@ function round1(){
   const pool = shuffle([mon(0,true),mon(0,true),mon(3,true),mon(3,true),mon(1,true),mon(1,false),mon(1,false),mon(2,false),mon(2,false),mon(0,false)]);
   const exam = shuffle([...[mon(0,true),mon(3,true),mon(1,false),mon(2,false)].map(m=>(m.tr=0,m)), ...[mon(1,true),mon(2,true),mon(0,false),mon(3,false)].map(m=>(m.tr=1,m))]);
   const id = screen("r1", header("game",0)+`<main class="wrap"><div class="card enter">
-    <div class="ghead"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="counter" id="lvl">${t("r1L1")}</span><span class="counter" id="cnt">${fmt(t("r1Of"),{k:1})}</span></div><span class="hint" id="hint">${I("bulb")}${t("r1Hint")}</span></div>
+    <div class="ghead"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="counter" id="lvl">${t("r1L1")}</span><span class="counter" id="cnt">${fmt(t("r1Of"),{k:1})}</span></div></div>
     <div class="say">${mascot("normal",56)}<div class="bubble" id="say">${t("r1Teach")} ${t("r1Fast")}</div></div>
-    <div id="stage"><div class="stage"><div class="montile" id="mon">${monster(L1[0],170)}</div></div>
+    <div class="key big" id="key"><span>${monster({color:0,horns:true,eyes:2,spots:false},52)}<b>${t("grumpy")}</b>&nbsp;=&nbsp;${t("hasHorns")}</span><span>${monster({color:1,horns:false,eyes:2,spots:false},52)}<b>${t("friendly")}</b>&nbsp;=&nbsp;${t("noHorns")}</span></div><div id="stage"><div class="stage"><div class="montile" id="mon">${monster(L1[0],170)}</div></div>
       <div class="tbar"><div id="tf"></div></div>
       <div class="btnrow center" style="margin-top:18px"><button class="btn lg success choice" id="bF">${I("smile")}${t("friendly")}</button><button class="btn lg danger choice" id="bG">${I("frown")}${t("grumpy")}</button></div>
       <div class="fb" id="fb" role="status"></div></div>
@@ -896,22 +922,37 @@ function round1(){
   $("#bF").onclick=()=>label(0); $("#bG").onclick=()=>label(1);
   later(showL1,300);
 
-  /* ---- level 2: choose 4 training examples ---- */
+  /* ---- level 2: choose 2 grumpy + 2 friendly lessons ---- */
   function level2(){
-    $("#lvl").textContent=t("r1L2"); $("#hint").style.display="none";
+    $("#lvl").textContent=t("r1L2"); $("#key").style.display="none"; $("#cnt").style.display="none";
     say(t("r1Pick"),"think");
-    const sel=new Set();
-    $("#stage").innerHTML=`<div class="ghead" style="margin:18px 0 10px"><span class="counter" id="pk">${fmt(t("r1Picked"),{n:0})}</span></div>
-      <div class="pool">${pool.map((m,i)=>`<button class="pick" data-p="${i}" aria-pressed="false"><span class="tick">${I("check")}</span>${monster(m,82)}<span class="lab ${m.horns?"g":"f"}">${m.horns?t("grumpy"):t("friendly")}</span></button>`).join("")}</div>
-      <div class="btnrow center" style="margin-top:20px"><button class="btn lg" id="tr" disabled>${I("play")}${t("r1Train")}</button></div>`;
-    $("#cnt").style.display="none";
-    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
-      const i=+b.dataset.p;
-      if(sel.has(i)) sel.delete(i); else { if(sel.size>=4) return; sel.add(i); }
-      sfx.blip(); b.setAttribute("aria-pressed",String(sel.has(i)));
-      $("#pk").textContent=fmt(t("r1Picked"),{n:sel.size}); $("#tr").disabled=sel.size!==4;
+    // colours: pink 0, blue 1, green 2, orange 3. Best lessons use the SAME colours on both sides.
+    const G=shuffle([mon(0,true),mon(0,true),mon(3,true),mon(1,true)]), F=shuffle([mon(1,false),mon(1,false),mon(2,false),mon(0,false)]);
+    const sel={g:[],f:[]}, arr={g:G,f:F};
+    const cname=c=>{ const n=TX.colours[LI()][c]; return n.charAt(0).toUpperCase()+n.slice(1); };
+    const col=side=>`<div class="pcol ${side}"><p class="pcol-h"><span class="lab ${side}">${side==="g"?t("grumpy"):t("friendly")}</span>${t(side==="g"?"colG":"colF")} <span class="pcnt" id="pc${side}">0/2</span></p>
+      <div class="pgrid">${arr[side].map((m,i)=>`<button class="pick" data-side="${side}" data-p="${i}" aria-pressed="false" aria-label="${side==="g"?t("grumpy"):t("friendly")}, ${cname(m.color)}"><span class="tick">${I("check")}</span>${monster(m,76)}<span class="cn">${cname(m.color)}</span></button>`).join("")}</div></div>`;
+    $("#stage").innerHTML=`<div class="pcols">${col("g")}${col("f")}</div>
+      <div class="pv" id="pv" data-s="0" role="status" aria-live="polite"><span class="tile">${I("bulb")}</span><div><p class="eyebrow">${t("pvHead")}</p><p id="pvt">${t("pv0")}</p></div></div>
+      <div class="btnrow center" style="margin-top:18px"><button class="btn lg" id="tr" disabled>${I("play")}${t("r1Train")}</button></div>`;
+    const upd=()=>{
+      const gC=new Set(sel.g.map(i=>G[i].color)), fC=new Set(sel.f.map(i=>F[i].color));
+      let st=0, txt=t("pv0");
+      if(gC.size && fC.size){
+        const sh=[...gC].filter(c=>fC.has(c)).length, full=sel.g.length===2&&sel.f.length===2;
+        if(full && sh===gC.size && sh===fC.size){ st=3; txt=t("pvGood"); } else if(sh===0){ st=1; txt=t("pvBad"); } else { st=2; txt=t("pvMix"); }
+      }
+      const pv=$("#pv"); if(pv.dataset.s!==String(st)){ pv.dataset.s=st; $("#pvt").textContent=txt; }
+      $("#pcg").textContent=sel.g.length+"/2"; $("#pcf").textContent=sel.f.length+"/2";
+      $("#tr").disabled=!(sel.g.length===2 && sel.f.length===2);
+      document.querySelectorAll("[data-side]").forEach(b=>b.setAttribute("aria-pressed",String(sel[b.dataset.side].includes(+b.dataset.p))));
+    };
+    document.querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{
+      const sd=b.dataset.side, i=+b.dataset.p, list=sel[sd], at=list.indexOf(i);
+      if(at>=0) list.splice(at,1); else { if(list.length>=2) list.shift(); list.push(i); }   // a full side swaps out its oldest pick
+      sfx.blip(); upd();
     });
-    $("#tr").onclick=()=>runExam([...sel].map(i=>({m:pool[i],y:pool[i].horns?1:0})));
+    $("#tr").onclick=()=>runExam([...sel.g.map(i=>({m:G[i],y:1})), ...sel.f.map(i=>({m:F[i],y:0}))]);
   }
   async function runExam(data){
     $("#stage").innerHTML=`<div class="stage"><div class="spinner" role="status" aria-label="${t("r1Learning")}"></div><p class="muted" style="font-weight:600">${t("r1Learning")}</p></div>`;

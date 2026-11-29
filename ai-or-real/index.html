@@ -91,6 +91,10 @@ input.name:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229
 .tips{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .tips li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#F6F7FC;border:1px solid var(--border);font-weight:600;font-size:.95rem}
 .tips li span{flex-shrink:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--rose-soft);color:var(--rose);font-weight:800;font-size:.85rem}
+.netpill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:#E8EBF5;color:var(--fg-2);font-size:.78rem;font-weight:700}
+.netpill i{width:8px;height:8px;border-radius:50%;background:#94A3B8}
+.netpill.on{background:var(--success-soft);color:#14532D}
+.netpill.on i{background:var(--success);box-shadow:0 0 0 3px rgba(21,128,61,.2)}
 .lb{margin-top:18px;padding:16px;border-radius:18px;background:#F6F7FC;border:1px solid var(--border)}
 .lb ol{margin:8px 0 0;padding:0;list-style:none}
 .lb li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--border);font-weight:600}
@@ -144,7 +148,9 @@ input.name:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229
 const CONFIG = {
   forksPerRun: 10,
   lives: 3,
-  idleSeconds: 60
+  idleSeconds: 60,
+  // Shared live leaderboard (Firebase Realtime Database URL). Leave "" to keep scores on this device only.
+  firebaseDb: "https://bot-bootcamp-default-rtdb.asia-southeast1.firebasedatabase.app"
 };
 /* ============================================================= */
 
@@ -504,6 +510,7 @@ const TX = {
   cont:["Continue","Teruskan"],
   top:["Top photo detectives today","Detektif foto terbaik hari ini"],
   none:["No scores yet.","Belum ada markah."],
+  live:["Live · shared","Langsung · dikongsi"], local:["This device only","Peranti ini sahaja"],
   credits:["Photo credits","Kredit gambar"],
   back:["Back","Kembali"],
   other:["Open Bot Bootcamp","Buka Bot Bootcamp"],
@@ -792,8 +799,38 @@ function show(html){ const o=$("#ov"); o.innerHTML=html; o.classList.remove("hid
 function hide(){ $("#ov").classList.add("hide"); }
 const LBK="dash_lb_v1";
 const lbAll=()=>{ try{return JSON.parse(localStorage.getItem(LBK))||[]}catch(e){return[]} };
-const lbToday=()=>{ const d=new Date().toDateString(); return lbAll().filter(e=>e.d===d).sort((a,b)=>b.s-a.s); };
-function lbHTML(n,hi){ const r=lbToday().slice(0,n); return `<div class="lb"><b>${t("top")}</b>${r.length?`<ol>${r.map((e,i)=>`<li class="${e.ts===hi?"me":""}"><span class="rk">${i+1}</span><span class="n">${esc(e.n)}</span><span class="s">${e.s}</span></li>`).join("")}</ol>`:`<p class="muted" style="margin-top:6px">${t("none")}</p>`}</div>`; }
+const lbLocal=()=>{ const d=new Date().toDateString(); return lbAll().filter(e=>e.d===d).sort((a,b)=>b.s-a.s); };
+const lbToday=()=> NET.on && NET.rows ? NET.rows : lbLocal();
+/* ---- shared online leaderboard: Firebase Realtime Database over REST (path /dash/YYYY-MM-DD) ---- */
+const DB=(CONFIG.firebaseDb||"").trim().replace(/\/+$/,"");
+const dayKey=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const NET={on:false,rows:null,es:null,day:""};
+async function netFetch(){
+  if(!DB||MISSION) return;
+  try{ const r=await fetch(`${DB}/dash/${dayKey()}.json?orderBy=${encodeURIComponent('"s"')}&limitToLast=25`,{cache:"no-store"}); if(!r.ok) throw 0;
+    const j=(await r.json())||{}; NET.rows=Object.values(j).filter(e=>e&&typeof e.s==="number"&&typeof e.n==="string").sort((a,b)=>b.s-a.s); NET.on=true;
+  }catch(e){ NET.on=false; }
+  refreshBoards();
+}
+let netT=null; const netSoon=()=>{ clearTimeout(netT); netT=setTimeout(netFetch,400); };
+function netListen(){
+  if(!DB||MISSION||!window.EventSource) return;
+  const day=dayKey(); if(NET.es&&NET.day===day&&NET.es.readyState!==2) return;
+  try{ NET.es&&NET.es.close(); }catch(e){}
+  NET.day=day; const es=new EventSource(`${DB}/dash/${day}.json`);
+  ["put","patch"].forEach(ev=>es.addEventListener(ev,netSoon)); es.onerror=()=>{ if(es.readyState===2){ NET.on=false; refreshBoards(); } };
+  NET.es=es;
+}
+function netSave(e){
+  if(!DB||MISSION) return;
+  const id=e.ts.toString(36)+Math.random().toString(36).slice(2,8);
+  fetch(`${DB}/dash/${dayKey()}/${id}.json`,{method:"PUT",body:JSON.stringify({n:e.n,s:e.s,ts:e.ts})}).then(r=>{ if(r.ok) netSoon(); }).catch(()=>{});
+}
+function refreshBoards(){ document.querySelectorAll(".lb[data-n]").forEach(el=>{ el.outerHTML=lbHTML(+el.dataset.n,+el.dataset.hi||0); }); }
+if(DB&&!MISSION){ netListen(); netFetch(); setInterval(()=>{ netListen(); if(!NET.on) netFetch(); },30000); }
+const BAD=/(fuck|fuk|fck|shit|bitch|bastard|asshole|cunt|nigg|porn|pussy|babi|bangang|bangsat|celaka|pukimak|puki|kimak|lancau|pantat|butoh|haramjadah|sundal|keparat|bodoh)/i;
+const cleanName=v=>BAD.test(v.replace(/[^a-z]/gi,""))?"":v;
+function lbHTML(n,hi){ const r=lbToday().slice(0,n); return `<div class="lb" data-n="${n}" data-hi="${hi||0}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${t("top")}</b>${DB?`<span class="netpill ${NET.on?"on":""}"><i></i>${NET.on?t("live"):t("local")}</span>`:""}</div>${r.length?`<ol>${r.map((e,i)=>`<li class="${e.ts===hi?"me":""}"><span class="rk">${i+1}</span><span class="n">${esc(e.n)}</span><span class="s">${e.s}</span></li>`).join("")}</ol>`:`<p class="muted" style="margin-top:6px">${t("none")}</p>`}</div>`; }
 
 function showTitle(){
   clearTimers(); state="title"; fork=null; speed=0; particles=[]; setLane(0); bobo.classList.add("stop"); face("happy");
@@ -808,13 +845,13 @@ function showTitle(){
     <div class="field"><label for="nm">${t("nameL")}</label><input class="name" id="nm" maxlength="14" placeholder="${t("namePh")}" autocomplete="off"></div>
     <div class="btnrow"><button class="btn lg accent" id="go">${I("play")}${t("start")}</button></div>
     ${lbHTML(5)}
-    <div class="links"><span></span><span><a class="linkish" href="../index.html">${t("other")}</a> <button class="linkish" id="cr">${t("credits")}</button> <button class="linkish" id="rs">${t("reset")}</button></span></div>
+    <div class="links"><span></span><span><a class="linkish" href="../index.html">${t("other")}</a> <button class="linkish" id="cr">${t("credits")}</button>${DB?"":` <button class="linkish" id="rs">${t("reset")}</button>`}</span></div>
   </div>`);
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ LANG=b.dataset.l; localStorage.setItem("bb_lang",LANG); showTitle(); });
   $("#fs").onclick=()=>{ const d=document.documentElement; if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d); else document.exitFullscreen(); };
   $("#cr").onclick=showCredits;
-  $("#rs").onclick=()=>{ if(confirm(t("resetQ"))){ const d=new Date().toDateString(); localStorage.setItem(LBK,JSON.stringify(lbAll().filter(x=>x.d!==d))); showTitle(); } };
-  const go=()=>{ G.name=$("#nm").value.trim().slice(0,14)||`${t("player")} ${100+rnd(900)}`; sfx.go(); startGame(); };
+  if($("#rs")) $("#rs").onclick=()=>{ if(confirm(t("resetQ"))){ const d=new Date().toDateString(); localStorage.setItem(LBK,JSON.stringify(lbAll().filter(x=>x.d!==d))); showTitle(); } };
+  const go=()=>{ G.name=cleanName($("#nm").value.trim().slice(0,14))||`${t("player")} ${100+rnd(900)}`; sfx.go(); startGame(); };
   $("#go").onclick=go; $("#nm").onkeydown=e=>{ if(e.key==="Enter") go(); };
 }
 function howHTML(){ return `<div class="how"><div><span class="tile">${I("swipe")}</span>${t("h1")}</div><div><span class="tile">${I("camera")}</span>${t("h2")}</div><div><span class="tile">${I("heart")}</span>${t("h3")}</div></div>`; }
@@ -843,7 +880,7 @@ async function startGame(){
 function endGame(){
   state="over"; speed=0; bobo.classList.add("stop"); $("#prompt").classList.remove("on"); $("#combo").innerHTML=""; $("#timer").style.opacity=0;
   const m=G.queue.length; let rk=RANKS[0]; RANKS.forEach(r=>{ if(G.correct>=r[0]*(m/10)) rk=r; });
-  const ts=Date.now(); if(!MISSION) lbAdd({n:G.name,s:G.score,d:new Date().toDateString(),ts});
+  const ts=Date.now(); if(!MISSION){ const e={n:G.name,s:G.score,d:new Date().toDateString(),ts}; lbAdd(e); netSave(e); }
   if(G.lives>0) face("happy"); else face("sad");
   show(`<div class="card">
     <p class="eyebrow">${G.lives>0?t("finished"):t("over")}</p>
