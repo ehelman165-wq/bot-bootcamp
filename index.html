@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f1535">
+<title>BOT BOOTCAMP · Train Your AI!</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<style>
+:root{--bg1:#0f1535;--bg2:#2a1b5c;--y:#FFD23F;--p:#FF5DA2;--c:#3DDCFF;--g:#4ADE80;--r:#FF6B6B;--ink:#fff;--navy:#1b2340}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Segoe UI Rounded","Segoe UI",ui-rounded,system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 15% 10%,#3b2a8a 0,transparent 40%),radial-gradient(circle at 90% 90%,#123e7a 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;overflow-x:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 80%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 10% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 50%,#fff 50%,transparent 51%);
+  background-size:400px 400px;animation:twinkle 6s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+#app{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 14px 28px;max-width:1000px;margin:0 auto;position:relative}
+h1,h2,h3{margin:0}
+.btn{font:inherit;font-weight:900;font-size:clamp(1.05rem,2.4vw,1.4rem);padding:.75em 1.3em;border:none;border-radius:20px;cursor:pointer;color:#1b1b3a;background:var(--y);
+  box-shadow:0 6px 0 #c99a00,0 10px 22px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s,opacity .2s;letter-spacing:.3px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a00}
+.btn.big{font-size:clamp(1.2rem,3vw,1.7rem);padding:.8em 1.2em;min-width:min(42vw,260px)}
+.btn.huge{font-size:clamp(1.6rem,4.5vw,2.4rem);padding:.6em 2em}
+.btn.pink{background:var(--p);color:#fff;box-shadow:0 6px 0 #b8336f,0 10px 22px rgba(0,0,0,.35)}
+.btn.pink:active{box-shadow:0 2px 0 #b8336f}
+.btn.green{background:var(--g);box-shadow:0 6px 0 #239a4f,0 10px 22px rgba(0,0,0,.35)}
+.btn.green:active{box-shadow:0 2px 0 #239a4f}
+.btn.cyan{background:var(--c);box-shadow:0 6px 0 #1594b3,0 10px 22px rgba(0,0,0,.35)}
+.btn.cyan:active{box-shadow:0 2px 0 #1594b3}
+.btn.gray{background:#c9d1ee;box-shadow:0 6px 0 #8790b5,0 10px 22px rgba(0,0,0,.35)}
+.btn.gray:active{box-shadow:0 2px 0 #8790b5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-size:1rem;padding:.5em 1em}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btnrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.card{width:100%;background:rgba(24,31,72,.82);border:3px solid rgba(255,255,255,.12);border-radius:28px;padding:clamp(14px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.row{display:flex;align-items:center;gap:14px}
+.bubble{background:#fff;color:var(--navy);border-radius:22px;padding:12px 18px;font-weight:800;font-size:clamp(1rem,2.4vw,1.3rem);position:relative;line-height:1.35;flex:1}
+.bubble::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid #fff;border-left:0}
+.bobo{animation:bob 2.4s ease-in-out infinite;flex-shrink:0;overflow:visible}
+.bobo .ant{animation:blink 1.2s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes blink{50%{fill:#FF5DA2}}
+.pop{animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.icon{font-size:1.5rem;background:rgba(255,255,255,.12);border:none;border-radius:14px;width:52px;height:52px;cursor:pointer;color:#fff}
+.dots{display:flex;gap:8px}
+.dots span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:rgba(255,255,255,.08);opacity:.45;border:3px solid transparent}
+.dots span.done{opacity:1;background:rgba(74,222,128,.25)}
+.dots span.now{opacity:1;border-color:var(--y);background:rgba(255,210,63,.2);animation:bob 1.6s infinite}
+.score{font-weight:900;font-size:1.4rem;background:rgba(255,210,63,.18);padding:8px 16px;border-radius:16px;color:var(--y)}
+.floatpts{position:absolute;font-weight:900;font-size:2.2rem;color:var(--y);text-shadow:0 3px 0 #8a5a00;pointer-events:none;z-index:50;transform:translateX(-50%);animation:floatup 1s ease-out forwards}
+@keyframes floatup{to{transform:translate(-50%,-80px);opacity:0}}
+.chip{display:inline-block;background:var(--p);color:#fff;font-weight:900;padding:6px 14px;border-radius:999px;letter-spacing:2px;font-size:.95rem}
+.muted{opacity:.75}
+/* title */
+.title-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%;margin-top:10px}
+.langs{align-self:flex-end;display:flex;gap:6px}
+.langs button{font:inherit;font-weight:900;border:none;border-radius:12px;padding:8px 14px;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+.langs button.on{background:var(--y);color:#1b1b3a}
+.logo{font-size:clamp(3rem,11vw,6.5rem);font-weight:900;line-height:.95;letter-spacing:2px}
+.logo span{display:inline-block;animation:bounce 1.8s ease-in-out infinite;background:linear-gradient(180deg,#fff 20%,var(--y));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #b8336f)}
+.logo .b2 span{background:linear-gradient(180deg,#fff 10%,var(--c));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 5px 0 #1d4fa8)}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+.tagline{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;color:var(--y)}
+.hero{display:flex;align-items:center;gap:12px;justify-content:center}
+.hero .bubble{flex:0 1 auto}
+.lb{width:min(100%,520px);background:rgba(0,0,0,.25);border-radius:20px;padding:12px 16px;text-align:left}
+.lb h3{font-size:1.15rem;margin-bottom:6px}
+.lb ol{margin:0;padding:0;list-style:none}
+.lb li{display:flex;justify-content:space-between;padding:6px 8px;border-radius:10px;font-weight:800;font-size:1.05rem}
+.lb li:nth-child(1){color:var(--y)}
+.lb li.me{background:rgba(255,93,162,.35);animation:pop .5s}
+.foot{font-size:.95rem;opacity:.7;margin-top:6px}
+.linkish{background:none;border:none;color:#fff;opacity:.4;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
+/* name */
+input.name{font:inherit;font-size:clamp(1.4rem,4vw,2rem);font-weight:900;text-align:center;padding:12px 18px;border-radius:18px;border:4px solid var(--c);width:min(100%,420px);background:#fff;color:var(--navy);outline:none}
+.avatars{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.avatars button{font-size:2.2rem;width:68px;height:68px;border-radius:18px;border:4px solid transparent;background:rgba(255,255,255,.1);cursor:pointer}
+.avatars button.on{border-color:var(--y);background:rgba(255,210,63,.25);transform:scale(1.08)}
+/* intro */
+.intro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro .bigicon{font-size:clamp(4rem,12vw,6rem);line-height:1}
+.intro h2{font-size:clamp(2rem,6vw,3.2rem)}
+/* lesson */
+.lesson .pts{font-size:clamp(2.4rem,7vw,4rem);font-weight:900;color:var(--y);text-align:center;text-shadow:0 4px 0 #8a5a00}
+.byte{margin-top:16px;background:linear-gradient(135deg,rgba(61,220,255,.18),rgba(255,93,162,.18));border:3px dashed rgba(255,255,255,.35);border-radius:22px;padding:16px 20px}
+.byte .lbl{font-weight:900;color:var(--c);letter-spacing:2px;font-size:.95rem}
+.byte h3{font-size:clamp(1.4rem,3.6vw,2rem);margin:4px 0 6px;color:var(--y)}
+.byte p{margin:0;font-size:clamp(1.05rem,2.5vw,1.3rem);line-height:1.45;font-weight:700}
+/* round 1 */
+.hint{text-align:center;margin:10px 0 0;font-weight:800;color:var(--y);font-size:clamp(1rem,2.4vw,1.25rem)}
+.stage{display:flex;flex-direction:column;align-items:center;margin-top:6px;min-height:210px;justify-content:center}
+.count{font-weight:900;opacity:.8;font-size:1.1rem}
+.mem{margin-top:16px;background:rgba(0,0,0,.25);border-radius:18px;padding:10px 14px}
+.memlbl{font-weight:900;font-size:.9rem;opacity:.75;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.memrow{display:flex;align-items:center;gap:4px;min-height:52px;flex-wrap:wrap}
+.memrow .tag{font-size:1.6rem;width:40px}
+.memrow svg{animation:pop .35s}
+.thinking{font-size:5rem;animation:spin 1.2s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.exam{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.ecard{background:rgba(255,255,255,.08);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;position:relative;border:3px solid transparent;transition:border-color .2s}
+.ecard.now{border-color:var(--y)}
+.ecard.ok{border-color:var(--g)}
+.ecard.no{border-color:var(--r)}
+.ecard .guess{font-weight:900;font-size:1.05rem;min-height:1.6em}
+.ecard .mark{position:absolute;top:-10px;right:-8px;font-size:1.8rem}
+.sum{text-align:center;font-weight:900;margin-top:12px;font-size:1.1rem;color:var(--c)}
+/* round 2 */
+.qhead{text-align:center;font-weight:900;font-size:clamp(1.2rem,3vw,1.6rem)}
+.item{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px;min-height:190px;justify-content:center}
+.item .emoji{font-size:clamp(5rem,15vw,8rem);line-height:1.1}
+.item .iname{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:900;text-align:center}
+.tbar{height:14px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;max-width:520px;margin:0 auto}
+.tbar div{height:100%;width:100%;background:linear-gradient(90deg,var(--r),var(--y),var(--g))}
+.fb{min-height:66px;margin-top:14px;border-radius:16px;padding:10px 16px;font-weight:800;font-size:clamp(1rem,2.4vw,1.25rem);text-align:center;opacity:0;transition:opacity .2s}
+.fb.show{opacity:1}
+.fb.ok{background:rgba(74,222,128,.22)}
+.fb.no{background:rgba(255,107,107,.25)}
+/* round 3 */
+.chat{display:flex;flex-direction:column;gap:12px;min-height:230px;margin-top:10px}
+.msg{max-width:85%;padding:12px 16px;border-radius:20px;font-weight:800;font-size:clamp(1.1rem,2.7vw,1.4rem);line-height:1.35;animation:pop .3s}
+.msg.user{align-self:flex-end;background:var(--c);color:var(--navy);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#fff;color:var(--navy);border-bottom-left-radius:4px;display:flex;gap:10px;align-items:flex-start}
+.msg.bot .who{font-size:1.5rem}
+.typing span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#99a;margin:0 2px;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-6px)}}
+/* round 4 */
+.r4main{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin-top:14px;flex-wrap:wrap}
+.grid{--cs:min(12.5vw,62px);display:grid;grid-template-columns:repeat(6,var(--cs));gap:5px;padding:8px;background:rgba(0,0,0,.3);border-radius:18px}
+.cell{width:var(--cs);height:var(--cs);border-radius:12px;background:#2b3570;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cs)*.6);cursor:pointer;position:relative;transition:background .2s}
+.cell.lava{background:#6e1d2a}
+.cell.goal{background:#2f5f3b}
+.cell.start{box-shadow:inset 0 0 0 3px rgba(61,220,255,.6)}
+.cell.trail::after{content:"";position:absolute;width:22%;height:22%;border-radius:50%;background:var(--c);opacity:.9}
+.cell.burn{animation:shake .3s}
+.cell .bot{position:relative;z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.side{flex:1;min-width:240px;max-width:380px;display:flex;flex-direction:column;gap:10px}
+.stat{font-weight:900;font-size:1.25rem}
+.chart{display:flex;align-items:flex-end;height:100px;gap:1px;background:rgba(0,0,0,.3);border-radius:12px;padding:5px}
+.chart i{flex:1;min-width:1px;background:#8890b5;border-radius:2px 2px 0 0}
+.chart i.win{background:var(--g)}.chart i.lava{background:var(--r)}
+.legend{display:flex;gap:12px;font-size:.85rem;font-weight:800;opacity:.85;flex-wrap:wrap}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+/* final */
+.cert{background:linear-gradient(135deg,#fff7d6,#ffe9f3);color:var(--navy);border-radius:26px;padding:clamp(16px,4vw,32px);text-align:center;border:6px double #d4a017;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cert .small{font-weight:800;opacity:.7;font-size:1rem}
+.cert .nm{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;color:#b8336f;margin:4px 0}
+.cert .rank{font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:900}
+.cert .tot{font-size:1.4rem;font-weight:900;margin-top:6px}
+.cert .seal{position:absolute;right:16px;top:12px;font-size:3rem;transform:rotate(12deg)}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.recap div{background:rgba(255,255,255,.08);border-radius:16px;padding:10px 12px;font-weight:800;display:flex;gap:10px;align-items:center}
+.recap div span{font-size:1.8rem}
+.cta{margin-top:16px;text-align:center;font-weight:900;font-size:clamp(1.15rem,3vw,1.5rem);color:var(--y)}
+.hubh{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;margin:2px 0 12px;background:linear-gradient(90deg,var(--y),var(--p),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;width:100%;margin-top:16px}
+.gcard{position:relative;text-align:left;border:none;font:inherit;color:#fff;cursor:pointer;border-radius:26px;padding:18px 18px 16px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 8px 0 rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.35);transition:transform .12s;min-height:200px;display:flex;flex-direction:column;gap:6px;overflow:hidden;animation-fill-mode:both}
+.gcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.gcard:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.gcard .gi{font-size:3.4rem;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.gcard h3{font-size:clamp(1.35rem,3vw,1.65rem);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.gcard p{margin:0;font-weight:800;opacity:.95;line-height:1.3;flex:1}
+.gcard .tag{align-self:flex-start;background:rgba(0,0,0,.28);padding:5px 11px;border-radius:999px;font-weight:900;font-size:.85rem}
+.gcard .st{position:absolute;top:12px;right:12px;background:#fff;color:var(--navy);font-weight:900;border-radius:999px;padding:4px 11px;font-size:.9rem;z-index:1}
+.gcard .st.new{background:var(--y)}
+.gcard .num{position:absolute;right:6px;bottom:-30px;font-size:8rem;font-weight:900;opacity:.14;line-height:1}
+.dashwrap{position:fixed;left:0;right:0;bottom:0;top:84px;z-index:20}
+.dashwrap iframe{width:100%;height:100%;border:0;display:block}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-width:640px){.dots span{width:36px;height:36px;font-size:1.1rem}.icon{width:44px;height:44px;font-size:1.2rem}.score{font-size:1.1rem;padding:6px 10px}.bubble::before{display:none}.exam{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= EDIT THESE FOR YOUR BOOTH ================= */
+const CONFIG = {
+  by: "UiTM · AI Engineering",
+  event: "Pesta Buku Antarabangsa Selangor",
+  cta: ["Want to build REAL AI? Study AI Engineering at UiTM! 🚀", "Nak bina AI yang SEBENAR? Jom belajar Kejuruteraan AI di UiTM! 🚀"],
+  idleSeconds: 75   // return to title screen after this many seconds without a tap
+};
+/* ============================================================= */
+
+const TX = {
+  tagline:["Can YOU train a robot brain?","Bolehkah ANDA melatih otak robot?"],
+  sub:["5 AI mini-games · play any, in any order","5 permainan mini AI · main mana-mana, ikut suka"],
+  hubTitle:["🎮 AI GAME ZONE","🎮 ZON PERMAINAN AI"],
+  hubSay:["Pick any game, {name}! Play all 5 to unlock the top rank 👑","Pilih mana-mana permainan, {name}! Main kelima-lima untuk buka pangkat tertinggi 👑"],
+  played:["{n}/5 played","{n}/5 dimainkan"],
+  newG:["NEW","BARU"],
+  best:["Best","Terbaik"],
+  cert:["🏆 Get my certificate","🏆 Dapatkan sijil saya"],
+  certLock:["Play at least 1 game to unlock your certificate","Main sekurang-kurangnya 1 permainan untuk buka sijil"],
+  backHub:["🎮 Back to games","🎮 Kembali ke permainan"],
+  allDone:["You played ALL the games! 🎉","Awak dah main SEMUA permainan! 🎉"],
+  game:["GAME","PERMAINAN"],
+  min:["min","min"],
+  r5Done:["You found {n}/{m} real photos! You're hard to fool 😎","Awak jumpa {n}/{m} foto sebenar! Awak susah ditipu 😎"],
+  play:["PLAY ▶","MAIN ▶"],
+  trainMe:["Train me, human! 🧠","Latih saya, manusia! 🧠"],
+  top:["🏆 Top Trainers Today","🏆 Jurulatih Terbaik Hari Ini"],
+  noScores:["No scores yet. Be the first!","Belum ada markah. Jadilah yang pertama!"],
+  reset:["reset scores","set semula markah"],
+  resetQ:["Clear today's leaderboard?","Padam papan markah hari ini?"],
+  full:["⛶ Fullscreen","⛶ Skrin penuh"],
+  dash:["Quick play: REAL or AI? DASH only","Main pantas: REAL or AI? DASH sahaja"],
+  boboHi:["Hi! I'm BOBO, a baby robot. My brain is totally empty... Can you train me to become a smart AI?","Hai! Saya BOBO, robot kecil. Otak saya kosong lagi... Boleh tak awak latih saya jadi AI yang pintar?"],
+  namePrompt:["What's your trainer name?","Apa nama jurulatih awak?"],
+  namePh:["Nickname","Nama panggilan"],
+  pickAvatar:["Pick your avatar","Pilih avatar"],
+  start:["Let's go! 🚀","Jom mula! 🚀"],
+  player:["Trainer","Jurulatih"],
+  mission:["MISSION","MISI"],
+  go:["GO! ▶","MULA! ▶"],
+  next:["Next ▶","Seterusnya ▶"],
+  finish:["See my results 🏆","Lihat keputusan 🏆"],
+  pts:["points","mata"],
+  brain:["💡 BRAIN BYTE","💡 INFO OTAK"],
+  friendly:["Friendly","Mesra"],
+  grumpy:["Grumpy","Garang"],
+  r1Teach:["Is this monster FRIENDLY or GRUMPY? Teach me!","Raksasa ini MESRA atau GARANG? Ajar saya!"],
+  r1Hint:["Hint: grumpy monsters have HORNS 😈","Petunjuk: raksasa garang ada TANDUK 😈"],
+  r1Noted:["Noted! 📝 Next one?","Dicatat! 📝 Seterusnya?"],
+  r1Memory:["Bobo's training data","Data latihan Bobo"],
+  r1Learning:["Learning from your examples...","Sedang belajar daripada contoh awak..."],
+  r1Exam:["EXAM TIME! Now I guess monsters I have NEVER seen before...","MASA PEPERIKSAAN! Sekarang saya teka raksasa yang saya BELUM pernah lihat..."],
+  r1Perfect:["You taught me perfectly! I got {n}/6 right! 🎉","Awak ajar saya dengan sempurna! Saya dapat {n}/6 betul! 🎉"],
+  r1Oops:["Hmm, {w} of my lessons were wrong, so I got confused... {n}/6 right.","Hmm, {w} pelajaran saya salah, jadi saya keliru... {n}/6 betul."],
+  r1Sum:["Your labels: {a}/8 correct · Bobo's exam: {n}/6","Label awak: {a}/8 betul · Peperiksaan Bobo: {n}/6"],
+  r2Q:["Does it use AI?","Adakah ia guna AI?"],
+  aiBtn:["🤖 Uses AI","🤖 Guna AI"],
+  notBtn:["⚙️ No AI","⚙️ Bukan AI"],
+  timeUp:["Time's up!","Masa tamat!"],
+  correct:["Correct!","Betul!"],
+  wrong:["Oops!","Alamak!"],
+  isAI:["Uses AI","Guna AI"],
+  notAI:["No AI","Bukan AI"],
+  r2Done:["You spotted {n}/8 correctly! I found my AI cousins! 🤖","Awak teka {n}/8 dengan betul! Saya dah jumpa saudara AI saya! 🤖"],
+  r3Q:["Is Bobo telling the truth?","Bobo cakap benar ke?"],
+  trueBtn:["✅ True","✅ Betul"],
+  fibBtn:["🚨 Fib!","🚨 Auta!"],
+  qOf:["Question {k}/6","Soalan {k}/6"],
+  r3Done:["You caught {n}/6! I'll double-check my facts next time... 😅","Awak tangkap {n}/6! Lain kali saya semak fakta dulu... 😅"],
+  r4Place:["Tap squares to add 🔥 lava. More lava = more points! Just leave a path to the 🍪","Ketik petak untuk letak 🔥 lava. Lebih lava = lebih mata! Tapi tinggalkan laluan ke 🍪"],
+  r4Train:["Train Bobo! 🏋️","Latih Bobo! 🏋️"],
+  r4Blocked:["Blocked! I can't reach the cookie. Remove some lava 🙏","Tersekat! Saya tak boleh sampai ke biskut. Buang sedikit lava 🙏"],
+  r4Max:["That's the max lava! 🔥","Itu lava maksimum! 🔥"],
+  lava:["Lava","Lava"],
+  r4Attempt:["Attempt","Cubaan"],
+  r4Chart:["Steps per attempt (shorter = smarter)","Langkah setiap cubaan (pendek = pandai)"],
+  r4Memory:["Yellow glow = Bobo's memory of good paths","Cahaya kuning = ingatan Bobo tentang laluan baik"],
+  r4Watch:["No one told me the way... I'll just try random moves! 🤪","Tiada siapa beritahu saya jalannya... Saya cuba langkah rawak saja! 🤪"],
+  r4Fast:["Practising super fast... I remember what worked! ⚡","Berlatih dengan sangat laju... Saya ingat apa yang berjaya! ⚡"],
+  r4Final:["Final run! Using everything I learned...","Larian akhir! Guna semua yang saya pelajari..."],
+  r4More:["Almost! Let me practise a bit more...","Hampir! Biar saya berlatih lagi..."],
+  r4Win:["I found the cookie without touching lava! 🍪 Yum!","Saya jumpa biskut tanpa sentuh lava! 🍪 Sedapnya!"],
+  r4Meh:["Your maze was super tough! I'm still learning 😅","Laluan awak sangat susah! Saya masih belajar 😅"],
+  legWin:["found 🍪","jumpa 🍪"],legLava:["hit 🔥","kena 🔥"],legTime:["gave up","berputus asa"],
+  done:["MISSION COMPLETE!","MISI SELESAI!"],
+  certify:["This certifies that","Dengan ini disahkan bahawa"],
+  certBody:["has trained Bobo the robot and is a","telah melatih robot Bobo dan merupakan"],
+  total:["Total score","Jumlah markah"],
+  recap:["What you learned today","Apa yang awak pelajari hari ini"],
+  again:["Play again 🔄","Main lagi 🔄"],
+  photo:["📸 Snap a photo of your certificate!","📸 Ambil gambar sijil awak!"]
+};
+
+const ROUNDS = [
+  { icon:"🏫", title:["Teach Bobo","Ajar Bobo"],
+    mission:["I want monster friends, but I can't tell who's nice! Sort 8 monsters for me. Then I'll take an EXAM on monsters I've never seen.","Saya nak berkawan dengan raksasa, tapi tak tahu mana yang baik! Asingkan 8 raksasa untuk saya. Kemudian saya ambil PEPERIKSAAN dengan raksasa yang belum pernah saya lihat."],
+    term:["Machine Learning & Training Data","Pembelajaran Mesin & Data Latihan"],
+    lesson:["Nobody programmed Bobo with the rule \"horns = grumpy\". Bobo figured it out from YOUR examples. That's machine learning! But if the examples are wrong, the AI learns the wrong thing: garbage in, garbage out 🗑️","Tiada siapa aturcara Bobo dengan peraturan \"tanduk = garang\". Bobo fikir sendiri daripada contoh AWAK. Itulah pembelajaran mesin! Tapi kalau contohnya salah, AI belajar benda yang salah: sampah masuk, sampah keluar 🗑️"],
+    recap:["AI learns from examples (training data)","AI belajar daripada contoh (data latihan)"] },
+  { icon:"🔍", title:["AI or Not?","AI atau Bukan?"],
+    mission:["I'm looking for my AI cousins! Which everyday things use AI? Be quick: faster answers get bonus points!","Saya sedang cari saudara AI saya! Benda harian mana yang guna AI? Cepat: jawapan laju dapat mata bonus!"],
+    term:["AI vs Normal Machines","AI lawan Mesin Biasa"],
+    lesson:["AI learns patterns from data and makes predictions, like guessing which video you'll want next. A calculator or a fan just follows fixed rules. Looking smart ≠ being AI!","AI belajar pola daripada data dan membuat ramalan, macam meneka video mana yang awak nak tengok seterusnya. Kalkulator atau kipas cuma ikut peraturan tetap. Nampak canggih ≠ AI!"],
+    recap:["AI finds patterns. Not every machine is AI","AI mengenal pola. Bukan semua mesin itu AI"] },
+  { icon:"🕵️", title:["Catch the Fib!","Tangkap Auta!"],
+    mission:["I just became a chatbot and I LOVE answering questions... but sometimes I make things up! Can you catch my fibs?","Saya baru jadi chatbot dan saya SUKA jawab soalan... tapi kadang-kadang saya reka jawapan! Boleh tak awak tangkap auta saya?"],
+    term:["AI Hallucination","Halusinasi AI"],
+    lesson:["Chatbots predict words that SOUND right. They don't always KNOW what's true. When an AI confidently makes something up, it's called a hallucination. Always double-check important facts! 🔍","Chatbot meramal perkataan yang BUNYI betul. Ia tak semestinya TAHU apa yang benar. Bila AI mereka-reka sesuatu dengan yakin, itu dipanggil halusinasi. Sentiasa semak fakta penting! 🔍"],
+    recap:["AI can be confidently wrong, so double-check","AI boleh salah dengan yakin, jadi semak semula"] },
+  { icon:"🍪", title:["Cookie Quest","Misi Biskut"],
+    mission:["I'm hungry! Build a lava maze, then watch me learn to reach the cookie by trial and error. Nobody tells me the way!","Saya lapar! Bina laluan lava, kemudian tengok saya belajar sampai ke biskut melalui cuba-cuba. Tiada siapa beritahu saya jalannya!"],
+    term:["Reinforcement Learning","Pembelajaran Peneguhan"],
+    lesson:["Bobo got a reward 🍪 for good moves and a penalty 🔥 for bad ones. After many tries it found the best path, just like training a pet! Game AIs and robots learn this way.","Bobo dapat ganjaran 🍪 untuk langkah baik dan denda 🔥 untuk langkah buruk. Selepas banyak cubaan, ia jumpa laluan terbaik, macam melatih haiwan peliharaan! AI permainan dan robot belajar dengan cara ini."],
+    recap:["AI can learn by trial and error (rewards)","AI boleh belajar melalui cuba-cuba (ganjaran)"] },
+  { icon:"📷", title:["Real or AI? Dash","Real atau AI? Dash"],
+    mission:["AI can make fake photos now! I'll sprint down the road. At every fork, help me run to the REAL photo, not the AI fake!","AI kini boleh buat foto palsu! Saya akan pecut di jalan. Di setiap simpang, bantu saya lari ke foto SEBENAR, bukan palsu AI!"],
+    term:["AI-Generated Images & Deepfakes","Imej Janaan AI & Deepfake"],
+    lesson:["AI can create photos of things that never happened. Look for clues: too-perfect looks, impossible scenes, messy text or patterns. But AI keeps getting better, so the best trick is to check WHERE a picture came from before you believe or share it!","AI boleh mencipta foto perkara yang tidak pernah berlaku. Cari petunjuk: rupa terlalu sempurna, adegan mustahil, tulisan atau corak pelik. Tapi AI semakin bagus, jadi cara terbaik ialah semak DARI MANA gambar itu datang sebelum percaya atau kongsi!"],
+    recap:["Fake photos exist, so check the source","Foto palsu wujud, jadi semak sumbernya"] }
+];
+
+const R2 = [
+  {e:"📱",ai:1,n:["Face unlock on a phone","Buka kunci telefon dengan muka"],x:["It learned the patterns of your face.","Ia belajar pola wajah awak."]},
+  {e:"📺",ai:1,n:["Video recommendations","Cadangan video"],x:["It learns what you like from what you watch.","Ia belajar apa yang awak suka daripada tontonan awak."]},
+  {e:"🌐",ai:1,n:["Online translator","Penterjemah dalam talian"],x:["It learned languages from millions of sentences.","Ia belajar bahasa daripada jutaan ayat."]},
+  {e:"📧",ai:1,n:["Email spam filter","Penapis emel spam"],x:["It learned what junk mail looks like.","Ia belajar rupa emel sampah."]},
+  {e:"🗺️",ai:1,n:["Map app predicting traffic jams","Aplikasi peta meramal kesesakan"],x:["It predicts traffic from patterns in millions of trips.","Ia meramal trafik daripada pola jutaan perjalanan."]},
+  {e:"🎙️",ai:1,n:["Voice assistant (\"Hey Google\")","Pembantu suara (\"Hey Google\")"],x:["AI turns your voice into words.","AI menukar suara awak kepada perkataan."]},
+  {e:"🚗",ai:1,n:["Self-driving car","Kereta pandu sendiri"],x:["AI recognises roads, cars and people.","AI mengenal jalan, kereta dan manusia."]},
+  {e:"🤳",ai:1,n:["Camera filter that finds your face","Penapis kamera yang kesan muka"],x:["A trained AI model detects faces.","Model AI terlatih mengesan muka."]},
+  {e:"🧮",ai:0,n:["Calculator","Kalkulator"],x:["It follows fixed maths rules. It never learns!","Ia ikut peraturan matematik tetap. Tak pernah belajar!"]},
+  {e:"💡",ai:0,n:["Light switch","Suis lampu"],x:["On or off. No learning, no thinking.","Buka atau tutup. Tak belajar, tak berfikir."]},
+  {e:"🌀",ai:0,n:["Electric fan","Kipas elektrik"],x:["It just spins at the speed you pick.","Ia cuma berputar ikut kelajuan yang awak pilih."]},
+  {e:"⏲️",ai:0,n:["Microwave timer","Pemasa microwave"],x:["It just counts down a fixed time.","Ia cuma kira detik masa yang ditetapkan."]},
+  {e:"🚦",ai:0,n:["Traffic light on a fixed timer","Lampu isyarat dengan pemasa tetap"],x:["It changes colour on a fixed schedule.","Ia tukar warna ikut jadual tetap."]},
+  {e:"🥤",ai:0,n:["Vending machine","Mesin layan diri"],x:["Coin in, drink out. Fixed rules.","Masuk syiling, keluar air. Peraturan tetap."]},
+  {e:"⌚",ai:0,n:["Digital clock","Jam digital"],x:["It just counts seconds.","Ia cuma kira saat."]}
+];
+
+const R3 = [
+  {f:0,q:["What is the capital of Malaysia?","Apakah ibu negara Malaysia?"],a:["The capital of Malaysia is Kuala Lumpur!","Ibu negara Malaysia ialah Kuala Lumpur!"],x:["True! KL is the capital city.","Betul! KL ialah ibu negara."]},
+  {f:1,q:["How many legs does a spider have?","Berapa kaki labah-labah?"],a:["Spiders have 6 legs, just like ants! 🕷️","Labah-labah ada 6 kaki, sama macam semut! 🕷️"],x:["Fib! Spiders have 8 legs. Insects like ants have 6.","Auta! Labah-labah ada 8 kaki. Serangga macam semut ada 6."]},
+  {f:0,q:["What is the biggest planet in our solar system?","Apakah planet terbesar dalam sistem suria?"],a:["Jupiter! It's so big that over 1,000 Earths could fit inside! 🪐","Musytari! Ia sangat besar sampai lebih 1,000 Bumi boleh muat di dalamnya! 🪐"],x:["True! Jupiter is the biggest planet.","Betul! Musytari ialah planet terbesar."]},
+  {f:1,q:["What is the tallest mountain in the world?","Apakah gunung tertinggi di dunia?"],a:["Mount Kinabalu in Sabah, at over 8,000 metres! 🏔️","Gunung Kinabalu di Sabah, lebih 8,000 meter! 🏔️"],x:["Fib! Mount Everest is the tallest (8,849 m). Kinabalu is about 4,095 m.","Auta! Gunung Everest paling tinggi (8,849 m). Kinabalu kira-kira 4,095 m."]},
+  {f:0,q:["When did Malaya gain independence?","Bilakah Tanah Melayu mencapai kemerdekaan?"],a:["On 31 August 1957. Merdeka! 🇲🇾","Pada 31 Ogos 1957. Merdeka! 🇲🇾"],x:["True! Merdeka on 31 August 1957.","Betul! Merdeka pada 31 Ogos 1957."]},
+  {f:1,q:["Where do penguins live?","Di manakah penguin tinggal?"],a:["Lots of penguins live at the North Pole with the polar bears! 🐧","Banyak penguin tinggal di Kutub Utara bersama beruang kutub! 🐧"],x:["Fib! Wild penguins live in the southern half of the world, not the North Pole.","Auta! Penguin liar tinggal di bahagian selatan dunia, bukan Kutub Utara."]},
+  {f:0,q:["How many floors do the Petronas Twin Towers have?","Berapa tingkat Menara Berkembar Petronas?"],a:["Each tower has 88 floors! 🏙️","Setiap menara ada 88 tingkat! 🏙️"],x:["True! 88 floors each.","Betul! 88 tingkat setiap satu."]},
+  {f:1,q:["At what temperature does water boil?","Pada suhu berapa air mendidih?"],a:["Water boils at 50°C. Easy! ♨️","Air mendidih pada 50°C. Senang! ♨️"],x:["Fib! At sea level, water boils at 100°C.","Auta! Di aras laut, air mendidih pada 100°C."]},
+  {f:0,q:["What do bees make?","Lebah menghasilkan apa?"],a:["Bees make honey! 🍯","Lebah menghasilkan madu! 🍯"],x:["True! Yum.","Betul! Sedap."]},
+  {f:1,q:["How many continents are there?","Berapa benua yang ada di dunia?"],a:["There are 12 continents on Earth! 🌍","Ada 12 benua di Bumi! 🌍"],x:["Fib! There are 7 continents.","Auta! Ada 7 benua."]},
+  {f:0,q:["What is Malaysia's national animal?","Apakah haiwan kebangsaan Malaysia?"],a:["The Malayan tiger! 🐅","Harimau Malaya! 🐅"],x:["True! Harimau Malaya.","Betul! Harimau Malaya."]},
+  {f:1,q:["Which planet is closest to the Sun?","Planet manakah paling dekat dengan Matahari?"],a:["Mars is the closest planet to the Sun! 🔴","Marikh ialah planet paling dekat dengan Matahari! 🔴"],x:["Fib! Mercury is the closest.","Auta! Utarid paling dekat."]}
+];
+
+const HUB = [
+  {blurb:["Teach a robot to sort monsters","Ajar robot asingkan raksasa"], tag:["Machine Learning","Pembelajaran Mesin"], c:["#7b5cff","#ff5da2"], mins:1},
+  {blurb:["Spot which gadgets really use AI","Teka gajet mana yang betul-betul guna AI"], tag:["What is AI?","Apa itu AI?"], c:["#1fb6ff","#3d5afe"], mins:1},
+  {blurb:["Catch a chatbot telling fibs","Tangkap chatbot yang bercakap auta"], tag:["Hallucination","Halusinasi"], c:["#ff8a3d","#ff4d6d"], mins:1},
+  {blurb:["Build a lava maze, watch a robot learn it","Bina laluan lava, tengok robot belajar"], tag:["Reinforcement Learning","Pembelajaran Peneguhan"], c:["#14b8a6","#1e88e5"], mins:1},
+  {blurb:["Sprint to the REAL photo, dodge the AI fake","Pecut ke foto SEBENAR, elak palsu AI"], tag:["Deepfakes","Deepfake"], c:["#ff5da2","#f59e0b"], mins:2}
+];
+const RANKS = [[0,["AI Rookie","Perantis AI"],"🐣"],[210,["AI Trainer","Jurulatih AI"],"🎓"],[330,["AI Engineer","Jurutera AI"],"🛠️"],[430,["AI Grandmaster","Mahaguru AI"],"👑"]];
+const AVATARS = ["🦊","🐯","🐼","🐸","🦄","🐙","🐱","🚀"];
+const MCOL = ["#FF7EB6","#5AB0FF","#6EE7A0","#FFA94D"];
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]} return a; };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (s,o) => s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const S = { lang: localStorage.getItem("bb_lang")||"en", name:"", av:"🦊", scores:[0,0,0,0,0], best:[0,0,0,0,0], done:[false,false,false,false,false], muted:false, cur:"title" };
+const LI = () => S.lang==="ms"?1:0;
+const t = k => TX[k] ? TX[k][LI()] : k;
+const L = a => Array.isArray(a) ? a[LI()] : a;
+const total = () => S.scores.reduce((a,b,i)=>a+Math.max(b,S.best[i]),0);
+
+let RUN = 0; const timers = new Set();
+function later(fn,ms){ const id=setTimeout(()=>{timers.delete(id);fn()},ms); timers.add(id); return id; }
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function screen(name, html){ RUN++; timers.forEach(clearTimeout); timers.clear(); S.cur=name; app.innerHTML=html; window.scrollTo(0,0); document.documentElement.lang = S.lang==="ms"?"ms":"en"; return RUN; }
+
+/* ---------------- sound ---------------- */
+let AC=null;
+function tone(f,d=.12,type="sine",v=.15,when=0){
+  if(S.muted) return;
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const t0=AC.currentTime+when, o=AC.createOscillator(), g=AC.createGain();
+    o.type=type; o.frequency.setValueAtTime(f,t0); g.gain.setValueAtTime(v,t0); g.gain.exponentialRampToValueAtTime(.001,t0+d);
+    o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0+d+.03);
+  }catch(e){}
+}
+const sfx = {
+  click:()=>tone(660,.06,"square",.05),
+  good:()=>{tone(660,.1,"triangle");tone(990,.16,"triangle",.15,.08)},
+  bad:()=>{tone(220,.2,"sawtooth",.07);tone(160,.25,"sawtooth",.07,.1)},
+  win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.15,i*.12)),
+  blip:()=>tone(900,.03,"sine",.03)
+};
+
+/* ---------------- art ---------------- */
+function bobo(mood="happy", size=110){
+  const E = {
+    happy:`<path d="M38 54 Q46 42 54 54" stroke="#3DDCFF" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 54 Q74 42 82 54" stroke="#3DDCFF" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 64 Q60 73 70 64" stroke="#3DDCFF" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    normal:`<circle cx="46" cy="50" r="6" fill="#3DDCFF"/><circle cx="74" cy="50" r="6" fill="#3DDCFF"/><path d="M52 66 L68 66" stroke="#3DDCFF" stroke-width="4" stroke-linecap="round"/>`,
+    sad:`<circle cx="46" cy="53" r="5" fill="#3DDCFF"/><circle cx="74" cy="53" r="5" fill="#3DDCFF"/><path d="M38 44 L52 47 M82 44 L68 47" stroke="#3DDCFF" stroke-width="3" stroke-linecap="round"/><path d="M50 70 Q60 62 70 70" stroke="#3DDCFF" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    think:`<circle cx="50" cy="45" r="5" fill="#3DDCFF"/><circle cx="78" cy="45" r="5" fill="#3DDCFF"/><path d="M53 67 L67 64" stroke="#3DDCFF" stroke-width="4" stroke-linecap="round"/>`,
+    wow:`<circle cx="46" cy="50" r="8" fill="#3DDCFF"/><circle cx="74" cy="50" r="8" fill="#3DDCFF"/><circle cx="60" cy="67" r="4.5" fill="#3DDCFF"/>`
+  };
+  return `<svg class="bobo" viewBox="0 0 120 132" width="${size}" height="${Math.round(size*1.1)}" aria-label="Bobo the robot">
+    <line x1="60" y1="18" x2="60" y2="7" stroke="#9aa8c7" stroke-width="4"/><circle class="ant" cx="60" cy="7" r="6" fill="#FFD23F"/>
+    <rect x="6" y="44" width="10" height="24" rx="5" fill="#FF5DA2"/><rect x="104" y="44" width="10" height="24" rx="5" fill="#FF5DA2"/>
+    <rect x="14" y="18" width="92" height="76" rx="24" fill="#E8EEFF" stroke="#1b2340" stroke-width="4"/>
+    <rect x="26" y="31" width="68" height="46" rx="16" fill="#1b2340"/>${E[mood]||E.happy}
+    <rect x="36" y="98" width="48" height="30" rx="10" fill="#5AB0FF" stroke="#1b2340" stroke-width="4"/><circle cx="60" cy="113" r="5" fill="#FFD23F"/>
+  </svg>`;
+}
+function monster(m, size=120){
+  const c = MCOL[m.color];
+  let s = `<svg viewBox="0 0 120 120" width="${size}" height="${size}">`;
+  if(m.horns) s += `<path d="M32 40 L20 6 L50 30Z" fill="#fff4d6" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M88 40 L100 6 L70 30Z" fill="#fff4d6" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M18 72 Q18 24 60 24 Q102 24 102 72 L102 102 Q92 114 81 102 Q70 114 60 102 Q50 114 39 102 Q28 114 18 102 Z" fill="${c}" stroke="#1b2340" stroke-width="3"/>`;
+  if(m.spots) s += `<circle cx="32" cy="88" r="6" fill="rgba(0,0,0,.18)"/><circle cx="88" cy="84" r="7" fill="rgba(0,0,0,.18)"/><circle cx="76" cy="38" r="4" fill="rgba(0,0,0,.18)"/>`;
+  const xs = m.eyes===1?[60]:m.eyes===2?[46,74]:[38,60,82];
+  xs.forEach(x=>{ s += `<circle cx="${x}" cy="58" r="9" fill="#fff" stroke="#1b2340" stroke-width="2.5"/><circle cx="${x}" cy="60" r="4" fill="#1b2340"/>`; });
+  s += `<path d="M50 82 Q60 86 70 82" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  return s;
+}
+
+/* ---------------- UI bits ---------------- */
+function topbar(i){
+  return `<div class="top"><button class="icon" data-act="hub" title="Games">🎮</button>
+    <div class="dots">${ROUNDS.map((r,k)=>`<span class="${k===i?"now":S.done[k]?"done":""}">${r.icon}</span>`).join("")}</div>
+    <div class="score">⭐ <b id="tot">${total()}</b></div>
+    <button class="icon" data-act="mute">${S.muted?"🔇":"🔊"}</button></div>`;
+}
+function say(text, mood){
+  const b=$("#say"); if(b){ b.innerHTML=text; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+  if(mood){ const w=$("#bw"); if(w) w.innerHTML=bobo(mood, +w.dataset.size||90); }
+}
+function floatPts(n, el){
+  const r=(el||app).getBoundingClientRect(), d=document.createElement("div");
+  d.className="floatpts"; d.textContent="+"+n; d.style.left=(r.left+r.width/2)+"px"; d.style.top=(r.top+window.scrollY+20)+"px";
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1000);
+}
+function addPts(i,n,el){ S.scores[i]+=n; const e=$("#tot"); if(e) e.textContent=total(); if(n>0) floatPts(n,el); }
+function confetti(){
+  const cols=["#FFD23F","#FF5DA2","#3DDCFF","#4ADE80","#fff"];
+  for(let i=0;i<90;i++){ const d=document.createElement("div"); d.className="confetti";
+    d.style.left=Math.random()*100+"vw"; d.style.background=cols[rnd(5)]; d.style.animationDuration=(2+Math.random()*2.5)+"s"; d.style.animationDelay=Math.random()*.8+"s";
+    document.body.appendChild(d); setTimeout(()=>d.remove(),5500); }
+}
+
+/* ---------------- leaderboard ---------------- */
+const LBK="bb_lb_v1";
+const lbAll = () => { try{ return JSON.parse(localStorage.getItem(LBK))||[] }catch(e){ return [] } };
+const lbToday = () => { const d=new Date().toDateString(); return lbAll().filter(e=>e.d===d).sort((a,b)=>b.s-a.s); };
+function lbAdd(e){ const a=lbAll(); a.push(e); try{ localStorage.setItem(LBK, JSON.stringify(a.slice(-800))) }catch(x){} }
+function lbHTML(n, hi){
+  const rows=lbToday().slice(0,n);
+  return `<div class="lb"><h3>${t("top")}</h3>${rows.length?`<ol>${rows.map((e,i)=>`<li class="${e.ts===hi?"me":""}"><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} ${e.a} ${esc(e.n)}</span><span>${e.s}</span></li>`).join("")}</ol>`:`<div class="muted">${t("noScores")}</div>`}</div>`;
+}
+
+/* ---------------- global buttons ---------------- */
+document.addEventListener("click", e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const a=b.dataset.act;
+  if(a==="home"){ sfx.click(); showTitle(); }
+  else if(a==="hub"){ sfx.click(); showHub(); }
+  else if(a==="mute"){ S.muted=!S.muted; b.textContent=S.muted?"🔇":"🔊"; }
+  else if(a==="lang"){ S.lang=b.dataset.v; localStorage.setItem("bb_lang",S.lang); sfx.click(); (S.cur==="name"?showName:showTitle)(); }
+  else if(a==="full"){ const d=document.documentElement; if(!document.fullscreenElement) (d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d); else document.exitFullscreen(); }
+  else if(a==="reset"){ if(confirm(t("resetQ"))){ const d=new Date().toDateString(); localStorage.setItem(LBK, JSON.stringify(lbAll().filter(x=>x.d!==d))); showTitle(); } }
+});
+const langBtns = () => `<div class="langs"><button data-act="lang" data-v="en" class="${S.lang==="en"?"on":""}">EN</button><button data-act="lang" data-v="ms" class="${S.lang==="ms"?"on":""}">BM</button><button data-act="full">⛶</button></div>`;
+
+/* ---------------- screens ---------------- */
+function showTitle(){
+  screen("title", `<div class="title-wrap">
+    ${langBtns()}
+    <div class="logo"><div>${[..."BOT"].map((c,i)=>`<span style="animation-delay:${i*.12}s">${c}</span>`).join("")}</div>
+      <div class="b2">${[..."BOOTCAMP"].map((c,i)=>`<span style="animation-delay:${.36+i*.12}s">${c}</span>`).join("")}</div></div>
+    <div class="hero"><span id="bw" data-size="150">${bobo("happy",150)}</span><div class="bubble">${t("trainMe")}</div></div>
+    <div class="tagline">${t("tagline")}</div>
+    <div class="muted" style="font-weight:800">${t("sub")}</div>
+    <button class="btn huge pink" id="play" style="margin:10px 0 14px">${t("play")}</button>
+    ${lbHTML(5)}
+    <div class="foot">${esc(CONFIG.by)} · ${esc(CONFIG.event)}</div>
+    <button class="linkish" data-act="reset">${t("reset")}</button>
+  </div>`);
+  $("#play").onclick=()=>{ sfx.win(); showName(); };
+}
+
+function showName(){
+  screen("name", `<div class="title-wrap">${langBtns()}
+    <div class="hero"><span id="bw" data-size="120">${bobo("wow",120)}</span><div class="bubble">${t("boboHi")}</div></div>
+    <div class="card" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px">
+      <h2>${t("namePrompt")}</h2>
+      <input class="name" id="nm" maxlength="14" placeholder="${t("namePh")}" autocomplete="off" value="${esc(S.name)}">
+      <div style="font-weight:900">${t("pickAvatar")}</div>
+      <div class="avatars">${AVATARS.map(a=>`<button data-av="${a}" class="${a===S.av?"on":""}">${a}</button>`).join("")}</div>
+      <button class="btn big green" id="go">${t("start")}</button>
+    </div></div>`);
+  document.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{ sfx.blip(); S.av=b.dataset.av; document.querySelectorAll("[data-av]").forEach(x=>x.classList.toggle("on",x===b)); });
+  const go=()=>{ const v=$("#nm").value.trim().slice(0,14); S.name=v||`${t("player")} ${100+rnd(900)}`; S.scores=[0,0,0,0,0]; S.best=[0,0,0,0,0]; S.done=[false,false,false,false,false]; sfx.click(); showHub(); };
+  $("#go").onclick=go; $("#nm").onkeydown=e=>{ if(e.key==="Enter") go(); };
+}
+
+function showIntro(i){
+  const r=ROUNDS[i];
+  screen("intro", topbar(i)+`<div class="card intro pop">
+    <span class="chip">${t("game")} ${i+1}</span>
+    <div class="bigicon">${r.icon}</div><h2>${L(r.title)}</h2>
+    <div class="row" style="max-width:720px"><span id="bw" data-size="100">${bobo("happy",100)}</span><div class="bubble">${L(r.mission)}</div></div>
+    <button class="btn huge" id="go">${t("go")}</button></div>`);
+  $("#go").onclick=()=>{ sfx.click(); S.scores[i]=0; [round1,round2,round3,round4,round5][i](); };
+}
+
+function showLesson(i, line, mood){
+  const r=ROUNDS[i], first=!S.done.every(Boolean);
+  S.best[i]=Math.max(S.best[i],S.scores[i]); S.done[i]=true;
+  const all=first && S.done.every(Boolean);
+  screen("lesson", topbar(i)+`<div class="card lesson pop">
+    <div class="pts">+${S.scores[i]} ${t("pts")}</div>
+    ${S.best[i]>S.scores[i]?`<div style="text-align:center;font-weight:800;opacity:.8">${t("best")}: ${S.best[i]}</div>`:""}
+    ${all?`<div style="text-align:center;font-weight:900;font-size:1.3rem;color:var(--g)">${t("allDone")}</div>`:""}
+    <div class="row" style="margin-top:8px"><span id="bw" data-size="100">${bobo(mood||"happy",100)}</span><div class="bubble">${line}</div></div>
+    <div class="byte"><div class="lbl">${t("brain")}</div><h3>${L(r.term)}</h3><p>${L(r.lesson)}</p></div>
+    <div class="btnrow"><button class="btn big" id="nx">${t("backHub")}</button>${all?`<button class="btn big pink" id="fin">${t("cert")}</button>`:""}</div></div>`);
+  sfx.win();
+  $("#nx").onclick=()=>{ sfx.click(); showHub(); };
+  if(all) $("#fin").onclick=()=>{ sfx.click(); showFinal(); };
+}
+
+/* ---------- GAME DASHBOARD ---------- */
+function showHub(){
+  const n=S.done.filter(Boolean).length;
+  screen("hub", `<div class="top"><button class="icon" data-act="home" title="Home">🏠</button>
+      <div class="score" style="background:rgba(61,220,255,.18);color:var(--c)">${S.av} ${esc(S.name)} · ${fmt(t("played"),{n})}</div>
+      <div class="score">⭐ <b id="tot">${total()}</b></div>
+      <button class="icon" data-act="mute">${S.muted?"🔇":"🔊"}</button></div>
+    <h1 class="hubh">${t("hubTitle")}</h1>
+    <div class="row" style="width:100%;max-width:760px"><span id="bw" data-size="80">${bobo(n?"happy":"wow",80)}</span><div class="bubble">${fmt(t("hubSay"),{name:esc(S.name)})}</div></div>
+    <div class="hub-grid">${ROUNDS.map((r,i)=>{ const h=HUB[i];
+      return `<button class="gcard pop" data-g="${i}" style="--c1:${h.c[0]};--c2:${h.c[1]};animation-delay:${i*.06}s">
+        <span class="st ${S.done[i]?"":"new"}">${S.done[i]?`✅ ${S.best[i]}`:t("newG")}</span>
+        <span class="gi">${r.icon}</span><h3>${L(r.title)}</h3><p>${L(h.blurb)}</p>
+        <span class="tag">🧠 ${L(h.tag)} · ⏱ ${h.mins} ${t("min")}</span><span class="num">${i+1}</span></button>`; }).join("")}</div>
+    <div class="btnrow" style="flex-direction:column;align-items:center">
+      <button class="btn big pink" id="cert" ${n?"":"disabled"}>${t("cert")}</button>
+      ${n?"":`<div class="muted" style="font-weight:800">${t("certLock")}</div>`}</div>`);
+  document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ sfx.click(); showIntro(+b.dataset.g); });
+  $("#cert").onclick=()=>{ sfx.click(); showFinal(); };
+}
+
+/* ---------- ROUND 1: supervised learning ---------- */
+const feats = m => ["c"+m.color,"h"+m.horns,"e"+m.eyes,"s"+m.spots];
+const NV = [4,2,3,2];
+function trainNB(data){
+  const c=[0,0], cnt=[{},{}];
+  data.forEach(({m,y})=>{ c[y]++; feats(m).forEach(f=>cnt[y][f]=(cnt[y][f]||0)+1); });
+  return m => { const sc=[0,1].map(y=>{ let s=Math.log((c[y]+1)/(data.length+2)); feats(m).forEach((f,k)=>{ s+=Math.log(((cnt[y][f]||0)+1)/(c[y]+NV[k])); }); return s; }); return sc[1]>sc[0]?1:0; };
+}
+function round1(){
+  const mk = h => { const eyes=shuffle([1,2,3,1+rnd(3)]), sp=shuffle([true,true,false,false]); return [0,1,2,3].map(k=>({color:k,horns:h,eyes:eyes[k],spots:sp[k]})); };
+  const train = shuffle([...mk(true),...mk(false)]);
+  const test = shuffle([0,1,2,3,4,5].map(k=>({color:rnd(4),horns:k<3,eyes:1+rnd(3),spots:Math.random()<.5})));
+  const id = screen("r1", topbar(0)+`<div class="card">
+    <div class="row"><span id="bw" data-size="80">${bobo("normal",80)}</span><div class="bubble" id="say">${t("r1Teach")}</div></div>
+    <div class="hint">${t("r1Hint")}</div>
+    <div class="stage" id="stage"><div id="mon" class="pop">${monster(train[0],170)}</div><div class="count" id="cnt">1/8</div></div>
+    <div class="btnrow" id="btns"><button class="btn big green" id="bF">😊 ${t("friendly")}</button><button class="btn big pink" id="bG">😠 ${t("grumpy")}</button></div>
+    <div class="mem"><div class="memlbl">${t("r1Memory")}</div>
+      <div class="memrow" id="m0"><span class="tag">😊</span></div><div class="memrow" id="m1"><span class="tag">😠</span></div></div>
+  </div>`);
+  const data=[]; let k=0, busy=false;
+  const label = y => {
+    if(busy) return; busy=true; sfx.click();
+    const m=train[k]; data.push({m,y});
+    $("#m"+y).insertAdjacentHTML("beforeend", monster(m,46));
+    if(y===(m.horns?1:0)) S.scores[0]+=5;
+    k++;
+    if(k<8){ say(t("r1Noted"),"happy"); const mon=$("#mon"); mon.classList.remove("pop"); void mon.offsetWidth; mon.innerHTML=monster(train[k],170); mon.classList.add("pop"); $("#cnt").textContent=`${k+1}/8`; later(()=>busy=false,180); }
+    else learn();
+  };
+  $("#bF").onclick=()=>label(0); $("#bG").onclick=()=>label(1);
+
+  async function learn(){
+    const right=S.scores[0]/5; $("#tot").textContent=total();
+    $("#btns").style.display="none";
+    $("#stage").innerHTML=`<div class="thinking">⚙️</div><div class="count">${t("r1Learning")}</div>`;
+    say("🧠 ...","think");
+    for(let i=0;i<6;i++){ tone(400+i*90,.08,"square",.04); await sleep(280); if(id!==RUN) return; }
+    const predict=trainNB(data);
+    say(t("r1Exam"),"wow");
+    $("#stage").innerHTML=`<div class="exam" style="width:100%">${test.map((m,i)=>`<div class="ecard" id="e${i}">${monster(m,96)}<div class="guess" id="g${i}">❔</div><span class="mark" id="k${i}"></span></div>`).join("")}</div>`;
+    await sleep(900); let n=0;
+    for(let i=0;i<6;i++){
+      if(id!==RUN) return;
+      const c=$("#e"+i); c.classList.add("now"); $("#g"+i).textContent="🤔"; sfx.blip(); await sleep(450); if(id!==RUN) return;
+      const p=predict(test[i]), ok=p===(test[i].horns?1:0);
+      $("#g"+i).textContent = p? "😠 "+t("grumpy") : "😊 "+t("friendly");
+      c.classList.remove("now"); c.classList.add(ok?"ok":"no"); $("#k"+i).textContent=ok?"✅":"❌";
+      if(ok){ n++; addPts(0,10,c); sfx.good(); } else sfx.bad();
+      await sleep(450);
+    }
+    if(id!==RUN) return;
+    const perfect = right===8;
+    const line = perfect ? fmt(t("r1Perfect"),{n}) : fmt(t("r1Oops"),{w:8-right,n});
+    say(line, n>=5?"happy":"sad");
+    $("#stage").insertAdjacentHTML("beforeend", `<div class="sum">${fmt(t("r1Sum"),{a:right,n})}</div><div class="btnrow"><button class="btn big" id="nx">${t("next")}</button></div>`);
+    $("#nx").onclick=()=>showLesson(0, line, n>=5?"happy":"sad");
+  }
+}
+
+/* ---------- ROUND 2: AI or not ---------- */
+function round2(){
+  const items = shuffle([...shuffle(R2.filter(x=>x.ai)).slice(0,4), ...shuffle(R2.filter(x=>!x.ai)).slice(0,4)]);
+  screen("r2", topbar(1)+`<div class="card">
+    <div class="qhead"><span class="chip" id="qn"></span> &nbsp;${t("r2Q")}</div>
+    <div class="item" id="item"></div>
+    <div class="tbar"><div id="tf"></div></div>
+    <div class="btnrow"><button class="btn big cyan" id="bA">${t("aiBtn")}</button><button class="btn big gray" id="bN">${t("notBtn")}</button></div>
+    <div class="fb" id="fb"></div></div>`);
+  const TL=6000; let k=0, n=0, t0=0, locked=true, tm=null;
+  function show(){
+    const it=items[k]; $("#qn").textContent=`${k+1}/8`;
+    $("#item").innerHTML=`<div class="emoji pop">${it.e}</div><div class="iname pop">${L(it.n)}</div>`;
+    const fb=$("#fb"); fb.className="fb";
+    const f=$("#tf"); f.style.transition="none"; f.style.width="100%"; void f.offsetWidth; f.style.transition=`width ${TL}ms linear`; f.style.width="0%";
+    t0=performance.now(); locked=false; tm=later(()=>answer(null),TL);
+  }
+  function answer(v){
+    if(locked) return; locked=true; clearTimeout(tm);
+    const it=items[k], ok=v===it.ai, f=$("#tf");
+    f.style.width=getComputedStyle(f).width; f.style.transition="none";
+    if(ok){ const left=Math.max(0,1-(performance.now()-t0)/TL); n++; addPts(1,10+Math.round(left*3),$("#item")); sfx.good(); }
+    else { sfx.bad(); $("#item").classList.remove("shake"); void $("#item").offsetWidth; $("#item").classList.add("shake"); }
+    const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
+    fb.innerHTML=`<b>${v===null?t("timeUp"):ok?t("correct"):t("wrong")}</b> ${it.ai?"🤖 "+t("isAI"):"⚙️ "+t("notAI")}: ${L(it.x)}`;
+    later(()=>{ k++; if(k<items.length) show(); else showLesson(1, fmt(t("r2Done"),{n}), n>=5?"happy":"sad"); }, 2400);
+  }
+  $("#bA").onclick=()=>answer(1); $("#bN").onclick=()=>answer(0);
+  later(show,300);
+}
+
+/* ---------- ROUND 3: hallucination ---------- */
+function round3(){
+  const qs = shuffle([...shuffle(R3.filter(x=>x.f)).slice(0,3), ...shuffle(R3.filter(x=>!x.f)).slice(0,3)]);
+  const id = screen("r3", topbar(2)+`<div class="card">
+    <div class="qhead"><span class="chip" id="qn"></span> &nbsp;${t("r3Q")}</div>
+    <div class="chat" id="chat"></div>
+    <div class="btnrow" id="btns" style="visibility:hidden"><button class="btn big green" id="bT">${t("trueBtn")}</button><button class="btn big pink" id="bF">${t("fibBtn")}</button></div>
+    <div class="fb" id="fb"></div>
+    <div class="btnrow" id="nxw" style="display:none"><button class="btn big" id="nx">${t("next")}</button></div></div>`);
+  let k=0, n=0, locked=true;
+  async function ask(){
+    const q=qs[k]; $("#qn").textContent=fmt(t("qOf"),{k:k+1});
+    $("#fb").className="fb"; $("#nxw").style.display="none"; $("#btns").style.visibility="hidden";
+    const chat=$("#chat"); chat.innerHTML=`<div class="msg user">${S.av} ${L(q.q)}</div>`;
+    await sleep(500); if(id!==RUN) return;
+    chat.insertAdjacentHTML("beforeend", `<div class="msg bot"><span class="who">🤖</span><span id="ans"><span class="typing"><span></span><span></span><span></span></span></span></div>`);
+    await sleep(1000); if(id!==RUN) return;
+    const txt=L(q.a), el=$("#ans"); el.textContent="";
+    for(let i=0;i<txt.length;i++){ el.textContent+=txt[i]; if(i%3===0) sfx.blip(); await sleep(22); if(id!==RUN) return; }
+    $("#btns").style.visibility="visible"; locked=false;
+  }
+  function answer(saidFib){
+    if(locked) return; locked=true;
+    const q=qs[k], ok=saidFib===!!q.f;
+    $("#btns").style.visibility="hidden";
+    if(ok){ n++; addPts(2,15,$("#chat")); sfx.good(); } else sfx.bad();
+    const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=`<b>${ok?t("correct"):t("wrong")}</b> ${L(q.x)}`;
+    $("#nxw").style.display="flex";
+  }
+  $("#bT").onclick=()=>answer(false); $("#bF").onclick=()=>answer(true);
+  $("#nx").onclick=()=>{ sfx.click(); k++; if(k<qs.length) ask(); else { if(n===6) S.scores[2]+=10; showLesson(2, fmt(t("r3Done"),{n}), n>=4?"happy":"sad"); } };
+  ask();
+}
+
+/* ---------- ROUND 4: reinforcement learning ---------- */
+function round4(){
+  const N=6, START=0, GOAL=N*N-1, MAXL=8, lava=new Set();
+  const D=[[0,-1],[1,0],[0,1],[-1,0]];
+  const id = screen("r4", topbar(3)+`<div class="card">
+    <div class="row"><span id="bw" data-size="80">${bobo("happy",80)}</span><div class="bubble" id="say">${t("r4Place")}</div></div>
+    <div class="r4main"><div class="grid" id="grid"></div>
+      <div class="side">
+        <div class="stat" id="lc"></div>
+        <div class="stat" id="st"></div>
+        <div><div class="memlbl">${t("r4Chart")}</div><div class="chart" id="chart"></div>
+          <div class="legend"><span><b style="background:var(--g)"></b>${t("legWin")}</span><span><b style="background:var(--r)"></b>${t("legLava")}</span><span><b style="background:#8890b5"></b>${t("legTime")}</span></div></div>
+        <div class="memlbl" style="text-transform:none">✨ ${t("r4Memory")}</div>
+      </div></div>
+    <div class="btnrow"><button class="btn big" id="bT">${t("r4Train")}</button></div></div>`);
+  const Q = Array.from({length:N*N},()=>[0,0,0,0]);
+  let placing=true, ep=0, wins=0, burns=0, trail=new Set();
+  const grid=$("#grid");
+  grid.innerHTML = Array.from({length:N*N},(_,s)=>`<div class="cell" data-s="${s}"></div>`).join("");
+  const cells=[...grid.children];
+  function render(bot, burnt){
+    cells.forEach((c,s)=>{
+      const isL=lava.has(s), isG=s===GOAL;
+      c.className="cell"+(isL?" lava":"")+(isG?" goal":"")+(s===START?" start":"")+(trail.has(s)&&s!==bot?" trail":"")+(burnt&&s===bot?" burn":"");
+      let bg="";
+      if(!isL&&!isG){ const v=Math.max(...Q[s]); if(v>0) bg=`rgba(255,210,63,${Math.min(.85,v/10)})`; else if(v<-.5) bg=`rgba(255,90,90,${Math.min(.45,-v/12)})`; }
+      c.style.background=bg;
+      c.innerHTML = s===bot ? `<span class="bot">${burnt?"💥":"🤖"}</span>` : isG?"🍪":isL?"🔥":"";
+    });
+  }
+  const lc = () => $("#lc").textContent=`🔥 ${t("lava")}: ${lava.size}/${MAXL}`;
+  const st = () => $("#st").textContent=`${t("r4Attempt")}: ${ep} · 🍪 ${wins} · 🔥 ${burns}`;
+  render(START); lc(); st();
+  grid.onclick = e => {
+    const c=e.target.closest(".cell"); if(!c||!placing) return;
+    const s=+c.dataset.s; if(s===START||s===GOAL) return;
+    if(lava.has(s)) lava.delete(s); else { if(lava.size>=MAXL){ say(t("r4Max"),"wow"); return; } lava.add(s); }
+    tone(lava.has(s)?300:500,.08,"triangle",.08); render(START); lc();
+  };
+  function reachable(){
+    const seen=new Set([START]), q=[START];
+    while(q.length){ const s=q.shift(); if(s===GOAL) return true; const x=s%N,y=Math.floor(s/N);
+      D.forEach(([dx,dy])=>{ const nx=x+dx,ny=y+dy; if(nx<0||ny<0||nx>=N||ny>=N) return; const ns=ny*N+nx; if(!lava.has(ns)&&!seen.has(ns)){ seen.add(ns); q.push(ns); } }); }
+    return false;
+  }
+  function env(s,a){
+    const x=s%N+D[a][0], y=Math.floor(s/N)+D[a][1];
+    if(x<0||y<0||x>=N||y>=N) return {s, r:-1, done:false};
+    const ns=y*N+x;
+    if(lava.has(ns)) return {s:ns, r:-10, done:true, lava:true};
+    if(ns===GOAL) return {s:ns, r:10, done:true, win:true};
+    return {s:ns, r:-.1, done:false};
+  }
+  const best = s => { const q=Q[s], m=Math.max(...q), c=[0,1,2,3].filter(a=>q[a]===m); return c[rnd(c.length)]; };
+  const chart=$("#chart");
+  async function episode(eps, anim){
+    let s=START, steps=0, res="time"; trail=new Set([START]);
+    while(steps<60){
+      const a = Math.random()<eps ? rnd(4) : best(s);
+      const r = env(s,a);
+      Q[s][a] += .5*(r.r + (r.done?0:.9*Math.max(...Q[r.s])) - Q[s][a]);
+      s=r.s; steps++;
+      if(anim){ trail.add(s); render(s, r.lava); if(r.lava) sfx.bad(); else if(r.win) sfx.good(); else sfx.blip(); await sleep(r.done?600:55); if(id!==RUN) return null; }
+      if(r.done){ res=r.win?"win":"lava"; break; }
+    }
+    ep++; if(res==="win") wins++; if(res==="lava") burns++;
+    chart.insertAdjacentHTML("beforeend", `<i class="${res}" style="height:${Math.max(4,steps/60*100)}%"></i>`);
+    return res;
+  }
+  async function finalRun(){
+    let s=START; trail=new Set([START]); render(s); await sleep(400);
+    for(let i=0;i<30;i++){
+      const q=Q[s], a=q.indexOf(Math.max(...q)), r=env(s,a); s=r.s; trail.add(s);
+      render(s, r.lava); tone(500+i*30,.06,"triangle",.07); await sleep(240); if(id!==RUN) return null;
+      if(r.done) return !!r.win;
+    }
+    return false;
+  }
+  $("#bT").onclick = async () => {
+    if(!reachable()){ say(t("r4Blocked"),"sad"); sfx.bad(); grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake"); return; }
+    placing=false; $("#bT").parentElement.style.display="none"; sfx.click();
+    say(t("r4Watch"),"think");
+    for(let i=0;i<2;i++){ if(await episode(1,true)===null) return; st(); await sleep(300); if(id!==RUN) return; }
+    say(t("r4Fast"),"wow");
+    for(let i=0;i<148;i++){ await episode(Math.max(.05,1-ep/90),false); if(i%2===0){ trail=new Set(); render(null); st(); await sleep(18); if(id!==RUN) return; } }
+    st(); say(t("r4Final"),"normal"); await sleep(700); if(id!==RUN) return;
+    let ok = await finalRun(); if(ok===null) return;
+    if(!ok){
+      say(t("r4More"),"think");
+      for(let i=0;i<120;i++){ await episode(.15,false); if(i%3===0){ trail=new Set(); render(null); st(); await sleep(14); if(id!==RUN) return; } }
+      st(); ok = await finalRun(); if(ok===null) return;
+    }
+    S.scores[3] = 60 + lava.size*5; $("#tot").textContent=total(); floatPts(S.scores[3], grid);
+    const line = ok ? t("r4Win") : t("r4Meh");
+    say(line, ok?"happy":"sad"); if(ok) sfx.win();
+    const b=document.createElement("div"); b.className="btnrow"; b.innerHTML=`<button class="btn big" id="nx">${t("next")}</button>`;
+    grid.closest(".card").appendChild(b);
+    $("#nx").onclick=()=>showLesson(3, line, ok?"happy":"sad");
+  };
+}
+
+/* ---------- ROUND 5: real or AI photos (REAL or AI? DASH in mission mode) ---------- */
+function round5(){
+  screen("r5", topbar(4)+`<div class="dashwrap"><iframe title="REAL or AI? DASH" src="ai-or-real/index.html?mission=1&lang=${S.lang}" allow="fullscreen"></iframe></div>`);
+}
+window.addEventListener("message", e=>{
+  const d=e.data||{}; if(S.cur!=="r5") return;
+  if(d.type==="dash-done"){
+    const m=Math.max(1,Math.min(10,d.total|0)), n=Math.max(0,Math.min(m,d.correct|0));
+    S.scores[4]=Math.round(n/m*100);
+    showLesson(4, fmt(t("r5Done"),{n,m}), n/m>=.6?"happy":"sad");
+  } else if(d.type==="dash-idle"){ S.name=""; showTitle(); }
+});
+
+/* ---------- FINAL ---------- */
+function showFinal(){
+  const sc=total(); let rk=RANKS[0]; RANKS.forEach(r=>{ if(sc>=r[0]) rk=r; });
+  const ts=Date.now(); lbAdd({n:S.name, a:S.av, s:sc, d:new Date().toDateString(), ts});
+  const date=new Date().toLocaleDateString(S.lang==="ms"?"ms-MY":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+  screen("final", topbar(-1)+`<div style="width:100%;display:flex;flex-direction:column;gap:16px" class="pop">
+    <div style="text-align:center"><span class="chip">${t("done")}</span></div>
+    <div class="cert"><div class="seal">${rk[2]}</div>
+      <div class="small">${t("certify")}</div>
+      <div class="nm">${S.av} ${esc(S.name)}</div>
+      <div class="small">${t("certBody")}</div>
+      <div class="rank">${L(rk[1])}</div>
+      <div class="tot">⭐ ${t("total")}: ${sc}</div>
+      <div class="small" style="margin-top:8px">${esc(CONFIG.by)} · ${esc(CONFIG.event)} · ${date}</div>
+    </div>
+    <div style="text-align:center;font-weight:900;opacity:.85">${t("photo")}</div>
+    <div class="card"><h3>🧠 ${t("recap")}</h3>
+      <div class="recap">${ROUNDS.filter((r,i)=>S.done[i]).map(r=>`<div><span>${r.icon}</span>${L(r.recap)}</div>`).join("")}</div>
+      <div class="cta">${L(CONFIG.cta)}</div></div>
+    <div style="display:flex;justify-content:center">${lbHTML(10, ts)}</div>
+    <div class="btnrow"><button class="btn huge pink" id="again">${t("again")}</button></div></div>`);
+  confetti(); sfx.win();
+  $("#again").onclick=()=>{ S.name=""; showTitle(); };
+}
+
+/* ---------- idle reset (booth attract mode) ---------- */
+let lastAct=Date.now();
+["pointerdown","keydown","click"].forEach(ev=>document.addEventListener(ev,()=>lastAct=Date.now(),true));
+setInterval(()=>{ if(S.cur!=="title" && S.cur!=="r5" && Date.now()-lastAct>CONFIG.idleSeconds*1000){ S.name=""; showTitle(); } }, 3000);
+
+showTitle();
+</script>
+</body>
+</html>
