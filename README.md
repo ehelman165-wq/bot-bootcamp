@@ -14,6 +14,15 @@ The game is `index.html` plus the `ai-or-real/` folder, which Game 5 uses. It ne
 
 After each game, a lesson card explains the AI idea behind it, then the player goes back to the dashboard. The dashboard shows each finished game's best score. Replaying a game keeps the best score. The **Your score** card shows the total, a rank and the player's position on today's leaderboard. **Done, next player** returns to the start screen for the next visitor. Scores are saved to the leaderboard automatically after every game.
 
+**Made for people with no AI background:**
+- Every game's intro screen has a 3-step **How to play** list.
+- Every lesson card has a plain-language explanation and a **Where you'll see this** real-life example (spam filters, ChatGPT, WhatsApp photos, robots).
+- While playing, hints keep the key idea on screen. For example, AI or Not? shows "AI learns from data. Fixed rules mean no AI."
+- After the exam, Teach Bobo explains **why** Bobo passed or failed, based on the examples the player actually chose.
+- Low scores get encouraging messages that repeat the key lesson.
+
+**Score spread (tested by auto-playing each game):** Teach Bobo 20–100 · AI or Not? 0–180 · Catch the Fib 0–135 · Cookie Quest 20–112 · Real or AI? 0–139. Speed, accuracy, streaks and (in Cookie Quest) maze design all change the score.
+
 These are real AI techniques: Game 1 trains a small Naive Bayes classifier on the player's chosen examples, and Game 4 runs Q-learning. The shaded squares in Game 4 show what the robot has learned.
 
 ## Game 5: Real or AI? (`ai-or-real/`)

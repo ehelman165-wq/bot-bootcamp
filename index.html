@@ -170,6 +170,9 @@ ul.clean{list-style:none;margin:0;padding:0}
 .counter{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary-600);font-weight:700;font-size:.9rem}
 .stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;margin:18px 0 6px;gap:10px}
 .montile{display:grid;place-items:center;width:210px;height:210px;border-radius:32px;background:#F6F7FC;border:1px solid var(--border);box-shadow:var(--sh-clay)}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.steps .num{flex-shrink:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--tbg,var(--primary-soft));color:var(--tint,var(--primary));font-size:.85rem;font-weight:800}
 .hint{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--warn-soft);color:#7C2D12;font-weight:600;font-size:.95rem}
 .mem{margin-top:22px;padding:16px;border-radius:var(--r-lg);background:#F6F7FC;border:1px solid var(--border)}
 .memrow{display:flex;align-items:center;gap:6px;min-height:54px;flex-wrap:wrap}
@@ -344,6 +347,16 @@ const TX = {
   game:["Game","Permainan"], min:["min","min"],
   go:["Start game","Mula permainan"], next:["Continue","Teruskan"], pts:["points","mata"],
   learned:["What you just learned","Apa yang anda baru pelajari"],
+  howTo:["How to play","Cara bermain"], realLife:["Where you'll see this","Di mana anda akan lihat ini"],
+  r2Rule:["Rule of thumb: AI learns from data. Fixed rules mean no AI.","Panduan: AI belajar daripada data. Peraturan tetap bermaksud bukan AI."],
+  r3Tip:["Tip: sounding sure is not the same as being right.","Petua: kedengaran yakin tidak sama dengan betul."],
+  r4Reward:["How Bobo learns: cookie +10 · lava −10 · each step −0.1. He keeps the moves that earned rewards.","Cara Bobo belajar: biskut +10 · lava −10 · setiap langkah −0.1. Dia simpan langkah yang dapat ganjaran."],
+  why:["Why?","Kenapa?"],
+  wBias:["All your grumpy examples were {g}, and none of your friendly ones were. So I decided colour was the clue, and the tricky monsters fooled me.","Semua contoh garang anda berwarna {g}, dan tiada contoh mesra yang berwarna begitu. Jadi saya fikir warna ialah petunjuknya, dan raksasa yang mengelirukan menipu saya."],
+  wOne:["You only showed me one kind of monster, so I never learned what the other kind looks like.","Anda hanya tunjuk satu jenis raksasa, jadi saya tidak pernah belajar rupa jenis yang lain."],
+  wGood:["You showed me grumpy and friendly monsters in the same colours, so colour couldn't be the clue. I worked out that horns are what matter.","Anda tunjuk raksasa garang dan mesra dalam warna yang sama, jadi warna bukan petunjuknya. Saya faham bahawa tanduk yang penting."],
+  wPart:["Some colours appeared in only one group, so I linked those colours to that group. Showing both groups in the same colours would fix it.","Sesetengah warna hanya muncul dalam satu kumpulan, jadi saya kaitkan warna itu dengan kumpulan tersebut. Tunjuk kedua-dua kumpulan dalam warna yang sama akan membetulkannya."],
+  colours:[["pink","blue","green","orange"],["merah jambu","biru","hijau","oren"]],
   sound:["Sound on","Bunyi hidup"], soundOff:["Sound off","Bunyi mati"], fullscreen:["Fullscreen","Skrin penuh"], home:["Back to start","Kembali ke mula"],
   score:["Score","Markah"],
   friendly:["Friendly","Mesra"], grumpy:["Grumpy","Garang"],
@@ -363,6 +376,8 @@ const TX = {
   timeUp:["Time's up.","Masa tamat."], correct:["Correct.","Betul."], wrong:["Not quite.","Kurang tepat."],
   isAI:["Uses AI.","Guna AI."], notAI:["No AI.","Tiada AI."],
   r2Done:["You sorted {n} of 10 correctly. Now I know my AI cousins.","Anda betul {n} daripada 10. Sekarang saya kenal saudara AI saya."],
+  r2Low:["You sorted {n} of 10. Tricky, right? Remember: if it learns from data, it's AI. If it only follows fixed rules, it isn't.","Anda betul {n} daripada 10. Susah, kan? Ingat: jika ia belajar daripada data, ia AI. Jika ia hanya ikut peraturan tetap, ia bukan AI."],
+  r3Low:["You judged {n} of 8. I fooled you a few times, and I sounded sure every time. That's exactly why you should double-check chatbots.","Anda betul {n} daripada 8. Saya berjaya menipu anda beberapa kali, dan saya kedengaran yakin setiap kali. Sebab itulah anda perlu semak semula jawapan chatbot."],
   r2Of:["Item {k} of 10","Item {k} daripada 10"],
   r3Q:["Is Bobo telling the truth?","Adakah Bobo bercakap benar?"],
   trueBtn:["True","Benar"], fibBtn:["It's a fib","Itu auta"],
@@ -397,12 +412,16 @@ const TX = {
 
 const ROUNDS = [
   { icon:"ml", tint:"#4F46E5", tbg:"#EEF2FF", title:["Teach Bobo","Ajar Bobo"],
+    how:[["Level 1: tap Friendly or Grumpy for each monster. Grumpy monsters have horns.","Tahap 1: ketik Mesra atau Garang untuk setiap raksasa. Raksasa garang ada tanduk."],["Level 2: pick 4 labelled monsters to teach Bobo.","Tahap 2: pilih 4 raksasa berlabel untuk mengajar Bobo."],["Watch Bobo's exam. Good examples make a smart robot.","Lihat peperiksaan Bobo. Contoh yang baik menghasilkan robot yang pintar."]],
+    real:["Spam filters, face unlock and photo apps all learn from labelled examples, just like Bobo.","Penapis spam, buka kunci muka dan aplikasi foto semuanya belajar daripada contoh berlabel, sama seperti Bobo."],
     blurb:["Label data fast, then pick the examples that teach a robot best.","Labelkan data dengan pantas, kemudian pilih contoh terbaik untuk ajar robot."], tag:["Machine learning","Pembelajaran mesin"], mins:2,
     mission:["Two levels. First, label monsters against the clock. Then choose just 4 examples to train me, and watch my exam. Pick badly and I'll learn the wrong pattern.","Dua tahap. Mula-mula, labelkan raksasa sebelum masa tamat. Kemudian pilih hanya 4 contoh untuk melatih saya, dan lihat peperiksaan saya. Pilih dengan salah dan saya akan belajar pola yang salah."],
     term:["Training data and bias","Data latihan dan bias"],
     lesson:["Nobody programmed the rule \"horns mean grumpy\". Bobo worked it out from the examples you chose. That's machine learning. But if every grumpy example happens to be pink, Bobo may decide pink means grumpy. That's bias, and it's why engineers collect varied, carefully labelled data.","Tiada siapa mengaturcara peraturan \"bertanduk bermaksud garang\". Bobo menyimpulkannya daripada contoh yang anda pilih. Itulah pembelajaran mesin. Tetapi jika setiap contoh garang kebetulan berwarna merah jambu, Bobo mungkin fikir merah jambu bermaksud garang. Itulah bias, dan sebab itu jurutera mengumpul data yang pelbagai dan dilabel dengan teliti."],
     recap:["AI learns from examples, and biased examples teach the wrong thing","AI belajar daripada contoh, dan contoh yang berat sebelah mengajar perkara salah"] },
   { icon:"cpu", tint:"#0369A1", tbg:"#E0F2FE", title:["AI or Not?","AI atau Bukan?"],
+    how:[["A gadget appears. Tap Uses AI or No AI.","Satu gajet muncul. Ketik Guna AI atau Bukan AI."],["Rule of thumb: AI learns from data. Ordinary machines follow fixed rules.","Panduan: AI belajar daripada data. Mesin biasa ikut peraturan tetap."],["Answer before the bar runs out. Correct streaks multiply your points.","Jawab sebelum bar habis. Jawapan betul berturut-turut menggandakan mata."]],
+    real:["Next time you use a gadget, ask: did it learn this from data, or did someone program a fixed rule?","Lain kali anda guna gajet, tanya: adakah ia belajar daripada data, atau seseorang memprogram peraturan tetap?"],
     blurb:["Decide which everyday gadgets really use AI.","Tentukan gajet harian mana yang betul-betul guna AI."], tag:["What counts as AI","Apa itu AI"], mins:1,
     note:1,
     mission:["Some everyday gadgets use AI and some just follow fixed rules. Decide which is which before the timer runs out. It speeds up as you go, and streaks multiply your points.","Sesetengah gajet harian guna AI dan sesetengahnya hanya ikut peraturan tetap. Tentukan yang mana satu sebelum masa tamat. Ia semakin laju, dan jawapan berturut-turut menggandakan mata."],
@@ -410,18 +429,24 @@ const ROUNDS = [
     lesson:["AI learns patterns from data and uses them to make predictions, like guessing which video you'll want next. A calculator or a fan only follows fixed rules. Looking clever isn't the same as being AI.","AI belajar pola daripada data dan menggunakannya untuk membuat ramalan, seperti meneka video yang anda mahu tonton seterusnya. Kalkulator atau kipas hanya ikut peraturan tetap. Nampak pintar tidak sama dengan AI."],
     recap:["AI finds patterns; not every machine is AI","AI mengenal pola; bukan semua mesin itu AI"] },
   { icon:"chat", tint:"#B45309", tbg:"#FEF3C7", title:["Catch the Fib","Tangkap Auta"],
+    how:[["You ask a question and Bobo the chatbot answers.","Anda tanya soalan dan chatbot Bobo menjawab."],["Decide: is the answer true, or did Bobo make it up?","Tentukan: adakah jawapan itu benar, atau Bobo mereka-reka?"],["Watch out: Bobo sounds just as confident when it's wrong.","Berhati-hati: Bobo kedengaran sama yakin walaupun salah."]],
+    real:["Chatbots such as ChatGPT or Gemini can do this too. Check important facts with a trusted source, like a textbook or an official website.","Chatbot seperti ChatGPT atau Gemini juga boleh berbuat begini. Semak fakta penting dengan sumber dipercayai, seperti buku teks atau laman web rasmi."],
     blurb:["Spot when a chatbot confidently makes things up.","Kenal pasti bila chatbot mereka jawapan dengan yakin."], tag:["Hallucination","Halusinasi"], mins:2,
     mission:["I've become a chatbot and I always sound sure of myself, but sometimes I make things up. Eight questions, some of them tricky myths. Decide whether each answer is true before time runs out.","Saya sudah jadi chatbot dan sentiasa kedengaran yakin, tapi kadang-kadang saya mereka jawapan. Lapan soalan, sebahagiannya mitos yang mengelirukan. Tentukan sama ada setiap jawapan benar sebelum masa tamat."],
     term:["AI hallucination","Halusinasi AI"],
     lesson:["Chatbots predict words that sound right. They don't always know what's true. When an AI confidently makes something up, it's called a hallucination. Always double-check important facts.","Chatbot meramal perkataan yang bunyinya betul. Ia tidak semestinya tahu apa yang benar. Bila AI mereka sesuatu dengan yakin, itu dipanggil halusinasi. Sentiasa semak fakta penting."],
     recap:["AI can be confidently wrong, so double-check","AI boleh salah dengan yakin, jadi semak semula"] },
   { icon:"route", tint:"#0F766E", tbg:"#CCFBF1", title:["Cookie Quest","Misi Biskut"],
+    how:[["Tap squares to place lava and build a maze.","Ketik petak untuk letak lava dan bina laluan."],["Press Start training. Bobo gets +10 for the cookie and −10 for lava, and learns from every try.","Tekan Mula latihan. Bobo dapat +10 untuk biskut dan −10 untuk lava, dan belajar daripada setiap cubaan."],["Longer mazes score more, but Bobo might run out of training time.","Laluan lebih panjang dapat lebih mata, tapi Bobo mungkin kehabisan masa latihan."]],
+    real:["Robots learning to walk, self-driving cars practising in simulators and AIs that play games all learn by trial and error with rewards.","Robot yang belajar berjalan, kereta pandu sendiri yang berlatih dalam simulasi dan AI yang bermain permainan semuanya belajar melalui cuba-cuba dengan ganjaran."],
     blurb:["Design the longest lava maze a robot can still learn to solve.","Reka laluan lava terpanjang yang robot masih boleh belajar selesaikan."], tag:["Reinforcement learning","Pembelajaran peneguhan"], mins:2,
     mission:["Design a lava maze on a 7 by 7 board. A longer route and more lava earn more points, but I have limited training time to learn it by trial and error. Go too far and I might fail.","Reka laluan lava pada papan 7 kali 7. Laluan lebih panjang dan lebih banyak lava dapat lebih mata, tapi masa latihan saya terhad untuk belajar melalui cuba-cuba. Terlalu sukar dan saya mungkin gagal."],
     term:["Reinforcement learning","Pembelajaran peneguhan"],
     lesson:["Bobo got a reward for reaching the cookie and a penalty for touching lava. After many attempts it found the best path, much like training a pet. Game AIs and robots often learn this way.","Bobo dapat ganjaran apabila sampai ke biskut dan denda apabila menyentuh lava. Selepas banyak cubaan, ia jumpa laluan terbaik, seperti melatih haiwan peliharaan. AI permainan dan robot selalunya belajar begini."],
     recap:["AI can learn by trial and error, using rewards","AI boleh belajar melalui cuba-cuba, dengan ganjaran"] },
   { icon:"image", tint:"#BE185D", tbg:"#FCE7F3", title:["Real or AI?","Real atau AI?"],
+    how:[["Bobo runs toward a fork with two pictures.","Bobo berlari ke simpang dengan dua gambar."],["One is a real photo and one was made by AI. Swipe, tap or use the arrow keys to pick the real one.","Satu foto sebenar dan satu dibuat oleh AI. Leret, ketik atau guna kekunci anak panah untuk pilih yang sebenar."],["After each fork, read the clue that gives the AI picture away.","Selepas setiap simpang, baca petunjuk yang mendedahkan gambar AI."]],
+    real:["Fake AI photos spread on social media and WhatsApp. Before you share a surprising picture, check who posted it first.","Foto palsu AI tersebar di media sosial dan WhatsApp. Sebelum kongsi gambar yang mengejutkan, semak siapa yang menyiarkannya dahulu."],
     blurb:["Run to the real photo and avoid the AI fake.","Lari ke foto sebenar dan elak palsu AI."], tag:["AI images and deepfakes","Imej AI dan deepfake"], mins:2,
     mission:["AI can now make fake photos that look real. I'll run down the road, and at every fork you choose the real photo. The pictures get harder and your thinking time gets shorter.","AI kini boleh buat foto palsu yang nampak benar. Saya akan berlari di jalan, dan di setiap simpang anda pilih foto sebenar. Gambar semakin sukar dan masa berfikir semakin singkat."],
     term:["AI-generated images and deepfakes","Imej janaan AI dan deepfake"],
@@ -754,6 +779,7 @@ function showIntro(i){
       <p class="eyebrow" style="color:${r.tint}">${t("game")} ${i+1} · ${L(r.tag)}</p>
       <h2>${L(r.title)}</h2>
       <div class="say">${mascot("happy",64)}<div class="bubble">${L(r.mission)}</div></div>
+      <div><p class="eyebrow" style="color:var(--fg-2)">${t("howTo")}</p><ol class="steps">${r.how.map((h,k)=>`<li><span class="num">${k+1}</span>${L(h)}</li>`).join("")}</ol></div>
       <div class="btnrow"><button class="btn lg" id="go">${I("play")}${t("go")}</button><span class="pill">${I("clock")}${r.mins} ${t("min")}</span></div>
     </div>
     <div class="illus" aria-hidden="true">${I(r.icon)}</div>
@@ -774,7 +800,7 @@ function showLesson(i, line, mood){
       ${all?`<span class="badge done">${I("check")}${t("allDone")}</span>`:""}
     </div>
     <div class="say">${mascot(mood||"happy",64)}<div class="bubble">${esc(line)}</div></div>
-    <div class="learn"><span class="tile">${I("bulb")}</span><div><p class="eyebrow">${t("learned")}</p><h3 style="margin-top:4px">${L(r.term)}</h3><p>${L(r.lesson)}</p></div></div>
+    <div class="learn"><span class="tile">${I("bulb")}</span><div><p class="eyebrow">${t("learned")}</p><h3 style="margin-top:4px">${L(r.term)}</h3><p>${L(r.lesson)}</p><p style="margin-top:10px"><b>${t("realLife")}:</b> ${L(r.real)}</p></div></div>
     <div class="btnrow"><button class="btn lg" id="nx">${I("grid")}${t("backHub")}</button></div>
   </div></main>`);
   sfx.win(); announce(`+${S.scores[i]} ${t("pts")}. ${L(r.term)}`);
@@ -859,7 +885,10 @@ function round1(){
     if(id!==RUN) return;
     const line = n>=7 ? fmt(t("r1Good"),{n}) : fmt(t("r1Bad"),{n});
     say(line, n>=6?"happy":"sad");
-    $("#stage").insertAdjacentHTML("beforeend", `<p class="sum">${fmt(t("r1Sum"),{a:right,n})}</p><div class="btnrow center" style="margin-top:14px"><button class="btn lg" id="nx">${t("next")}${I("right")}</button></div>`);
+    const cn=TX.colours[LI()], gC=new Set(data.filter(x=>x.y).map(x=>x.m.color)), fC=new Set(data.filter(x=>!x.y).map(x=>x.m.color));
+    const shared=[...gC].filter(c=>fC.has(c)).length;
+    const why = !gC.size||!fC.size ? t("wOne") : n===8||shared===gC.size&&shared===fC.size ? t("wGood") : shared===0 ? fmt(t("wBias"),{g:[...gC].map(c=>cn[c]).join(" / ")}) : t("wPart");
+    $("#stage").insertAdjacentHTML("beforeend", `<div class="learn" style="margin-top:16px"><span class="tile">${I("bulb")}</span><div><p class="eyebrow">${t("why")}</p><p>${why}</p></div></div><p class="sum" style="margin-top:12px">${fmt(t("r1Sum"),{a:right,n})}</p><div class="btnrow center" style="margin-top:14px"><button class="btn lg" id="nx">${t("next")}${I("right")}</button></div>`);
     $("#nx").onclick=()=>showLesson(0, line, n>=6?"happy":"sad"); $("#nx").focus();
   }
 }
@@ -869,7 +898,8 @@ function round2(){
   const nAI=4+rnd(3), items = shuffle([...shuffle(R2.filter(x=>x.ai)).slice(0,nAI), ...shuffle(R2.filter(x=>!x.ai)).slice(0,10-nAI)]);
   screen("r2", header("game",1)+`<main class="wrap" style="max-width:820px"><div class="card enter">
     <div class="ghead"><div class="row" style="gap:8px"><span class="counter" id="qn"></span><span id="stk"></span></div><h2 style="font-size:1.4rem">${t("r2Q")}</h2></div>
-    <div class="stage" id="item" style="min-height:250px"></div>
+    <p class="center" style="margin-top:-6px"><span class="hint">${I("bulb")}${t("r2Rule")}</span></p>
+    <div class="stage" id="item" style="min-height:240px"></div>
     <div class="tbar" role="presentation"><div id="tf"></div></div>
     <div class="btnrow center" style="margin-top:22px"><button class="btn lg choice" id="bA">${I("cpu")}${t("aiBtn")}</button><button class="btn lg secondary choice" id="bN">${I("off")}${t("notBtn")}</button></div>
     <div class="fb" id="fb" role="status"></div></div></main>`);
@@ -891,7 +921,7 @@ function round2(){
     $("#stk").innerHTML = mult()>1?`<span class="streak">${I("flame")}${fmt(t("streak"),{m:mult()})}</span>`:"";
     const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
     fb.innerHTML=`<span class="ico">${I(ok?"check":"x")}</span><span><b>${v===null?t("timeUp"):ok?t("correct"):t("wrong")}</b> ${it.ai?t("isAI"):t("notAI")} ${L(it.x)}</span>`;
-    later(()=>{ k++; if(k<items.length) show(); else showLesson(1, fmt(t("r2Done"),{n}), n>=7?"happy":"sad"); }, 2100);
+    later(()=>{ k++; if(k<items.length) show(); else showLesson(1, fmt(t(n>=6?"r2Done":"r2Low"),{n}), n>=7?"happy":"sad"); }, 2100);
   }
   $("#bA").onclick=()=>answer(1); $("#bN").onclick=()=>answer(0);
   later(show,250);
@@ -902,6 +932,7 @@ function round3(){
   const nf=3+rnd(3), qs = shuffle([...shuffle(R3.filter(x=>x.f)).slice(0,nf), ...shuffle(R3.filter(x=>!x.f)).slice(0,8-nf)]);
   const id = screen("r3", header("game",2)+`<main class="wrap" style="max-width:820px"><div class="card enter">
     <div class="ghead"><span class="counter" id="qn"></span><h2 style="font-size:1.4rem">${t("r3Q")}</h2></div>
+    <p style="margin-bottom:10px"><span class="hint">${I("bulb")}${t("r3Tip")}</span></p>
     <div class="chat" id="chat" aria-live="polite"></div>
     <div class="tbar" style="margin-top:16px;visibility:hidden" id="tb"><div id="tf"></div></div>
     <div class="btnrow center" id="btns" style="visibility:hidden;margin-top:16px"><button class="btn lg success choice" id="bT">${I("check")}${t("trueBtn")}</button><button class="btn lg danger choice" id="bF">${I("x")}${t("fibBtn")}</button></div>
@@ -932,7 +963,7 @@ function round3(){
     $("#nxw").style.display="flex"; $("#nx").focus();
   }
   $("#bT").onclick=()=>answer(false); $("#bF").onclick=()=>answer(true);
-  $("#nx").onclick=()=>{ sfx.click(); k++; if(k<qs.length) ask(); else { if(n===qs.length) S.scores[2]+=15; showLesson(2, fmt(t("r3Done"),{n}), n>=6?"happy":"sad"); } };
+  $("#nx").onclick=()=>{ sfx.click(); k++; if(k<qs.length) ask(); else { if(n===qs.length) S.scores[2]+=15; showLesson(2, fmt(t(n>=6?"r3Done":"r3Low"),{n}), n>=6?"happy":"sad"); } };
   ask();
 }
 
@@ -948,6 +979,7 @@ function round4(){
         <div class="stats"><div class="stat"><b class="num" id="sR">0</b><span>${t("r4Route")}</span></div><div class="stat"><b class="num" id="sL">0/${MAXL}</b><span>${t("lava")}</span></div><div class="stat"><b class="num" id="sA">0</b><span>${t("r4Attempt")}</span></div></div>
         <div><p class="small" style="font-weight:700;margin-bottom:6px">${t("r4Chart")}</p><div class="chart" id="chart" aria-hidden="true"></div>
           <div class="legend" style="margin-top:8px"><span><b style="background:var(--success)"></b>${t("legWin")}</span><span><b style="background:#F87171"></b>${t("legLava")}</span><span><b style="background:#CBD5E1"></b>${t("legTime")}</span></div></div>
+        <p class="small" style="padding:10px 12px;border-radius:12px;background:var(--primary-soft);color:#312E81;font-weight:600">${t("r4Reward")}</p>
         <p class="small" style="font-weight:700" id="pot"></p>
         <p class="small" style="font-weight:700;color:#9F1239" id="risk"></p>
         <p class="small muted">${t("r4Memory")}</p>
@@ -1054,7 +1086,7 @@ window.addEventListener("message", e=>{
   const d=e.data||{}; if(S.cur!=="r5") return;
   if(d.type==="dash-done"){
     const m=Math.max(1,Math.min(10,d.total|0)), n=Math.max(0,Math.min(m,d.correct|0));
-    S.scores[4]=Math.round(n/m*100);
+    const sc=+d.score; S.scores[4]= sc>0 ? Math.min(200,Math.round(sc/12)) : 0;
     showLesson(4, fmt(t("r5Done"),{n,m}), n/m>=.6?"happy":"sad");
   } else if(d.type==="dash-idle"){ S.name=""; showTitle(); }
 });
