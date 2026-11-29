@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "lb": {
+      ".read": true,
+      "$day": {
+        ".indexOn": ["s"],
+        ".validate": "$day.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)",
+        "$id": {
+          ".write": "newData.exists()",
+          ".validate": "$id.length <= 24 && newData.hasChildren(['n', 'a', 's', 'ts'])",
+          "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 14" },
+          "a": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 7" },
+          "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000" },
+          "ts": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "$other": { ".read": false, ".write": false }
+  }
+}

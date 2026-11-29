@@ -35,6 +35,16 @@ These are real AI techniques: Game 1 trains a small Naive Bayes classifier on th
 - **Photo credits:** licences are listed on the Photo credits screen of the standalone game. Keep that screen: the CC BY / CC BY-SA licences require it.
 - **Adding pairs:** put `name-real.jpg` and `name-ai.jpg` in `ai-or-real/img/`, then add an entry to `PAIRS` with a difficulty (`"d": 1`, `2` or `3`) and a clue in both languages.
 
+## Shared live leaderboard (Firebase)
+- **What it does:** scores from every device are saved to a Firebase Realtime Database (project `bot-bootcamp`, Singapore). The booth screen and visitors' phones show the same "Top trainers today" board, and it updates live. The badge reads **Live · shared** when connected, or **This device only** when offline. Offline, the game falls back to the device's own scores.
+- **Address:** set in `CONFIG.firebaseDb` in `index.html`. Clear it (`""`) to go back to device-only scores.
+- **Daily reset:** scores are stored per day (`/lb/YYYY-MM-DD/`), so the board resets automatically each day.
+- **Security rules:** in `database.rules.json`, already published. Anyone can read the board. Writes must be a valid score (name 1–14 characters, avatar 0–7, score 0–1000). Deleting entries and writing anywhere else is blocked.
+- **Name filter:** nicknames with common rude words (English and BM) become "Trainer ###".
+- **Removing a name:** in the Firebase console, open Realtime Database → Data → `lb` → today's date, then delete the entry.
+- **Free plan limits:** up to 100 devices connected at once, which is plenty for a booth.
+- The standalone Real or AI? page (`/ai-or-real/`) still keeps its own on-device leaderboard.
+
 ## Booth tips
 - Play it in a browser on a tablet or laptop. Tap ⛶ on the title screen for fullscreen.
 - If nobody taps for 75 seconds, the game goes back to the title screen.
