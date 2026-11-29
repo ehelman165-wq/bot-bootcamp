@@ -368,7 +368,7 @@ const TX = {
   trueBtn:["True","Benar"], fibBtn:["It's a fib","Itu auta"],
   qOf:["Question {k} of 8","Soalan {k} daripada 8"],
   r3Done:["You judged {n} of 8 correctly. I sounded sure every time, even when I was wrong.","Anda betul {n} daripada 8. Saya kedengaran yakin setiap kali, walaupun ketika salah."],
-  r4Place:["Design a maze: tap squares to add lava. A longer route to the cookie earns more points, but I must still be able to reach it.","Reka laluan: ketik petak untuk letak lava. Laluan lebih panjang ke biskut dapat lebih mata, tapi saya mesti masih boleh sampai."],
+  r4Place:["Design a maze: tap squares to add lava. A longer route and more lava earn more points, but my training time is limited, so a very long maze is a gamble.","Reka laluan: ketik petak untuk letak lava. Laluan lebih panjang dan lebih banyak lava dapat lebih mata, tapi masa latihan saya terhad, jadi laluan yang sangat panjang ialah pertaruhan."],
   r4Train:["Start training","Mula latihan"],
   r4Blocked:["There's no path to the cookie. Remove some lava.","Tiada laluan ke biskut. Buang sedikit lava."],
   r4Max:["That's the maximum of 14 lava squares.","Itu maksimum 14 petak lava."],
@@ -381,7 +381,9 @@ const TX = {
   r4Final:["Final run, using what I learned.","Larian akhir, guna apa yang saya pelajari."],
   r4More:["Almost. Let me practise a little more.","Hampir. Biar saya berlatih lagi."],
   r4Win:["I reached the cookie without touching lava.","Saya sampai ke biskut tanpa sentuh lava."],
-  r4Meh:["Your maze was tough. I'm still learning.","Laluan anda sukar. Saya masih belajar."],
+  r4Meh:["I ran out of training time before I learned your maze. You still get consolation points.","Masa latihan saya habis sebelum saya belajar laluan anda. Anda masih dapat mata saguhati."],
+  r4Pot:["If Bobo learns it: {a} points · If not: {b}","Jika Bobo berjaya: {a} mata · Jika tidak: {b}"],
+  r4Risk:["Risky: I might not learn a route this long in time.","Berisiko: Saya mungkin tak sempat belajar laluan sepanjang ini."],
   legWin:["Found cookie","Jumpa biskut"], legLava:["Hit lava","Kena lava"], legTime:["Gave up","Berputus asa"],
   r5Done:["You found {n} of {m} real photos. You're hard to fool.","Anda jumpa {n} daripada {m} foto sebenar. Anda susah ditipu."],
   certTitle:["Certificate of achievement","Sijil pencapaian"],
@@ -415,7 +417,7 @@ const ROUNDS = [
     recap:["AI can be confidently wrong, so double-check","AI boleh salah dengan yakin, jadi semak semula"] },
   { icon:"route", tint:"#0F766E", tbg:"#CCFBF1", title:["Cookie Quest","Misi Biskut"],
     blurb:["Design the longest lava maze a robot can still learn to solve.","Reka laluan lava terpanjang yang robot masih boleh belajar selesaikan."], tag:["Reinforcement learning","Pembelajaran peneguhan"], mins:2,
-    mission:["Design a lava maze on a 7 by 7 board. The longer my route to the cookie, the more points you earn, but I have to learn it by trial and error. Make it hard, not impossible.","Reka laluan lava pada papan 7 kali 7. Lebih panjang laluan saya ke biskut, lebih banyak mata anda, tapi saya perlu mempelajarinya melalui cuba-cuba. Buat ia sukar, bukan mustahil."],
+    mission:["Design a lava maze on a 7 by 7 board. A longer route and more lava earn more points, but I have limited training time to learn it by trial and error. Go too far and I might fail.","Reka laluan lava pada papan 7 kali 7. Laluan lebih panjang dan lebih banyak lava dapat lebih mata, tapi masa latihan saya terhad untuk belajar melalui cuba-cuba. Terlalu sukar dan saya mungkin gagal."],
     term:["Reinforcement learning","Pembelajaran peneguhan"],
     lesson:["Bobo got a reward for reaching the cookie and a penalty for touching lava. After many attempts it found the best path, much like training a pet. Game AIs and robots often learn this way.","Bobo dapat ganjaran apabila sampai ke biskut dan denda apabila menyentuh lava. Selepas banyak cubaan, ia jumpa laluan terbaik, seperti melatih haiwan peliharaan. AI permainan dan robot selalunya belajar begini."],
     recap:["AI can learn by trial and error, using rewards","AI boleh belajar melalui cuba-cuba, dengan ganjaran"] },
@@ -946,11 +948,14 @@ function round4(){
         <div class="stats"><div class="stat"><b class="num" id="sR">0</b><span>${t("r4Route")}</span></div><div class="stat"><b class="num" id="sL">0/${MAXL}</b><span>${t("lava")}</span></div><div class="stat"><b class="num" id="sA">0</b><span>${t("r4Attempt")}</span></div></div>
         <div><p class="small" style="font-weight:700;margin-bottom:6px">${t("r4Chart")}</p><div class="chart" id="chart" aria-hidden="true"></div>
           <div class="legend" style="margin-top:8px"><span><b style="background:var(--success)"></b>${t("legWin")}</span><span><b style="background:#F87171"></b>${t("legLava")}</span><span><b style="background:#CBD5E1"></b>${t("legTime")}</span></div></div>
+        <p class="small" style="font-weight:700" id="pot"></p>
+        <p class="small" style="font-weight:700;color:#9F1239" id="risk"></p>
         <p class="small muted">${t("r4Memory")}</p>
       </div></div>
     <div class="btnrow center" style="margin-top:22px"><button class="btn lg" id="bT">${I("play")}${t("r4Train")}</button></div></div></main>`);
   const Q = Array.from({length:N*N},()=>[0,0,0,0]);
   let placing=true, ep=0, wins=0, trail=new Set();
+  const winPts = d => 20 + 4*(d-12) + 2*lava.size, losePts = () => 10 + lava.size;
   const grid=$("#grid");
   grid.innerHTML = Array.from({length:N*N},(_,s)=>`<button class="cell" data-s="${s}" aria-label="${s===START?"Start":s===GOAL?"Cookie":"Square "+(s+1)}"></button>`).join("");
   const cells=[...grid.children];
@@ -975,6 +980,7 @@ function round4(){
     const d=dist(), lv=level(d), df=$("#df");
     $("#sR").textContent=d||"–"; $("#sL").textContent=`${lava.size}/${MAXL}`; $("#sA").textContent=ep;
     df.className="diff d"+Math.max(0,lv); df.textContent = lv<0 ? t("r4Blocked").split(".")[0] : [t("dEasy"),t("dMed"),t("dHard"),t("dExp")][lv];
+    if(placing){ $("#pot").textContent = d ? fmt(t("r4Pot"),{a:winPts(d),b:losePts()}) : ""; $("#risk").textContent = d>=25 ? t("r4Risk") : ""; }
   };
   render(START); st();
   grid.onclick = e => {
@@ -1019,19 +1025,19 @@ function round4(){
   $("#bT").onclick = async () => {
     const d=dist();
     if(!d){ say(t("r4Blocked"),"sad"); sfx.bad(); grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake"); return; }
-    placing=false; $("#bT").parentElement.style.display="none"; sfx.click();
+    placing=false; $("#bT").parentElement.style.display="none"; sfx.click(); $("#risk").textContent="";
     say(t("r4Watch"),"think");
     for(let i=0;i<2;i++){ if(await episode(1,true)===null) return; st(); await sleep(250); if(id!==RUN) return; }
     say(t("r4Fast"),"wow");
-    for(let i=0;i<300;i++){ await episode(Math.max(.05,1-ep/180),false); if(i%3===0){ trail=new Set(); render(null); st(); await sleep(14); if(id!==RUN) return; } }
+    for(let i=0;i<100;i++){ await episode(Math.max(.05,1-ep/70),false); if(i%2===0){ trail=new Set(); render(null); st(); await sleep(28); if(id!==RUN) return; } }
     st(); say(t("r4Final"),"normal"); await sleep(600); if(id!==RUN) return;
     let ok = await finalRun(); if(ok===null) return;
-    for(let tries=0; !ok && tries<2; tries++){
+    for(let tries=0; !ok && tries<1; tries++){
       say(t("r4More"),"think");
-      for(let i=0;i<200;i++){ await episode(.15,false); if(i%4===0){ trail=new Set(); render(null); st(); await sleep(10); if(id!==RUN) return; } }
+      for(let i=0;i<70;i++){ await episode(.15,false); if(i%2===0){ trail=new Set(); render(null); st(); await sleep(28); if(id!==RUN) return; } }
       st(); ok = await finalRun(); if(ok===null) return;
     }
-    S.scores[3] = ok ? Math.min(100, 20+4*d) : Math.min(50, 10+2*d); $("#tot").textContent=total(); floatPts(S.scores[3], grid);
+    S.scores[3] = ok ? winPts(d) : losePts(); $("#tot").textContent=total(); floatPts(S.scores[3], grid);
     const line = ok ? t("r4Win") : t("r4Meh");
     say(line, ok?"happy":"sad"); if(ok) sfx.win();
     const b=document.createElement("div"); b.className="btnrow center"; b.style.marginTop="22px"; b.innerHTML=`<button class="btn lg" id="nx">${t("next")}${I("right")}</button>`;
