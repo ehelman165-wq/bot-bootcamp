@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot Bootcamp · Scan to play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#E5E8F3;font-family:"Plus Jakarta Sans",ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;color:#1E1B4B;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;margin:10mm auto;background:#F4F5FB;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16mm 16mm 12mm;box-shadow:0 10px 40px rgba(30,27,75,.18)}
+.sheet::before{content:"";position:absolute;width:150mm;height:150mm;border-radius:50%;background:#E0E7FF;top:-60mm;right:-50mm}
+.sheet::after{content:"";position:absolute;width:110mm;height:110mm;border-radius:50%;background:#FFEDD5;bottom:-45mm;left:-40mm}
+.top{position:relative;z-index:1;display:flex;align-items:center;gap:6mm;width:100%}
+.top svg{width:34mm;height:auto;flex-shrink:0}
+.eyebrow{font-size:4.2mm;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4F46E5}
+h1{margin:1mm 0 0;font-size:17mm;line-height:1;font-weight:800;letter-spacing:-.03em}
+.sub{margin-top:2.5mm;font-size:6mm;font-weight:600;color:#475569}
+.card{position:relative;z-index:1;margin-top:10mm;background:#fff;border:1px solid #DDE1F0;border-radius:10mm;padding:9mm 9mm 7mm;display:flex;flex-direction:column;align-items:center;box-shadow:inset 0 -2mm 0 rgba(30,27,75,.05),0 6mm 16mm -8mm rgba(30,27,75,.35)}
+.card img{width:112mm;height:112mm;display:block;image-rendering:pixelated}
+.scan{margin-top:6mm;display:flex;align-items:center;gap:3.5mm;padding:3mm 7mm;border-radius:999px;background:#C2410C;color:#fff;font-size:7.5mm;font-weight:800}
+.scan svg{width:8mm;height:8mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bm{margin-top:2.5mm;font-size:5mm;font-weight:600;color:#475569}
+.url{margin-top:3mm;font-size:4.1mm;font-weight:600;color:#64748B;letter-spacing:.01em}
+.games{position:relative;z-index:1;margin-top:auto;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:3mm}
+.g{background:#fff;border:1px solid #DDE1F0;border-radius:5mm;padding:3.5mm 2mm;display:flex;flex-direction:column;align-items:center;gap:2mm;text-align:center}
+.g span{width:11mm;height:11mm;border-radius:3.5mm;display:grid;place-items:center;background:var(--b);color:var(--c)}
+.g svg{width:6.5mm;height:6.5mm;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g b{font-size:3.6mm;line-height:1.2}
+.g i{font-style:normal;font-size:2.9mm;color:#64748B;line-height:1.2}
+.foot{position:relative;z-index:1;margin-top:5mm;font-size:3.6mm;color:#64748B;font-weight:600}
+.print{position:fixed;right:20px;bottom:20px;border:0;border-radius:14px;background:#4F46E5;color:#fff;font:inherit;font-weight:700;font-size:16px;padding:14px 22px;cursor:pointer;box-shadow:0 3px 0 #4338CA,0 8px 20px -8px #4338CA}
+@media print{html,body{background:#fff}.sheet{margin:0;box-shadow:none}.print{display:none}}
+</style>
+</head>
+<body>
+<button class="print" onclick="window.print()">Print poster</button>
+<div class="sheet">
+  <div class="top">
+    <svg viewBox="0 0 120 132" aria-label="Bobo the robot">
+      <line x1="60" y1="21" x2="60" y2="9" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="8" r="6" fill="#F97316" stroke="#1E1B4B" stroke-width="3"/>
+      <rect x="4" y="47" width="12" height="24" rx="6" fill="#F97316" stroke="#1E1B4B" stroke-width="3"/><rect x="104" y="47" width="12" height="24" rx="6" fill="#F97316" stroke="#1E1B4B" stroke-width="3"/>
+      <rect x="14" y="21" width="92" height="76" rx="26" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
+      <rect x="26" y="33" width="68" height="48" rx="16" fill="#1E1B4B"/>
+      <path d="M38 56 Q46 45 54 56" stroke="#A5F3FC" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M66 56 Q74 45 82 56" stroke="#A5F3FC" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 66 Q60 74 70 66" stroke="#A5F3FC" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="36" y="101" width="48" height="27" rx="10" fill="#4F46E5" stroke="#1E1B4B" stroke-width="4"/><circle cx="60" cy="114.5" r="5" fill="#FFFFFF"/>
+    </svg>
+    <div>
+      <div class="eyebrow">AI mini-games · Permainan mini AI</div>
+      <h1>Bot Bootcamp</h1>
+      <div class="sub">Can you train a robot's brain?<br>Bolehkah anda melatih otak robot?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="qr-play.png" alt="QR code to play Bot Bootcamp">
+    <div class="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Scan to play on your phone</div>
+    <div class="bm">Imbas untuk main di telefon anda</div>
+    <div class="url">ehelman165-wq.github.io/bot-bootcamp</div>
+  </div>
+
+  <div class="games">
+    <div class="g" style="--b:#EEF2FF;--c:#4F46E5"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="5.5" r="2"/><circle cx="19" cy="5.5" r="2"/><circle cx="5" cy="18.5" r="2"/><circle cx="19" cy="18.5" r="2"/><path d="M6.6 7l3.6 3.4M17.4 7l-3.6 3.4M6.6 17l3.6-3.4M17.4 17l-3.6-3.4"/></svg></span><b>Teach Bobo</b><i>Machine learning</i></div>
+    <div class="g" style="--b:#E0F2FE;--c:#0369A1"><span><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/></svg></span><b>AI or Not?</b><i>What counts as AI</i></div>
+    <div class="g" style="--b:#FEF3C7;--c:#B45309"><span><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.4A8 8 0 1 1 20.5 11.5z"/><path d="M12.5 7.5v4.5"/><path d="M12.5 15.5h.01"/></svg></span><b>Catch the Fib</b><i>Hallucination</i></div>
+    <div class="g" style="--b:#CCFBF1;--c:#0F766E"><span><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><b>Cookie Quest</b><i>Reinforcement learning</i></div>
+    <div class="g" style="--b:#FCE7F3;--c:#BE185D"><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="M21 15.5l-5-5L6 20"/></svg></span><b>Real or AI?</b><i>Deepfakes</i></div>
+  </div>
+  <div class="foot">5 games · about 8 minutes · English &amp; Bahasa Melayu</div>
+</div>
+</body>
+</html>
