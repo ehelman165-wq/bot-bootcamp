@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#EEF1FA">
+<meta name="theme-color" content="#7CC8FF">
 <title>Real or AI? · Bot Bootcamp</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='22' rx='6' fill='%23BE185D'/%3E%3Ccircle cx='12' cy='13' r='3' fill='%23fff'/%3E%3Cpath d='M29 22l-8-7-14 12' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#EEF1FA; --card:#FFFFFF; --fg:#1E1B4B; --fg-2:#475569; --fg-3:#586379; --border:#DDE1F0; --border-2:#C7D2FE;
@@ -117,6 +117,34 @@ input.name:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 @media (max-width:640px){.how{grid-template-columns:1fr}.pair{gap:8px}.pair figcaption{font-size:.78rem;height:28px;padding:0 9px}.hpill{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){.card,.count{animation:none}#prompt,#bobo{transition:none}}
+
+/* ===== GAME SKIN (matches Bot Bootcamp) ===== */
+:root{--ink:#1E1B4B;--fd:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;--font:"Nunito",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--yel:#FFC83D;--bounce:cubic-bezier(.34,1.56,.64,1)}
+html,body{background:#B4E2FF;font-weight:600}
+.h1,h2,h3,.eyebrow,.btn,.hpill,#prompt,#timer,.count,.vhead h2,.rankpill,.big,.langs button{font-family:var(--fd)}
+.h1{font-weight:700;letter-spacing:0}
+.card{border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
+.btn{border:3px solid var(--ink);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 5px 0 var(--ink);font-weight:600;transition:transform .16s var(--bounce),box-shadow .16s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 7px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),0 1px 0 var(--ink)}
+.btn.accent{--b:var(--yel);--c:var(--ink)}
+.btn.secondary{--b:#fff;--c:var(--ink)}
+.hpill,.ibtn,.langs,#combo span{border:2.5px solid var(--ink)!important;box-shadow:0 3px 0 var(--ink)}
+.hpill .star{color:var(--ink)}
+.hpill:has(.star){background:#FFE27A}
+#prompt{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);background:#fff;color:var(--ink)}
+#prompt.hurry{background:#FB7185;color:var(--ink)}
+#timer{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
+#timer.hurry{background:#FB7185;color:var(--ink)}
+.how div,.tips li,.lb,.clue,input.name,.vico,.count{border:3px solid var(--ink)!important}
+.how div,.tips li{box-shadow:0 3px 0 var(--ink)}
+.how .tile,.clue .tile,.tips li span{border:2px solid var(--ink)}
+input.name{box-shadow:0 4px 0 var(--ink)}
+.pair img{box-shadow:0 0 0 4px var(--fc),0 0 0 7px var(--ink)}
+.pair figcaption{border:2px solid var(--ink)}
+.count{box-shadow:0 8px 0 var(--ink)}
+.langs button[aria-pressed="true"]{background:var(--ink)}
+.rankpill{border:2.5px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -573,12 +601,12 @@ let fork=null, particles=[], state="title", shake=0;
 function drawScene(){
   const hz=HZ();
   // sky (soft daylight)
-  const g=ctx.createLinearGradient(0,0,0,hz); g.addColorStop(0,"#C7D2FE"); g.addColorStop(.7,"#E0E7FF"); g.addColorStop(1,"#FFEBDD");
+  const g=ctx.createLinearGradient(0,0,0,hz); g.addColorStop(0,"#7CC8FF"); g.addColorStop(.7,"#B4E2FF"); g.addColorStop(1,"#E6F6FF");
   ctx.fillStyle=g; ctx.fillRect(0,0,W,hz+1);
   // sun
   const sr=Math.min(W,H)*.11, sx=W*.5, sy=hz-sr*.35;
-  ctx.fillStyle="rgba(253,186,116,.35)"; ctx.beginPath(); ctx.arc(sx,sy,sr*1.5,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#FDBA74"; ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(255,226,122,.4)"; ctx.beginPath(); ctx.arc(sx,sy,sr*1.5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#FFE27A"; ctx.beginPath(); ctx.arc(sx,sy,sr,0,Math.PI*2); ctx.fill();
   // skyline (back + front layers) with twin towers
   ctx.fillStyle="rgba(129,140,248,.35)";
   skyline.forEach(([x,w,h])=>ctx.fillRect(x*W,hz-h*H*1.25,w*W-3,h*H*1.25));
@@ -594,7 +622,7 @@ function drawScene(){
     const a0=i*3-(travel%6), a1=a0+3; if(a1<0) continue;
     const y0=yAt(dOf(Math.max(a0,0))), y1=yAt(dOf(a1));
     const even=(Math.floor((i*3-(travel%6)+travel)/3)%2+2)%2===0;
-    ctx.fillStyle=even?"#D9DFF3":"#E4E8F6"; ctx.fillRect(0,y1,W,y0-y1+1);
+    ctx.fillStyle=even?"#79D17A":"#86D886"; ctx.fillRect(0,y1,W,y0-y1+1);
   }
   // road
   ctx.fillStyle="#3B4073"; ctx.beginPath(); ctx.moveTo(W/2-1,hz); ctx.lineTo(W/2+1,hz); ctx.lineTo(W/2+R,H); ctx.lineTo(W/2-R,H); ctx.fill();
