@@ -142,8 +142,6 @@ input.name:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(79,70,229
 <script>
 /* ================= EDIT THESE FOR YOUR BOOTH ================= */
 const CONFIG = {
-  by: "UiTM · AI Engineering",
-  event: "Pesta Buku Antarabangsa Selangor",
   forksPerRun: 10,
   lives: 3,
   idleSeconds: 60
@@ -154,6 +152,7 @@ const CONFIG = {
 const PAIRS = [
 {
 "id": "hedgehog",
+"d": 2,
 "name": [
 "Hedgehog",
 "Landak"
@@ -167,6 +166,7 @@ const PAIRS = [
 },
 {
 "id": "capybara",
+"d": 1,
 "name": [
 "Capybara",
 "Kapibara"
@@ -180,6 +180,7 @@ const PAIRS = [
 },
 {
 "id": "cow",
+"d": 1,
 "name": [
 "Cow",
 "Lembu"
@@ -193,6 +194,7 @@ const PAIRS = [
 },
 {
 "id": "camel",
+"d": 2,
 "name": [
 "Camel",
 "Unta"
@@ -206,6 +208,7 @@ const PAIRS = [
 },
 {
 "id": "donut",
+"d": 2,
 "name": [
 "Donut",
 "Donat"
@@ -219,6 +222,7 @@ const PAIRS = [
 },
 {
 "id": "apple",
+"d": 3,
 "name": [
 "Green apple",
 "Epal hijau"
@@ -232,6 +236,7 @@ const PAIRS = [
 },
 {
 "id": "fishcurry",
+"d": 2,
 "name": [
 "Fish curry",
 "Kari ikan"
@@ -245,6 +250,7 @@ const PAIRS = [
 },
 {
 "id": "lake",
+"d": 1,
 "name": [
 "Mountain lake",
 "Tasik gunung"
@@ -258,6 +264,7 @@ const PAIRS = [
 },
 {
 "id": "coast",
+"d": 3,
 "name": [
 "Seaside town",
 "Pekan tepi laut"
@@ -271,6 +278,7 @@ const PAIRS = [
 },
 {
 "id": "car",
+"d": 3,
 "name": [
 "Classic car",
 "Kereta klasik"
@@ -284,6 +292,7 @@ const PAIRS = [
 },
 {
 "id": "huts",
+"d": 2,
 "name": [
 "Beach huts",
 "Pondok pantai"
@@ -297,6 +306,7 @@ const PAIRS = [
 },
 {
 "id": "stars",
+"d": 3,
 "name": [
 "Night sky",
 "Langit malam"
@@ -460,7 +470,7 @@ const TX = {
   eyebrow:["Bot Bootcamp · Game 5","Bot Bootcamp · Permainan 5"],
   title:["Real or AI?","Real atau AI?"],
   tag:["Can you spot the real photo?","Boleh kenal foto yang sebenar?"],
-  intro:["AI can now make pictures that look real. At every fork in the road, one picture is a real photo and the other was made by AI. Run to the real photo.","AI kini boleh hasilkan gambar yang nampak benar. Di setiap simpang, satu gambar ialah foto sebenar dan satu lagi dibuat oleh AI. Lari ke foto sebenar."],
+  intro:["AI can now make pictures that look real. At every fork in the road, one picture is a real photo and the other was made by AI. Run to the real photo. The pictures get harder and your thinking time gets shorter.","AI kini boleh hasilkan gambar yang nampak benar. Di setiap simpang, satu gambar ialah foto sebenar dan satu lagi dibuat oleh AI. Lari ke foto sebenar. Gambar semakin sukar dan masa berfikir semakin singkat."],
   h1:["Swipe, tap or use the arrow keys","Leret, ketik atau guna kekunci anak panah"],
   h2:["Choose the real photo","Pilih foto sebenar"],
   h3:["Three wrong answers ends the run","Tiga jawapan salah tamatkan larian"],
@@ -500,6 +510,7 @@ const TX = {
   player:["Runner","Pelari"],
   reset:["Reset today's scores","Set semula markah hari ini"],
   resetQ:["Clear today's leaderboard?","Padam papan markah hari ini?"],
+  easy:["Easy","Mudah"], medium:["Medium","Sederhana"], hard:["Hard","Sukar"],
   lives:["Lives left","Nyawa berbaki"], streak:["streak","berturut"], sound:["Sound","Bunyi"], home:["Home","Utama"], full:["Fullscreen","Skrin penuh"]
 };
 const RANKS=[[0,["Fooled by AI","Ditipu AI"]],[4,["Sharp eye","Mata tajam"]],[7,["Photo detective","Detektif foto"]],[10,["Reality master","Mahaguru realiti"]]];
@@ -531,7 +542,7 @@ let LANG=localStorage.getItem("bb_lang")||"en";
 /* Mission mode: BOT BOOTCAMP opens this page as Mission 5 (?mission=1&lang=en) and gets the score back. */
 const PARAMS=new URLSearchParams(location.search), MISSION=PARAMS.get("mission")==="1";
 if(PARAMS.get("lang")) LANG=PARAMS.get("lang")==="ms"?"ms":"en";
-if(MISSION) CONFIG.forksPerRun=5;
+if(MISSION) CONFIG.forksPerRun=6;
 const LI=()=>LANG==="ms"?1:0, t=k=>TX[k][LI()], L=a=>Array.isArray(a)?a[LI()]:a;
 let muted=false, AC=null;
 function tone(f,d=.12,type="sine",v=.15,when=0){ if(muted)return; try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t0=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain(); o.type=type;o.frequency.setValueAtTime(f,t0); g.gain.setValueAtTime(v,t0); g.gain.exponentialRampToValueAtTime(.001,t0+d); o.connect(g).connect(AC.destination); o.start(t0); o.stop(t0+d+.03);}catch(e){} }
@@ -672,7 +683,8 @@ function nextFork(){
   fork={pair:p, aiSide:rnd(2), pos:travel+110, choice:null, broken:null, chosenAt:0, appear:0, waitStart:0, resolved:false, imgAI:img(p.ai), imgReal:img(p.real)};
   speed=baseSpeed; state="run"; hud();
 }
-const WAIT_A=1.5, WAIT_MS=10000, SLOW_A=32, CRAWL=1.4, START_SPEED=20, MAX_SPEED=28;
+const waitMs=()=>Math.max(WAIT_MIN, WAIT_BASE-G.idx*(MISSION?1200:700));
+const WAIT_A=1.5, WAIT_BASE=10000, WAIT_MIN=4000, SLOW_A=32, CRAWL=1.4, START_SPEED=20, MAX_SPEED=28;
 function choose(side){
   if(state!=="run"||!fork||fork.choice!==null) return;
   const a=fork.pos-travel; if(a>70) return;
@@ -686,8 +698,8 @@ function resolve(){
   let gained=0;
   if(ok){
     G.correct++; G.combo++;
-    const waited=fork.waitStart?(fork.chosenAt-fork.waitStart)/WAIT_MS:0;
-    gained=Math.round((100+Math.max(0,50-waited*50))*(1+Math.min(G.combo-1,4)*.25));
+    const waited=fork.waitStart?(fork.chosenAt-fork.waitStart)/waitMs():0;
+    gained=Math.round((60+30*(p.d||2)+Math.max(0,50-waited*50))*(1+Math.min(G.combo-1,4)*.25));
     G.score+=gained; sfx.smash(); flash("#86EFAC"); face("happy");
     baseSpeed=Math.min(MAX_SPEED,baseSpeed+0.8);
   } else {
@@ -717,14 +729,14 @@ function update(dt){
     let a=fork.pos-travel;
     if(fork.resolved && fork.choice<0){ speed=0; }
     else if(fork.choice===null){
-      if(a<=70 && !fork.appear){ fork.appear=1; promptTxt(t("which"),false); $("#prompt").classList.add("on"); $("#timer").classList.remove("hurry"); }
+      if(a<=70 && !fork.appear){ fork.appear=1; promptTxt(t("which")+" · "+t(["","easy","medium","hard"][fork.pair.d||2]),false); $("#prompt").classList.add("on"); $("#timer").classList.remove("hurry"); }
       // sprint, then brake hard near the pictures and creep in slowly so players can study them
       if(a>SLOW_A) speed=baseSpeed;
       else { const k=(a-WAIT_A)/(SLOW_A-WAIT_A); speed=Math.max(CRAWL, baseSpeed*k*k); }
       if(a<=WAIT_A+0.05){
         speed=0; travel=fork.pos-WAIT_A;
         if(!fork.waitStart){ fork.waitStart=performance.now(); bobo.classList.add("stop"); }
-        const left=WAIT_MS-(performance.now()-fork.waitStart), s=Math.ceil(left/1000);
+        const left=waitMs()-(performance.now()-fork.waitStart), s=Math.ceil(left/1000);
         const tm=$("#timer"); tm.style.opacity=1; if(tm.textContent!==String(s)){ tm.textContent=s; if(s<=3) { sfx.tick(); promptTxt(t("hurry"),true); tm.classList.add("hurry"); } }
         if(left<=0){ $("#prompt").classList.remove("on"); tm.style.opacity=0; resolveTimeout(); }
       }
@@ -796,7 +808,7 @@ function showTitle(){
     <div class="field"><label for="nm">${t("nameL")}</label><input class="name" id="nm" maxlength="14" placeholder="${t("namePh")}" autocomplete="off"></div>
     <div class="btnrow"><button class="btn lg accent" id="go">${I("play")}${t("start")}</button></div>
     ${lbHTML(5)}
-    <div class="links"><span>${esc(CONFIG.by)} · ${esc(CONFIG.event)}</span><span><a class="linkish" href="../index.html">${t("other")}</a> <button class="linkish" id="cr">${t("credits")}</button> <button class="linkish" id="rs">${t("reset")}</button></span></div>
+    <div class="links"><span></span><span><a class="linkish" href="../index.html">${t("other")}</a> <button class="linkish" id="cr">${t("credits")}</button> <button class="linkish" id="rs">${t("reset")}</button></span></div>
   </div>`);
   document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ LANG=b.dataset.l; localStorage.setItem("bb_lang",LANG); showTitle(); });
   $("#fs").onclick=()=>{ const d=document.documentElement; if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d); else document.exitFullscreen(); };
@@ -813,7 +825,12 @@ function showCredits(){
 }
 async function startGame(){
   Object.assign(G,{score:0,lives:CONFIG.lives,idx:0,correct:0,combo:0}); baseSpeed=START_SPEED;
-  G.queue=shuffle(PAIRS).slice(0,Math.min(CONFIG.forksPerRun,PAIRS.length));
+  const pick=n=>{ const by=d=>shuffle(PAIRS.filter(x=>x.d===d)); const e=by(1),m=by(2),h=by(3); const q=[];
+    const want=[Math.round(n*.3),Math.round(n*.4)]; want.push(n-want[0]-want[1]);
+    q.push(...e.slice(0,want[0]),...m.slice(0,want[1]),...h.slice(0,want[2]));
+    const rest=shuffle(PAIRS.filter(x=>!q.includes(x))); while(q.length<n&&rest.length) q.push(rest.shift());
+    return q.sort((a,b)=>a.d-b.d); };
+  G.queue=pick(Math.min(CONFIG.forksPerRun,PAIRS.length));
   // preload pictures for this run
   show(`<div class="card" style="width:min(460px,100%)"><p style="font-weight:700">${t("loading")}</p><div class="load"><div id="lb"></div></div></div>`);
   const srcs=G.queue.flatMap(p=>[p.real,p.ai]); let done=0;

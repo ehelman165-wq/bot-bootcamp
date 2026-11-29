@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#F4F5FB">
-<title>Bot Bootcamp · AI mini-games by UiTM AI Engineering</title>
+<title>Bot Bootcamp · AI mini-games</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='22' rx='8' fill='%234F46E5'/%3E%3Crect x='8' y='11' width='16' height='10' rx='4' fill='%231E1B4B'/%3E%3Ccircle cx='12.5' cy='16' r='2' fill='%23A5F3FC'/%3E%3Ccircle cx='19.5' cy='16' r='2' fill='%23A5F3FC'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +177,21 @@ ul.clean{list-style:none;margin:0;padding:0}
 .memrow svg{animation:enter var(--t-med) var(--ease) both}
 .spinner{width:56px;height:56px;border-radius:50%;border:5px solid var(--primary-soft);border-top-color:var(--primary);animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.exam{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.exam{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
+.pool{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:var(--r-lg);background:#F6F7FC;border:2px solid var(--border);cursor:pointer;font:inherit;color:inherit;transition:border-color var(--t-fast),background var(--t-fast),transform var(--t-fast)}
+.pick:hover{border-color:var(--border-2)}
+.pick[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.pick .tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;visibility:hidden}
+.pick[aria-pressed="true"] .tick{visibility:visible}
+.lab{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:.78rem;font-weight:800}
+.lab.f{background:var(--success-soft);color:#14532D}.lab.g{background:#FFE4E6;color:#9F1239}
+.lab.tr{background:var(--warn-soft);color:#7C2D12}
+.streak{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:#FFF1E7;color:var(--accent-600);font-weight:800;font-size:.9rem}
+.conf{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.85rem;font-weight:700;color:var(--fg-2)}
+.conf b{color:var(--primary)}
+.diff{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-weight:800;font-size:.85rem}
+.diff.d0{background:#E2E8F0;color:#334155}.diff.d1{background:var(--warn-soft);color:#7C2D12}.diff.d2{background:#FFE4E6;color:#9F1239}.diff.d3{background:var(--fg);color:#fff}
 .ecard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border-radius:var(--r-lg);background:#F6F7FC;border:2px solid transparent;transition:border-color var(--t-fast),background var(--t-fast)}
 .ecard.now{border-color:var(--primary)}
 .ecard.ok{border-color:#86EFAC;background:#F0FDF4}
@@ -207,7 +221,7 @@ ul.clean{list-style:none;margin:0;padding:0}
 .typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-5px)}}
 .r4main{display:flex;gap:24px;justify-content:center;align-items:flex-start;margin-top:20px;flex-wrap:wrap}
-.grid{--cs:min(12.5vw,60px);display:grid;grid-template-columns:repeat(6,var(--cs));gap:6px;padding:10px;background:#F6F7FC;border:1px solid var(--border);border-radius:var(--r-lg)}
+.grid{--cs:min(11.2vw,54px);display:grid;grid-template-columns:repeat(var(--n,6),var(--cs));gap:6px;padding:10px;background:#F6F7FC;border:1px solid var(--border);border-radius:var(--r-lg)}
 .cell{width:var(--cs);height:var(--cs);border-radius:12px;background:#fff;border:1px solid var(--border);display:grid;place-items:center;cursor:pointer;position:relative;transition:background var(--t-fast)}
 .cell svg{width:58%;height:58%}
 .cell.lava{background:var(--danger-soft);border-color:#FCA5A5;color:var(--danger)}
@@ -221,8 +235,8 @@ ul.clean{list-style:none;margin:0;padding:0}
 .stat{padding:10px 12px;border-radius:var(--r-md);background:#F6F7FC;border:1px solid var(--border)}
 .stat b{display:block;font-size:1.4rem;font-weight:800;line-height:1.1}
 .stat span{font-size:.78rem;color:var(--fg-3);font-weight:600}
-.chart{display:flex;align-items:flex-end;height:100px;gap:1px;padding:6px;border-radius:var(--r-md);background:#F6F7FC;border:1px solid var(--border)}
-.chart i{flex:1;min-width:1px;background:#CBD5E1;border-radius:2px 2px 0 0}
+.chart{display:flex;align-items:flex-end;height:100px;gap:0;overflow:hidden;padding:6px;border-radius:var(--r-md);background:#F6F7FC;border:1px solid var(--border)}
+.chart i{flex:1 1 0;min-width:0;background:#CBD5E1;border-radius:2px 2px 0 0}
 .chart i.win{background:var(--success)}.chart i.lava{background:#F87171}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--fg-2);font-weight:600}
 .legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
@@ -263,6 +277,7 @@ ul.clean{list-style:none;margin:0;padding:0}
   .bar{padding:0 12px;grid-template-columns:auto 1fr auto}
   .brand .wm,.bar-c .t,.back .lbl,.hide-sm{display:none}
   .exam{grid-template-columns:repeat(2,1fr)}
+  .pool{grid-template-columns:repeat(3,1fr)}
   .wrap{padding:20px 14px 40px}
   .choice{min-width:0;flex:1}
 }
@@ -277,10 +292,6 @@ ul.clean{list-style:none;margin:0;padding:0}
 <script>
 /* ================= EDIT THESE FOR YOUR BOOTH ================= */
 const CONFIG = {
-  by: "UiTM · AI Engineering",
-  event: "Pesta Buku Antarabangsa Selangor",
-  cta: ["Want to build real AI? Study AI Engineering at UiTM.", "Mahu bina AI sebenar? Belajar Kejuruteraan AI di UiTM."],
-  ctaSub: ["Ask the students at this booth how the course works.", "Tanya pelajar di reruai ini tentang kursus ini."],
   idleSeconds: 75   // return to the start screen after this many seconds without a tap
 };
 /* ============================================================= */
@@ -289,7 +300,8 @@ const TX = {
   tagline:["Can you train a robot's brain?","Bolehkah anda melatih otak robot?"],
   heroSub:["Five quick games that show how artificial intelligence learns, makes mistakes, and sometimes fools us. Play any game, in any order.","Lima permainan pantas yang menunjukkan bagaimana kecerdasan buatan belajar, membuat silap, dan kadangkala menipu kita. Main mana-mana, ikut suka."],
   play:["Start playing","Mula bermain"],
-  fGames:["5 games","5 permainan"], fTime:["About 5 minutes","Lebih kurang 5 minit"], fAge:["Ages 7 and up","Umur 7 ke atas"],
+  eyebrow:["AI mini-games","Permainan mini AI"],
+  fGames:["5 games","5 permainan"], fTime:["About 8 minutes","Lebih kurang 8 minit"], fAge:["Ages 7 and up","Umur 7 ke atas"],
   inside:["What's inside","Kandungan"],
   top:["Top trainers today","Jurulatih terbaik hari ini"],
   noScores:["No scores yet. Be the first.","Belum ada markah. Jadilah yang pertama."],
@@ -308,7 +320,23 @@ const TX = {
   progress:["{n} of 5 games played","{n} daripada 5 permainan dimainkan"],
   newG:["New","Baru"], best:["Best","Terbaik"], playG:["Play","Main"], replay:["Play again","Main semula"],
   cert:["Get my certificate","Dapatkan sijil saya"],
-  certCardT:["Your certificate","Sijil anda"],
+  scoreCardT:["Your score","Markah anda"],
+  scoreCardP:["Your best score in each game counts. Play all five to reach the top rank.","Markah terbaik setiap permainan dikira. Main kelima-lima untuk pangkat tertinggi."],
+  rankToday:["#{n} on today's leaderboard","#{n} dalam papan markah hari ini"],
+  finish:["Done, next player","Selesai, pemain seterusnya"],
+  streak:["Streak x{m}","Berturut x{m}"],
+  conf:["Bobo's confidence: {p}%","Keyakinan Bobo: {p}%"],
+  r1L1:["Level 1 of 2","Tahap 1 daripada 2"], r1L2:["Level 2 of 2","Tahap 2 daripada 2"],
+  r1Fast:["Label each monster before the timer runs out. Faster answers earn more.","Labelkan setiap raksasa sebelum masa tamat. Lebih pantas, lebih mata."],
+  r1Pick:["Now pick 4 examples to teach me. I notice colour first, then horns. Choose carefully: the exam has tricky monsters.","Sekarang pilih 4 contoh untuk ajar saya. Saya perasan warna dahulu, kemudian tanduk. Pilih dengan teliti: peperiksaan ada raksasa yang mengelirukan."],
+  r1Picked:["{n} of 4 picked","{n} daripada 4 dipilih"],
+  r1Train:["Train Bobo","Latih Bobo"],
+  r1Good:["Great choice of data. I got {n} of 8 right, even the tricky ones.","Pilihan data yang bagus. Saya dapat {n} daripada 8 betul, termasuk yang mengelirukan."],
+  r1Bad:["I got {n} of 8. I think I learned the wrong pattern, maybe from colour. More varied examples would help.","Saya dapat {n} daripada 8. Saya rasa saya belajar pola yang salah, mungkin daripada warna. Contoh yang lebih pelbagai akan membantu."],
+  r1Tricky:["Tricky","Mengelirukan"],
+  r2Faster:["It speeds up as you go.","Semakin laju dari semasa ke semasa."],
+  r4Diff:["Maze difficulty","Kesukaran laluan"], r4Route:["Shortest route","Laluan terpendek"],
+  dEasy:["Easy","Mudah"], dMed:["Medium","Sederhana"], dHard:["Hard","Sukar"], dExp:["Expert","Pakar"], steps:["steps","langkah"],
   certLock:["Finish at least one game to unlock it. Play all five for the top rank.","Habiskan sekurang-kurangnya satu permainan untuk membukanya. Main kelima-lima untuk pangkat tertinggi."],
   certReady:["Ready when you are. More games means a higher rank.","Sedia bila-bila masa. Lebih banyak permainan, lebih tinggi pangkat."],
   games:["Games","Permainan"], backHub:["Back to games","Kembali ke permainan"],
@@ -319,31 +347,31 @@ const TX = {
   sound:["Sound on","Bunyi hidup"], soundOff:["Sound off","Bunyi mati"], fullscreen:["Fullscreen","Skrin penuh"], home:["Back to start","Kembali ke mula"],
   score:["Score","Markah"],
   friendly:["Friendly","Mesra"], grumpy:["Grumpy","Garang"],
-  r1Teach:["Is this monster friendly or grumpy? Teach me.","Raksasa ini mesra atau garang? Ajar saya."],
+  r1Teach:["First, label data like a real AI engineer. Is this monster friendly or grumpy?","Mula-mula, labelkan data seperti jurutera AI sebenar. Raksasa ini mesra atau garang?"],
   r1Hint:["Hint: grumpy monsters have horns","Petunjuk: raksasa garang ada tanduk"],
   r1Noted:["Got it. Next one?","Faham. Seterusnya?"],
   r1Memory:["Bobo's training data","Data latihan Bobo"],
   r1Learning:["Learning from your examples…","Belajar daripada contoh anda…"],
   r1Think:["Thinking…","Sedang berfikir…"],
-  r1Exam:["Exam time. These are monsters I have never seen before.","Masa peperiksaan. Ini raksasa yang belum pernah saya lihat."],
+  r1Exam:["Exam time: 8 monsters I've never seen, including some tricky ones.","Masa peperiksaan: 8 raksasa yang belum pernah saya lihat, termasuk yang mengelirukan."],
   r1Perfect:["You taught me perfectly. I got {n} of 6 right.","Anda ajar saya dengan sempurna. Saya dapat {n} daripada 6 betul."],
   r1Oops:["{w} of my examples were labelled wrong, so I got confused. {n} of 6 right.","{w} contoh saya dilabel salah, jadi saya keliru. {n} daripada 6 betul."],
-  r1Sum:["Your labels: {a}/8 correct · Bobo's exam: {n}/6","Label anda: {a}/8 betul · Peperiksaan Bobo: {n}/6"],
-  r1Of:["Example {k} of 8","Contoh {k} daripada 8"],
+  r1Sum:["Level 1: {a}/6 labels correct · Bobo's exam: {n}/8","Tahap 1: {a}/6 label betul · Peperiksaan Bobo: {n}/8"],
+  r1Of:["Monster {k} of 6","Raksasa {k} daripada 6"],
   r2Q:["Does this use AI?","Adakah ini guna AI?"],
   aiBtn:["Uses AI","Guna AI"], notBtn:["No AI","Bukan AI"],
   timeUp:["Time's up.","Masa tamat."], correct:["Correct.","Betul."], wrong:["Not quite.","Kurang tepat."],
   isAI:["Uses AI.","Guna AI."], notAI:["No AI.","Tiada AI."],
-  r2Done:["You sorted {n} of 8 correctly. Now I know my AI cousins.","Anda betul {n} daripada 8. Sekarang saya kenal saudara AI saya."],
-  r2Of:["Item {k} of 8","Item {k} daripada 8"],
+  r2Done:["You sorted {n} of 10 correctly. Now I know my AI cousins.","Anda betul {n} daripada 10. Sekarang saya kenal saudara AI saya."],
+  r2Of:["Item {k} of 10","Item {k} daripada 10"],
   r3Q:["Is Bobo telling the truth?","Adakah Bobo bercakap benar?"],
   trueBtn:["True","Benar"], fibBtn:["It's a fib","Itu auta"],
-  qOf:["Question {k} of 6","Soalan {k} daripada 6"],
-  r3Done:["You caught {n} of 6. I should double-check my facts.","Anda tangkap {n} daripada 6. Saya patut semak fakta dulu."],
-  r4Place:["Tap squares to add lava. More lava earns more points, but leave me a path to the cookie.","Ketik petak untuk letak lava. Lebih lava, lebih mata, tapi tinggalkan laluan ke biskut."],
+  qOf:["Question {k} of 8","Soalan {k} daripada 8"],
+  r3Done:["You judged {n} of 8 correctly. I sounded sure every time, even when I was wrong.","Anda betul {n} daripada 8. Saya kedengaran yakin setiap kali, walaupun ketika salah."],
+  r4Place:["Design a maze: tap squares to add lava. A longer route to the cookie earns more points, but I must still be able to reach it.","Reka laluan: ketik petak untuk letak lava. Laluan lebih panjang ke biskut dapat lebih mata, tapi saya mesti masih boleh sampai."],
   r4Train:["Start training","Mula latihan"],
   r4Blocked:["There's no path to the cookie. Remove some lava.","Tiada laluan ke biskut. Buang sedikit lava."],
-  r4Max:["That's the maximum of 8 lava squares.","Itu maksimum 8 petak lava."],
+  r4Max:["That's the maximum of 14 lava squares.","Itu maksimum 14 petak lava."],
   lava:["Lava","Lava"],
   r4Attempt:["Attempts","Cubaan"], r4Wins:["Cookies","Biskut"], r4Burns:["Lava hits","Kena lava"],
   r4Chart:["Steps per attempt (shorter means smarter)","Langkah setiap cubaan (pendek bermaksud pandai)"],
@@ -367,32 +395,33 @@ const TX = {
 
 const ROUNDS = [
   { icon:"ml", tint:"#4F46E5", tbg:"#EEF2FF", title:["Teach Bobo","Ajar Bobo"],
-    blurb:["Label monsters so a robot can learn to sort them.","Labelkan raksasa supaya robot belajar mengasingkannya."], tag:["Machine learning","Pembelajaran mesin"], mins:1,
-    mission:["I want monster friends, but I can't tell who's nice. Label 8 monsters for me. Then I'll take an exam on monsters I've never seen.","Saya mahu berkawan dengan raksasa, tapi tak tahu mana yang baik. Labelkan 8 raksasa untuk saya. Kemudian saya ambil peperiksaan dengan raksasa yang belum pernah saya lihat."],
-    term:["Machine learning and training data","Pembelajaran mesin dan data latihan"],
-    lesson:["Nobody programmed the rule \"horns mean grumpy\". Bobo worked it out from your examples. That's machine learning. If the examples are labelled wrong, the AI learns the wrong thing. Engineers call this \"garbage in, garbage out\".","Tiada siapa mengaturcara peraturan \"bertanduk bermaksud garang\". Bobo menyimpulkannya daripada contoh anda. Itulah pembelajaran mesin. Jika contoh dilabel salah, AI belajar perkara yang salah. Jurutera memanggilnya \"sampah masuk, sampah keluar\"."],
-    recap:["AI learns from examples, called training data","AI belajar daripada contoh, iaitu data latihan"] },
+    blurb:["Label data fast, then pick the examples that teach a robot best.","Labelkan data dengan pantas, kemudian pilih contoh terbaik untuk ajar robot."], tag:["Machine learning","Pembelajaran mesin"], mins:2,
+    mission:["Two levels. First, label monsters against the clock. Then choose just 4 examples to train me, and watch my exam. Pick badly and I'll learn the wrong pattern.","Dua tahap. Mula-mula, labelkan raksasa sebelum masa tamat. Kemudian pilih hanya 4 contoh untuk melatih saya, dan lihat peperiksaan saya. Pilih dengan salah dan saya akan belajar pola yang salah."],
+    term:["Training data and bias","Data latihan dan bias"],
+    lesson:["Nobody programmed the rule \"horns mean grumpy\". Bobo worked it out from the examples you chose. That's machine learning. But if every grumpy example happens to be pink, Bobo may decide pink means grumpy. That's bias, and it's why engineers collect varied, carefully labelled data.","Tiada siapa mengaturcara peraturan \"bertanduk bermaksud garang\". Bobo menyimpulkannya daripada contoh yang anda pilih. Itulah pembelajaran mesin. Tetapi jika setiap contoh garang kebetulan berwarna merah jambu, Bobo mungkin fikir merah jambu bermaksud garang. Itulah bias, dan sebab itu jurutera mengumpul data yang pelbagai dan dilabel dengan teliti."],
+    recap:["AI learns from examples, and biased examples teach the wrong thing","AI belajar daripada contoh, dan contoh yang berat sebelah mengajar perkara salah"] },
   { icon:"cpu", tint:"#0369A1", tbg:"#E0F2FE", title:["AI or Not?","AI atau Bukan?"],
     blurb:["Decide which everyday gadgets really use AI.","Tentukan gajet harian mana yang betul-betul guna AI."], tag:["What counts as AI","Apa itu AI"], mins:1,
-    mission:["Some everyday gadgets use AI and some just follow fixed rules. Decide which is which. Faster answers earn bonus points.","Sesetengah gajet harian guna AI dan sesetengahnya hanya ikut peraturan tetap. Tentukan yang mana satu. Jawapan pantas dapat mata bonus."],
+    note:1,
+    mission:["Some everyday gadgets use AI and some just follow fixed rules. Decide which is which before the timer runs out. It speeds up as you go, and streaks multiply your points.","Sesetengah gajet harian guna AI dan sesetengahnya hanya ikut peraturan tetap. Tentukan yang mana satu sebelum masa tamat. Ia semakin laju, dan jawapan berturut-turut menggandakan mata."],
     term:["AI versus ordinary machines","AI berbanding mesin biasa"],
     lesson:["AI learns patterns from data and uses them to make predictions, like guessing which video you'll want next. A calculator or a fan only follows fixed rules. Looking clever isn't the same as being AI.","AI belajar pola daripada data dan menggunakannya untuk membuat ramalan, seperti meneka video yang anda mahu tonton seterusnya. Kalkulator atau kipas hanya ikut peraturan tetap. Nampak pintar tidak sama dengan AI."],
     recap:["AI finds patterns; not every machine is AI","AI mengenal pola; bukan semua mesin itu AI"] },
   { icon:"chat", tint:"#B45309", tbg:"#FEF3C7", title:["Catch the Fib","Tangkap Auta"],
-    blurb:["Spot when a chatbot confidently makes things up.","Kenal pasti bila chatbot mereka jawapan dengan yakin."], tag:["Hallucination","Halusinasi"], mins:1,
-    mission:["I've become a chatbot and I love answering questions, but sometimes I make things up. Read each answer and decide whether it's true.","Saya sudah jadi chatbot dan suka menjawab soalan, tapi kadang-kadang saya mereka jawapan. Baca setiap jawapan dan tentukan sama ada ia benar."],
+    blurb:["Spot when a chatbot confidently makes things up.","Kenal pasti bila chatbot mereka jawapan dengan yakin."], tag:["Hallucination","Halusinasi"], mins:2,
+    mission:["I've become a chatbot and I always sound sure of myself, but sometimes I make things up. Eight questions, some of them tricky myths. Decide whether each answer is true before time runs out.","Saya sudah jadi chatbot dan sentiasa kedengaran yakin, tapi kadang-kadang saya mereka jawapan. Lapan soalan, sebahagiannya mitos yang mengelirukan. Tentukan sama ada setiap jawapan benar sebelum masa tamat."],
     term:["AI hallucination","Halusinasi AI"],
     lesson:["Chatbots predict words that sound right. They don't always know what's true. When an AI confidently makes something up, it's called a hallucination. Always double-check important facts.","Chatbot meramal perkataan yang bunyinya betul. Ia tidak semestinya tahu apa yang benar. Bila AI mereka sesuatu dengan yakin, itu dipanggil halusinasi. Sentiasa semak fakta penting."],
     recap:["AI can be confidently wrong, so double-check","AI boleh salah dengan yakin, jadi semak semula"] },
   { icon:"route", tint:"#0F766E", tbg:"#CCFBF1", title:["Cookie Quest","Misi Biskut"],
-    blurb:["Build a lava maze and watch a robot learn it.","Bina laluan lava dan lihat robot mempelajarinya."], tag:["Reinforcement learning","Pembelajaran peneguhan"], mins:1,
-    mission:["Build a lava maze, then watch me learn to reach the cookie by trial and error. Nobody tells me the way.","Bina laluan lava, kemudian lihat saya belajar sampai ke biskut melalui cuba-cuba. Tiada siapa beritahu saya jalannya."],
+    blurb:["Design the longest lava maze a robot can still learn to solve.","Reka laluan lava terpanjang yang robot masih boleh belajar selesaikan."], tag:["Reinforcement learning","Pembelajaran peneguhan"], mins:2,
+    mission:["Design a lava maze on a 7 by 7 board. The longer my route to the cookie, the more points you earn, but I have to learn it by trial and error. Make it hard, not impossible.","Reka laluan lava pada papan 7 kali 7. Lebih panjang laluan saya ke biskut, lebih banyak mata anda, tapi saya perlu mempelajarinya melalui cuba-cuba. Buat ia sukar, bukan mustahil."],
     term:["Reinforcement learning","Pembelajaran peneguhan"],
     lesson:["Bobo got a reward for reaching the cookie and a penalty for touching lava. After many attempts it found the best path, much like training a pet. Game AIs and robots often learn this way.","Bobo dapat ganjaran apabila sampai ke biskut dan denda apabila menyentuh lava. Selepas banyak cubaan, ia jumpa laluan terbaik, seperti melatih haiwan peliharaan. AI permainan dan robot selalunya belajar begini."],
     recap:["AI can learn by trial and error, using rewards","AI boleh belajar melalui cuba-cuba, dengan ganjaran"] },
   { icon:"image", tint:"#BE185D", tbg:"#FCE7F3", title:["Real or AI?","Real atau AI?"],
     blurb:["Run to the real photo and avoid the AI fake.","Lari ke foto sebenar dan elak palsu AI."], tag:["AI images and deepfakes","Imej AI dan deepfake"], mins:2,
-    mission:["AI can now make fake photos that look real. I'll run down the road, and at every fork you choose the real photo.","AI kini boleh buat foto palsu yang nampak benar. Saya akan berlari di jalan, dan di setiap simpang anda pilih foto sebenar."],
+    mission:["AI can now make fake photos that look real. I'll run down the road, and at every fork you choose the real photo. The pictures get harder and your thinking time gets shorter.","AI kini boleh buat foto palsu yang nampak benar. Saya akan berlari di jalan, dan di setiap simpang anda pilih foto sebenar. Gambar semakin sukar dan masa berfikir semakin singkat."],
     term:["AI-generated images and deepfakes","Imej janaan AI dan deepfake"],
     lesson:["AI can create photos of things that never happened. Look for clues: too-perfect surfaces, impossible scenes, messy text or patterns. AI keeps improving, so the best habit is to check where a picture came from before you believe or share it.","AI boleh mencipta foto perkara yang tidak pernah berlaku. Cari petunjuk: permukaan terlalu sempurna, adegan mustahil, tulisan atau corak pelik. AI terus bertambah baik, jadi tabiat terbaik ialah menyemak dari mana gambar itu datang sebelum mempercayai atau berkongsi."],
     recap:["Fake photos exist, so check the source","Foto palsu wujud, jadi semak sumbernya"] }
@@ -407,6 +436,15 @@ const R2 = [
   {e:"mic",ai:1,n:["Voice assistant","Pembantu suara"],x:["AI turns your voice into words.","AI menukar suara anda kepada perkataan."]},
   {e:"car",ai:1,n:["Self-driving car","Kereta pandu sendiri"],x:["AI recognises roads, cars and people.","AI mengenal jalan, kereta dan manusia."]},
   {e:"camera",ai:1,n:["Camera filter that finds your face","Penapis kamera yang kesan muka"],x:["A trained AI model detects faces.","Model AI terlatih mengesan muka."]},
+  {e:"keyboard",ai:1,n:["Keyboard that predicts your next word","Papan kekunci yang meneka perkataan seterusnya"],x:["It learned from millions of messages how people type.","Ia belajar cara orang menaip daripada jutaan mesej."]},
+  {e:"cart",ai:1,n:["Online shop: \"you may also like\"","Kedai dalam talian: \"anda mungkin suka\""],x:["It predicts what you'll buy from what similar shoppers bought.","Ia meramal apa yang anda beli berdasarkan pembeli yang serupa."]},
+  {e:"card",ai:1,n:["Bank app flagging a strange payment","Aplikasi bank yang kesan bayaran pelik"],x:["It learned what normal spending looks like and spots unusual patterns.","Ia belajar corak perbelanjaan biasa dan mengesan yang luar biasa."]},
+  {e:"vacuum",ai:1,n:["Robot vacuum that maps your home","Robot pembersih yang memetakan rumah"],x:["It learns the layout of your rooms as it cleans.","Ia belajar susun atur bilik semasa membersih."]},
+  {e:"door",ai:0,n:["Automatic sliding door","Pintu gelangsar automatik"],x:["A sensor opens it when something moves. No learning.","Sensor membukanya bila ada pergerakan. Tiada pembelajaran."]},
+  {e:"barcode",ai:0,n:["Barcode scanner at the checkout","Pengimbas kod bar di kaunter"],x:["It reads a fixed pattern of lines and looks up the price.","Ia membaca corak garisan tetap dan mencari harga."]},
+  {e:"lift",ai:0,n:["Lift buttons","Butang lif"],x:["Press a floor and it goes there. Fixed rules.","Tekan tingkat dan ia pergi ke situ. Peraturan tetap."]},
+  {e:"pot",ai:0,n:["Rice cooker \"keep warm\" switch","Suis \"panaskan\" periuk nasi"],x:["A simple heat sensor flips the switch.","Sensor haba ringkas menukar suis itu."]},
+  {e:"snow",ai:0,n:["Air-conditioner with a timer","Penghawa dingin dengan pemasa"],x:["It switches off at the time you set.","Ia mati pada masa yang anda tetapkan."]},
   {e:"calc",ai:0,n:["Calculator","Kalkulator"],x:["It follows fixed maths rules and never learns.","Ia ikut peraturan matematik tetap dan tidak pernah belajar."]},
   {e:"bulb",ai:0,n:["Light switch","Suis lampu"],x:["On or off. No learning, no thinking.","Buka atau tutup. Tiada pembelajaran."]},
   {e:"fan",ai:0,n:["Electric fan","Kipas elektrik"],x:["It spins at whatever speed you pick.","Ia berputar ikut kelajuan yang anda pilih."]},
@@ -428,10 +466,23 @@ const R3 = [
   {f:0,q:["What do bees make?","Lebah menghasilkan apa?"],a:["Bees make honey.","Lebah menghasilkan madu."],x:["True.","Benar."]},
   {f:1,q:["How many continents are there?","Berapa benua yang ada di dunia?"],a:["There are 12 continents on Earth.","Ada 12 benua di Bumi."],x:["Fib. There are 7 continents.","Auta. Ada 7 benua."]},
   {f:0,q:["What is Malaysia's national animal?","Apakah haiwan kebangsaan Malaysia?"],a:["The Malayan tiger.","Harimau Malaya."],x:["True. The Harimau Malaya.","Benar. Harimau Malaya."]},
+  {f:0,q:["How many states does Malaysia have?","Berapa negeri yang ada di Malaysia?"],a:["Malaysia has 13 states, plus 3 federal territories.","Malaysia ada 13 negeri, serta 3 wilayah persekutuan."],x:["True. 13 states and 3 federal territories.","Benar. 13 negeri dan 3 wilayah persekutuan."]},
+  {f:1,q:["Can you see the Great Wall of China from the Moon?","Bolehkah Tembok Besar China dilihat dari Bulan?"],a:["Yes, it's the only human-made thing you can see from the Moon with your own eyes.","Ya, ia satu-satunya binaan manusia yang boleh dilihat dari Bulan dengan mata kasar."],x:["Fib. It's a famous myth. The wall is far too narrow to see from the Moon.","Auta. Ia mitos terkenal. Tembok itu terlalu sempit untuk dilihat dari Bulan."]},
+  {f:0,q:["How many hearts does an octopus have?","Berapa jantung yang sotong kurita ada?"],a:["An octopus has three hearts.","Sotong kurita ada tiga jantung."],x:["True. Two pump blood to the gills and one to the body.","Benar. Dua mengepam darah ke insang dan satu ke badan."]},
+  {f:1,q:["Can lightning strike the same place twice?","Bolehkah kilat menyambar tempat yang sama dua kali?"],a:["No. Lightning never strikes the same place twice.","Tidak. Kilat tidak pernah menyambar tempat yang sama dua kali."],x:["Fib. Tall buildings are struck many times every year.","Auta. Bangunan tinggi disambar banyak kali setiap tahun."]},
+  {f:0,q:["Are bananas berries?","Adakah pisang sejenis beri?"],a:["Yes. To a botanist, a banana counts as a berry.","Ya. Bagi ahli botani, pisang dikira sebagai beri."],x:["True, surprisingly. Strawberries, however, are not.","Benar, walaupun mengejutkan. Strawberi pula bukan beri."]},
+  {f:1,q:["How much of our brain do we use?","Berapa banyak otak yang kita guna?"],a:["Humans only use about 10% of their brains.","Manusia hanya guna kira-kira 10% otak mereka."],x:["Fib. Brain scans show we use virtually all of it.","Auta. Imbasan otak menunjukkan kita guna hampir semuanya."]},
+  {f:1,q:["Are bats blind?","Adakah kelawar buta?"],a:["Yes. Bats are completely blind, so they only use sound.","Ya. Kelawar buta sepenuhnya, jadi ia hanya guna bunyi."],x:["Fib. Bats can see. Many also use echoes to hunt.","Auta. Kelawar boleh melihat. Banyak juga guna gema untuk memburu."]},
+  {f:0,q:["Is a day on Venus longer than its year?","Adakah sehari di Zuhrah lebih panjang daripada setahunnya?"],a:["Yes. Venus spins so slowly that one day lasts longer than one year there.","Ya. Zuhrah berputar sangat perlahan sehingga sehari lebih panjang daripada setahun."],x:["True. About 243 Earth days per spin, 225 per orbit.","Benar. Kira-kira 243 hari Bumi untuk satu putaran, 225 untuk satu orbit."]},
+  {f:0,q:["What is the highest mountain in Malaysia?","Apakah gunung tertinggi di Malaysia?"],a:["Mount Kinabalu in Sabah.","Gunung Kinabalu di Sabah."],x:["True. About 4,095 m high.","Benar. Kira-kira 4,095 m tinggi."]},
+  {f:1,q:["How long can a goldfish remember things?","Berapa lama ikan emas boleh mengingat?"],a:["Goldfish only remember things for 3 seconds.","Ikan emas hanya ingat sesuatu selama 3 saat."],x:["Fib. Goldfish can remember things for months.","Auta. Ikan emas boleh ingat sesuatu selama berbulan-bulan."]},
+  {f:1,q:["Are sharks mammals?","Adakah jerung mamalia?"],a:["Yes, sharks are mammals, just like whales.","Ya, jerung ialah mamalia, sama seperti ikan paus."],x:["Fib. Sharks are fish. Whales are the mammals.","Auta. Jerung ialah ikan. Ikan paus pula mamalia."]},
+  {f:0,q:["Does sound travel faster in water or in air?","Bunyi bergerak lebih laju dalam air atau udara?"],a:["Sound travels about four times faster in water than in air.","Bunyi bergerak kira-kira empat kali lebih laju dalam air berbanding udara."],x:["True.","Benar."]},
   {f:1,q:["Which planet is closest to the Sun?","Planet manakah paling dekat dengan Matahari?"],a:["Mars is the closest planet to the Sun.","Marikh ialah planet paling dekat dengan Matahari."],x:["Fib. Mercury is the closest.","Auta. Utarid paling dekat."]}
 ];
 
-const RANKS = [[0,["AI Rookie","Perantis AI"]],[210,["AI Trainer","Jurulatih AI"]],[330,["AI Engineer","Jurutera AI"]],[430,["AI Grandmaster","Mahaguru AI"]]];
+const rankOf = sc => { let rk=RANKS[0]; RANKS.forEach(r=>{ if(sc>=r[0]) rk=r; }); return rk[1]; };
+const RANKS = [[0,["AI Rookie","Perantis AI"]],[250,["AI Trainer","Jurulatih AI"]],[400,["AI Engineer","Jurutera AI"]],[520,["AI Grandmaster","Mahaguru AI"]]];
 const AVC = ["#4F46E5","#0369A1","#0F766E","#15803D","#B45309","#C2410C","#BE185D","#7C3AED"];
 const MCOL = ["#F9A8D4","#93C5FD","#86EFAC","#FDBA74"];
 
@@ -477,6 +528,16 @@ const IC = {
   fan:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 10.4V5.5M13.4 12.8l4.2 2.4M10.6 12.8l-4.2 2.4"/>',
   micro:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><rect x="5.5" y="8" width="9" height="8" rx="1.2"/><path d="M18 9h.01M18 12h.01M18 15h.01"/>',
   traffic:'<rect x="8" y="2.5" width="8" height="19" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/>',
+  keyboard:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/>',
+  cart:'<path d="M3 4h2.5l2.2 10.5h10l2-7.5H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+  card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h3"/>',
+  vacuum:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5"/>',
+  door:'<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M14.5 12h.01"/><path d="M3 21h18"/>',
+  barcode:'<path d="M4 5v14M7 5v14M10 5v14M13 5v14M16 5v14M19.5 5v14"/>',
+  lift:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 9.5 12 7l2.5 2.5"/><path d="M9.5 14.5 12 17l2.5-2.5"/>',
+  pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2.5 10h19"/><path d="M9 6.5c0-1 1-1 1-2.2M14 6.5c0-1 1-1 1-2.2"/>',
+  snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+  gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
   cup:'<path d="M6.5 7h11l-1.6 13.5H8.1z"/><path d="M5.5 7h13"/><path d="M12.5 7l1.5-4h2.5"/>'
 };
 const I = (n, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
@@ -616,7 +677,7 @@ function showTitle(){
   screen("title", header("title")+`<main class="wrap">
     <section class="hero">
       <div class="enter">
-        <p class="eyebrow">${esc(CONFIG.by)}</p>
+        <p class="eyebrow">${t("eyebrow")}</p>
         <h1 style="margin-top:10px">${t("tagline")}</h1>
         <p class="lead">${t("heroSub")}</p>
         <div class="btnrow" style="margin-top:26px"><button class="btn lg accent" id="play">${t("play")}${I("right")}</button></div>
@@ -632,7 +693,7 @@ function showTitle(){
       </div>
       ${lbHTML(5)}
     </section>
-    <footer class="foot"><span>${esc(CONFIG.by)} · ${esc(CONFIG.event)}</span><button class="linkbtn" data-act="reset">${t("reset")}</button></footer>
+    <footer class="foot"><span></span><button class="linkbtn" data-act="reset">${t("reset")}</button></footer>
   </main>`);
   $("#play").onclick=()=>{ sfx.click(); showName(); };
 }
@@ -658,7 +719,7 @@ function showName(){
 }
 
 function showHub(){
-  const n=S.done.filter(Boolean).length;
+  const n=S.done.filter(Boolean).length, pos=S.lbTs?lbToday().findIndex(e=>e.ts===S.lbTs)+1:0;
   screen("hub", header("hub")+`<main class="wrap">
     <div class="hubhead enter">
       <div class="row" style="gap:16px">${avatar(S.name,S.av,56)}<div><h2>${fmt(t("hubHi"),{name:esc(S.name)})}</h2><p class="muted" style="margin-top:4px">${t("hubSub")}</p></div></div>
@@ -673,14 +734,15 @@ function showHub(){
         <span class="go">${S.done[i]?t("replay"):t("playG")}${I("right")}</span>
       </button>`).join("")}
       <div class="certcard enter" style="animation-delay:${RM?0:250}ms">
-        <span class="tile">${I("award")}</span>
-        <h3>${t("certCardT")}</h3>
-        <p>${n?t("certReady"):t("certLock")}</p>
-        <button class="btn accent" id="cert" ${n?"":"disabled"}>${t("cert")}${I("right")}</button>
+        <span class="tile">${I("trophy")}</span>
+        <h3>${t("scoreCardT")}</h3>
+        <div class="row" style="align-items:baseline;gap:12px;flex-wrap:wrap"><b class="num" style="font-size:2.6rem;line-height:1;letter-spacing:-.02em">${total()}</b><span class="badge" style="background:rgba(255,255,255,.14);color:#fff">${L(rankOf(total()))}</span></div>
+        <p>${pos?fmt(t("rankToday"),{n:pos})+". ":""}${t("scoreCardP")}</p>
+        <button class="btn accent" id="fin" ${n?"":"disabled"}>${t("finish")}${I("right")}</button>
       </div>
     </div></main>`);
   document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{ sfx.click(); showIntro(+b.dataset.g); });
-  $("#cert").onclick=()=>{ sfx.click(); showFinal(); };
+  $("#fin").onclick=()=>{ sfx.win(); confetti(); S.name=""; later(showTitle,900); };
 }
 
 function showIntro(i){
@@ -702,6 +764,7 @@ function showLesson(i, line, mood){
   const r=ROUNDS[i], first=!S.done.every(Boolean);
   S.best[i]=Math.max(S.best[i],S.scores[i]); S.done[i]=true;
   const all=first && S.done.every(Boolean);
+  S.lbTs = S.lbTs || Date.now(); lbUpsert({n:S.name, a:S.av, s:total(), d:new Date().toDateString(), ts:S.lbTs});
   screen("lesson", header("game",i)+`<main class="wrap" style="max-width:820px"><div class="card stack enter" style="gap:22px">
     <div class="row" style="justify-content:space-between;flex-wrap:wrap">
       <div class="scorebig"><b class="num">+${S.scores[i]}</b><span class="muted" style="font-weight:700">${t("pts")}</span></div>
@@ -710,86 +773,108 @@ function showLesson(i, line, mood){
     </div>
     <div class="say">${mascot(mood||"happy",64)}<div class="bubble">${esc(line)}</div></div>
     <div class="learn"><span class="tile">${I("bulb")}</span><div><p class="eyebrow">${t("learned")}</p><h3 style="margin-top:4px">${L(r.term)}</h3><p>${L(r.lesson)}</p></div></div>
-    <div class="btnrow"><button class="btn lg${all?" secondary":""}" id="nx">${I("grid")}${t("backHub")}</button>${all?`<button class="btn lg accent" id="fin">${I("award")}${t("cert")}</button>`:""}</div>
+    <div class="btnrow"><button class="btn lg" id="nx">${I("grid")}${t("backHub")}</button></div>
   </div></main>`);
   sfx.win(); announce(`+${S.scores[i]} ${t("pts")}. ${L(r.term)}`);
   $("#nx").onclick=()=>{ sfx.click(); showHub(); };
-  if(all) $("#fin").onclick=()=>{ sfx.click(); showFinal(); };
 }
 
-/* ---------- GAME 1: supervised learning ---------- */
-const feats = m => ["c"+m.color,"h"+m.horns,"e"+m.eyes,"s"+m.spots];
-const NV = [4,2,3,2];
-function trainNB(data){
-  const c=[0,0], cnt=[{},{}];
-  data.forEach(({m,y})=>{ c[y]++; feats(m).forEach(f=>cnt[y][f]=(cnt[y][f]||0)+1); });
-  return m => { const sc=[0,1].map(y=>{ let s=Math.log((c[y]+1)/(data.length+2)); feats(m).forEach((f,k)=>{ s+=Math.log(((cnt[y][f]||0)+1)/(c[y]+NV[k])); }); return s; }); return sc[1]>sc[0]?1:0; };
+/* ---------- GAME 1: data labelling + choosing training data ---------- */
+// Bobo notices colour first (weight 2), then horns (weight 1)
+const FEATS={c:[m=>"c"+m.color,4,2],h:[m=>"h"+m.horns,2,1],e:[m=>"e"+m.eyes,3,1],s:[m=>"s"+m.spots,2,1]};
+function trainNB(data, keys){
+  const F=[...keys].map(k=>FEATS[k]), c=[0,0], cnt=[{},{}];
+  data.forEach(({m,y})=>{ c[y]++; F.forEach(([f])=>{ const v=f(m); cnt[y][v]=(cnt[y][v]||0)+1; }); });
+  return m => { const sc=[0,1].map(y=>{ let s=Math.log((c[y]+1)/(data.length+2)); F.forEach(([f,nv,w])=>{ s+=w*Math.log(((cnt[y][f(m)]||0)+1)/(c[y]+nv)); }); return s; }); return sc[1]>sc[0]?1:0; };
 }
+const mon = (color,horns) => ({color,horns,eyes:1+rnd(3),spots:Math.random()<.5});
 function round1(){
-  const mk = h => { const eyes=shuffle([1,2,3,1+rnd(3)]), sp=shuffle([true,true,false,false]); return [0,1,2,3].map(k=>({color:k,horns:h,eyes:eyes[k],spots:sp[k]})); };
-  const train = shuffle([...mk(true),...mk(false)]);
-  const test = shuffle([0,1,2,3,4,5].map(k=>({color:rnd(4),horns:k<3,eyes:1+rnd(3),spots:Math.random()<.5})));
+  const L1 = shuffle([mon(rnd(4),true),mon(rnd(4),true),mon(rnd(4),true),mon(rnd(4),false),mon(rnd(4),false),mon(rnd(4),false)]);
+  // pool: colour is correlated with the label, with a few exceptions (pink 0, blue 1, green 2, orange 3)
+  const pool = shuffle([mon(0,true),mon(0,true),mon(3,true),mon(3,true),mon(1,true),mon(1,false),mon(1,false),mon(2,false),mon(2,false),mon(0,false)]);
+  const exam = shuffle([...[mon(0,true),mon(3,true),mon(1,false),mon(2,false)].map(m=>(m.tr=0,m)), ...[mon(1,true),mon(2,true),mon(0,false),mon(3,false)].map(m=>(m.tr=1,m))]);
   const id = screen("r1", header("game",0)+`<main class="wrap"><div class="card enter">
-    <div class="ghead"><span class="counter" id="cnt">${fmt(t("r1Of"),{k:1})}</span><span class="hint">${I("bulb")}${t("r1Hint")}</span></div>
-    <div class="say">${mascot("normal",56)}<div class="bubble" id="say">${t("r1Teach")}</div></div>
-    <div class="stage" id="stage"><div class="montile" id="mon">${monster(train[0],170)}</div></div>
-    <div class="btnrow center" id="btns"><button class="btn lg success choice" id="bF">${I("smile")}${t("friendly")}</button><button class="btn lg danger choice" id="bG">${I("frown")}${t("grumpy")}</button></div>
-    <div class="mem"><p class="eyebrow" style="color:var(--fg-2)">${t("r1Memory")}</p>
-      <div class="memrow" id="m0"><span class="lab" style="color:var(--success)">${t("friendly")}</span></div>
-      <div class="memrow" id="m1"><span class="lab" style="color:#BE123C">${t("grumpy")}</span></div></div>
+    <div class="ghead"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="counter" id="lvl">${t("r1L1")}</span><span class="counter" id="cnt">${fmt(t("r1Of"),{k:1})}</span></div><span class="hint" id="hint">${I("bulb")}${t("r1Hint")}</span></div>
+    <div class="say">${mascot("normal",56)}<div class="bubble" id="say">${t("r1Teach")} ${t("r1Fast")}</div></div>
+    <div id="stage"><div class="stage"><div class="montile" id="mon">${monster(L1[0],170)}</div></div>
+      <div class="tbar"><div id="tf"></div></div>
+      <div class="btnrow center" style="margin-top:18px"><button class="btn lg success choice" id="bF">${I("smile")}${t("friendly")}</button><button class="btn lg danger choice" id="bG">${I("frown")}${t("grumpy")}</button></div>
+      <div class="fb" id="fb" role="status"></div></div>
   </div></main>`);
-  const data=[]; let k=0, busy=false;
-  const label = y => {
-    if(busy) return; busy=true; sfx.click();
-    const m=train[k]; data.push({m,y});
-    $("#m"+y).insertAdjacentHTML("beforeend", monster(m,46));
-    if(y===(m.horns?1:0)) S.scores[0]+=5;
-    k++;
-    if(k<8){ say(t("r1Noted"),"happy"); const mon=$("#mon"); mon.classList.remove("enter"); void mon.offsetWidth; mon.innerHTML=monster(train[k],170); mon.classList.add("enter"); $("#cnt").textContent=fmt(t("r1Of"),{k:k+1}); later(()=>busy=false,180); }
-    else learn();
-  };
+  /* ---- level 1: timed labelling ---- */
+  let k=0, right=0, locked=true, t0=0, tm=null; const TL=5000;
+  function showL1(){
+    $("#mon").innerHTML=monster(L1[k],170); $("#mon").classList.remove("enter"); void $("#mon").offsetWidth; $("#mon").classList.add("enter");
+    $("#cnt").textContent=fmt(t("r1Of"),{k:k+1});
+    const f=$("#tf"); f.style.transition="none"; f.style.width="100%"; void f.offsetWidth; f.style.transition=`width ${TL}ms linear`; f.style.width="0%";
+    t0=performance.now(); locked=false; tm=later(()=>label(null),TL);
+  }
+  function label(y){
+    if(locked) return; locked=true; clearTimeout(tm);
+    const m=L1[k], ok=y===(m.horns?1:0), f=$("#tf"); f.style.width=getComputedStyle(f).width; f.style.transition="none";
+    if(ok){ right++; const left=Math.max(0,1-(performance.now()-t0)/TL); addPts(0,6+Math.round(left*4),$("#mon")); sfx.good(); }
+    else { sfx.bad(); $("#mon").classList.remove("shake"); void $("#mon").offsetWidth; $("#mon").classList.add("shake"); }
+    const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=`<span class="ico">${I(ok?"check":"x")}</span><span><b>${y===null?t("timeUp"):ok?t("correct"):t("wrong")}</b> ${m.horns?t("grumpy"):t("friendly")}.</span>`;
+    later(()=>{ $("#fb").className="fb"; k++; if(k<L1.length) showL1(); else level2(); }, 900);
+  }
   $("#bF").onclick=()=>label(0); $("#bG").onclick=()=>label(1);
+  later(showL1,300);
 
-  async function learn(){
-    const right=S.scores[0]/5; $("#tot").textContent=total();
-    $("#btns").style.display="none";
-    $("#stage").innerHTML=`<div class="spinner" role="status" aria-label="${t("r1Learning")}"></div><p class="muted" style="font-weight:600">${t("r1Learning")}</p>`;
+  /* ---- level 2: choose 4 training examples ---- */
+  function level2(){
+    $("#lvl").textContent=t("r1L2"); $("#hint").style.display="none";
+    say(t("r1Pick"),"think");
+    const sel=new Set();
+    $("#stage").innerHTML=`<div class="ghead" style="margin:18px 0 10px"><span class="counter" id="pk">${fmt(t("r1Picked"),{n:0})}</span></div>
+      <div class="pool">${pool.map((m,i)=>`<button class="pick" data-p="${i}" aria-pressed="false"><span class="tick">${I("check")}</span>${monster(m,82)}<span class="lab ${m.horns?"g":"f"}">${m.horns?t("grumpy"):t("friendly")}</span></button>`).join("")}</div>
+      <div class="btnrow center" style="margin-top:20px"><button class="btn lg" id="tr" disabled>${I("play")}${t("r1Train")}</button></div>`;
+    $("#cnt").style.display="none";
+    document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.p;
+      if(sel.has(i)) sel.delete(i); else { if(sel.size>=4) return; sel.add(i); }
+      sfx.blip(); b.setAttribute("aria-pressed",String(sel.has(i)));
+      $("#pk").textContent=fmt(t("r1Picked"),{n:sel.size}); $("#tr").disabled=sel.size!==4;
+    });
+    $("#tr").onclick=()=>runExam([...sel].map(i=>({m:pool[i],y:pool[i].horns?1:0})));
+  }
+  async function runExam(data){
+    $("#stage").innerHTML=`<div class="stage"><div class="spinner" role="status" aria-label="${t("r1Learning")}"></div><p class="muted" style="font-weight:600">${t("r1Learning")}</p></div>`;
     say(t("r1Think"),"think");
-    for(let i=0;i<6;i++){ tone(400+i*90,.07,"sine",.05); await sleep(280); if(id!==RUN) return; }
-    const predict=trainNB(data);
+    for(let i=0;i<5;i++){ tone(400+i*90,.07,"sine",.05); await sleep(260); if(id!==RUN) return; }
+    const predict=trainNB(data,"ch");
     say(t("r1Exam"),"wow");
-    $("#stage").innerHTML=`<div class="exam">${test.map((m,i)=>`<div class="ecard" id="e${i}">${monster(m,96)}<div class="guess" id="g${i}">…</div><span class="mark" id="k${i}"></span></div>`).join("")}</div>`;
-    await sleep(900); let n=0;
-    for(let i=0;i<6;i++){
+    $("#stage").innerHTML=`<div class="stage"><div class="exam">${exam.map((m,i)=>`<div class="ecard" id="e${i}">${monster(m,84)}<div class="guess" id="g${i}">…</div><span class="mark" id="k${i}"></span></div>`).join("")}</div></div>`;
+    await sleep(700); let n=0;
+    for(let i=0;i<exam.length;i++){
       if(id!==RUN) return;
-      const c=$("#e"+i); c.classList.add("now"); sfx.blip(); await sleep(450); if(id!==RUN) return;
-      const p=predict(test[i]), ok=p===(test[i].horns?1:0);
-      $("#g"+i).textContent = p? t("grumpy") : t("friendly");
+      const c=$("#e"+i); c.classList.add("now"); sfx.blip(); await sleep(380); if(id!==RUN) return;
+      const p=predict(exam[i]), ok=p===(exam[i].horns?1:0);
+      $("#g"+i).innerHTML = (p? t("grumpy") : t("friendly")) + (exam[i].tr?` <span class="lab tr">${t("r1Tricky")}</span>`:"");
       c.classList.remove("now"); c.classList.add(ok?"ok":"no"); $("#k"+i).innerHTML=I(ok?"check":"x");
-      if(ok){ n++; addPts(0,10,c); sfx.good(); } else sfx.bad();
-      await sleep(450);
+      if(ok){ n++; addPts(0,5,c); sfx.good(); } else sfx.bad();
+      await sleep(320);
     }
     if(id!==RUN) return;
-    const line = right===8 ? fmt(t("r1Perfect"),{n}) : fmt(t("r1Oops"),{w:8-right,n});
-    say(line, n>=5?"happy":"sad");
-    $("#stage").insertAdjacentHTML("beforeend", `<p class="sum">${fmt(t("r1Sum"),{a:right,n})}</p><div class="btnrow center"><button class="btn lg" id="nx">${t("next")}${I("right")}</button></div>`);
-    $("#nx").onclick=()=>showLesson(0, line, n>=5?"happy":"sad");
-    $("#nx").focus();
+    const line = n>=7 ? fmt(t("r1Good"),{n}) : fmt(t("r1Bad"),{n});
+    say(line, n>=6?"happy":"sad");
+    $("#stage").insertAdjacentHTML("beforeend", `<p class="sum">${fmt(t("r1Sum"),{a:right,n})}</p><div class="btnrow center" style="margin-top:14px"><button class="btn lg" id="nx">${t("next")}${I("right")}</button></div>`);
+    $("#nx").onclick=()=>showLesson(0, line, n>=6?"happy":"sad"); $("#nx").focus();
   }
 }
 
-/* ---------- GAME 2: AI or not ---------- */
+/* ---------- GAME 2: AI or not (speeds up, streaks) ---------- */
 function round2(){
-  const items = shuffle([...shuffle(R2.filter(x=>x.ai)).slice(0,4), ...shuffle(R2.filter(x=>!x.ai)).slice(0,4)]);
+  const nAI=4+rnd(3), items = shuffle([...shuffle(R2.filter(x=>x.ai)).slice(0,nAI), ...shuffle(R2.filter(x=>!x.ai)).slice(0,10-nAI)]);
   screen("r2", header("game",1)+`<main class="wrap" style="max-width:820px"><div class="card enter">
-    <div class="ghead"><span class="counter" id="qn"></span><h2 style="font-size:1.4rem">${t("r2Q")}</h2></div>
+    <div class="ghead"><div class="row" style="gap:8px"><span class="counter" id="qn"></span><span id="stk"></span></div><h2 style="font-size:1.4rem">${t("r2Q")}</h2></div>
     <div class="stage" id="item" style="min-height:250px"></div>
     <div class="tbar" role="presentation"><div id="tf"></div></div>
     <div class="btnrow center" style="margin-top:22px"><button class="btn lg choice" id="bA">${I("cpu")}${t("aiBtn")}</button><button class="btn lg secondary choice" id="bN">${I("off")}${t("notBtn")}</button></div>
     <div class="fb" id="fb" role="status"></div></div></main>`);
-  const TL=6000; let k=0, n=0, t0=0, locked=true, tm=null;
+  let k=0, n=0, t0=0, TL=6000, streak=0, locked=true, tm=null;
+  const mult = () => streak>=6?2:streak>=3?1.5:1;
   function show(){
-    const it=items[k]; $("#qn").textContent=fmt(t("r2Of"),{k:k+1});
+    const it=items[k]; TL=Math.max(2600, 6000-k*380); $("#qn").textContent=fmt(t("r2Of"),{k:k+1});
     $("#item").innerHTML=`<div class="itemtile enter">${I(it.e)}</div><div class="iname enter">${L(it.n)}</div>`;
     const fb=$("#fb"); fb.className="fb"; fb.innerHTML="";
     const f=$("#tf"); f.style.transition="none"; f.style.width="100%"; void f.offsetWidth; f.style.transition=`width ${TL}ms linear`; f.style.width="0%";
@@ -799,66 +884,73 @@ function round2(){
     if(locked) return; locked=true; clearTimeout(tm);
     const it=items[k], ok=v===it.ai, f=$("#tf");
     f.style.width=getComputedStyle(f).width; f.style.transition="none";
-    if(ok){ const left=Math.max(0,1-(performance.now()-t0)/TL); n++; addPts(1,10+Math.round(left*3),$("#item")); sfx.good(); }
-    else { sfx.bad(); $("#item").classList.remove("shake"); void $("#item").offsetWidth; $("#item").classList.add("shake"); }
+    if(ok){ streak++; const left=Math.max(0,1-(performance.now()-t0)/TL); n++; addPts(1,Math.round((7+left*4)*mult()),$("#item")); sfx.good(); }
+    else { streak=0; sfx.bad(); $("#item").classList.remove("shake"); void $("#item").offsetWidth; $("#item").classList.add("shake"); }
+    $("#stk").innerHTML = mult()>1?`<span class="streak">${I("flame")}${fmt(t("streak"),{m:mult()})}</span>`:"";
     const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no");
     fb.innerHTML=`<span class="ico">${I(ok?"check":"x")}</span><span><b>${v===null?t("timeUp"):ok?t("correct"):t("wrong")}</b> ${it.ai?t("isAI"):t("notAI")} ${L(it.x)}</span>`;
-    later(()=>{ k++; if(k<items.length) show(); else showLesson(1, fmt(t("r2Done"),{n}), n>=5?"happy":"sad"); }, 2600);
+    later(()=>{ k++; if(k<items.length) show(); else showLesson(1, fmt(t("r2Done"),{n}), n>=7?"happy":"sad"); }, 2100);
   }
   $("#bA").onclick=()=>answer(1); $("#bN").onclick=()=>answer(0);
   later(show,250);
 }
 
-/* ---------- GAME 3: hallucination ---------- */
+/* ---------- GAME 3: hallucination (8 questions, timer, confidence) ---------- */
 function round3(){
-  const qs = shuffle([...shuffle(R3.filter(x=>x.f)).slice(0,3), ...shuffle(R3.filter(x=>!x.f)).slice(0,3)]);
+  const nf=3+rnd(3), qs = shuffle([...shuffle(R3.filter(x=>x.f)).slice(0,nf), ...shuffle(R3.filter(x=>!x.f)).slice(0,8-nf)]);
   const id = screen("r3", header("game",2)+`<main class="wrap" style="max-width:820px"><div class="card enter">
     <div class="ghead"><span class="counter" id="qn"></span><h2 style="font-size:1.4rem">${t("r3Q")}</h2></div>
     <div class="chat" id="chat" aria-live="polite"></div>
-    <div class="btnrow center" id="btns" style="visibility:hidden;margin-top:18px"><button class="btn lg success choice" id="bT">${I("check")}${t("trueBtn")}</button><button class="btn lg danger choice" id="bF">${I("x")}${t("fibBtn")}</button></div>
+    <div class="tbar" style="margin-top:16px;visibility:hidden" id="tb"><div id="tf"></div></div>
+    <div class="btnrow center" id="btns" style="visibility:hidden;margin-top:16px"><button class="btn lg success choice" id="bT">${I("check")}${t("trueBtn")}</button><button class="btn lg danger choice" id="bF">${I("x")}${t("fibBtn")}</button></div>
     <div class="fb" id="fb" role="status"></div>
     <div class="btnrow center" id="nxw" style="display:none;margin-top:14px"><button class="btn lg" id="nx">${t("next")}${I("right")}</button></div></div></main>`);
-  let k=0, n=0, locked=true;
+  let k=0, n=0, locked=true, t0=0, tm=null; const TL=12000;
   async function ask(){
     const q=qs[k]; $("#qn").textContent=fmt(t("qOf"),{k:k+1});
-    $("#fb").className="fb"; $("#fb").innerHTML=""; $("#nxw").style.display="none"; $("#btns").style.visibility="hidden";
+    $("#fb").className="fb"; $("#fb").innerHTML=""; $("#nxw").style.display="none"; $("#btns").style.visibility="hidden"; $("#tb").style.visibility="hidden";
     const chat=$("#chat"); chat.innerHTML=`<div class="msg user">${avatar(S.name,S.av,34)}<div class="b">${L(q.q)}</div></div>`;
-    await sleep(500); if(id!==RUN) return;
-    chat.insertAdjacentHTML("beforeend", `<div class="msg bot">${boboHead(36)}<div class="b" id="ans"><span class="typing" aria-label="…"><span></span><span></span><span></span></span></div></div>`);
-    await sleep(900); if(id!==RUN) return;
+    await sleep(450); if(id!==RUN) return;
+    chat.insertAdjacentHTML("beforeend", `<div class="msg bot">${boboHead(36)}<div><div class="b" id="ans"><span class="typing" aria-label="…"><span></span><span></span><span></span></span></div><div class="conf" id="cf" style="visibility:hidden">${I("gauge")}<span>${fmt(t("conf"),{p:`<b>${94+rnd(6)}</b>`})}</span></div></div></div>`);
+    await sleep(800); if(id!==RUN) return;
     const txt=L(q.a), el=$("#ans"); el.textContent="";
-    if(RM){ el.textContent=txt; } else for(let i=0;i<txt.length;i++){ el.textContent+=txt[i]; if(i%3===0) sfx.blip(); await sleep(20); if(id!==RUN) return; }
-    $("#btns").style.visibility="visible"; locked=false;
+    if(RM){ el.textContent=txt; } else for(let i=0;i<txt.length;i++){ el.textContent+=txt[i]; if(i%3===0) sfx.blip(); await sleep(18); if(id!==RUN) return; }
+    $("#cf").style.visibility="visible";
+    $("#btns").style.visibility="visible"; $("#tb").style.visibility="visible";
+    const f=$("#tf"); f.style.transition="none"; f.style.width="100%"; void f.offsetWidth; f.style.transition=`width ${TL}ms linear`; f.style.width="0%";
+    t0=performance.now(); locked=false; tm=later(()=>answer(null),TL);
   }
   function answer(saidFib){
-    if(locked) return; locked=true;
-    const q=qs[k], ok=saidFib===!!q.f;
+    if(locked) return; locked=true; clearTimeout(tm);
+    const f=$("#tf"); f.style.width=getComputedStyle(f).width; f.style.transition="none";
+    const q=qs[k], ok=saidFib!==null && saidFib===!!q.f;
     $("#btns").style.visibility="hidden";
-    if(ok){ n++; addPts(2,15,$("#chat")); sfx.good(); } else sfx.bad();
-    const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=`<span class="ico">${I(ok?"check":"x")}</span><span><b>${ok?t("correct"):t("wrong")}</b> ${L(q.x)}</span>`;
+    if(ok){ n++; const left=Math.max(0,1-(performance.now()-t0)/TL); addPts(2,10+Math.round(left*5),$("#chat")); sfx.good(); } else sfx.bad();
+    const fb=$("#fb"); fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=`<span class="ico">${I(ok?"check":"x")}</span><span><b>${saidFib===null?t("timeUp"):ok?t("correct"):t("wrong")}</b> ${L(q.x)}</span>`;
     $("#nxw").style.display="flex"; $("#nx").focus();
   }
   $("#bT").onclick=()=>answer(false); $("#bF").onclick=()=>answer(true);
-  $("#nx").onclick=()=>{ sfx.click(); k++; if(k<qs.length) ask(); else { if(n===6) S.scores[2]+=10; showLesson(2, fmt(t("r3Done"),{n}), n>=4?"happy":"sad"); } };
+  $("#nx").onclick=()=>{ sfx.click(); k++; if(k<qs.length) ask(); else { if(n===qs.length) S.scores[2]+=15; showLesson(2, fmt(t("r3Done"),{n}), n>=6?"happy":"sad"); } };
   ask();
 }
 
-/* ---------- GAME 4: reinforcement learning ---------- */
+/* ---------- GAME 4: maze design + reinforcement learning (7x7) ---------- */
 function round4(){
-  const N=6, START=0, GOAL=N*N-1, MAXL=8, lava=new Set();
+  const N=7, START=0, GOAL=N*N-1, MAXL=14, lava=new Set();
   const D=[[0,-1],[1,0],[0,1],[-1,0]];
   const id = screen("r4", header("game",3)+`<main class="wrap"><div class="card enter">
     <div class="say">${mascot("happy",56)}<div class="bubble" id="say">${t("r4Place")}</div></div>
-    <div class="r4main"><div class="grid" id="grid" role="grid" aria-label="Maze"></div>
+    <div class="r4main"><div class="grid" id="grid" style="--n:${N}" role="grid" aria-label="Maze"></div>
       <div class="side">
-        <div class="stats"><div class="stat"><b class="num" id="sL">0/${MAXL}</b><span>${t("lava")}</span></div><div class="stat"><b class="num" id="sA">0</b><span>${t("r4Attempt")}</span></div><div class="stat"><b class="num" id="sW">0</b><span>${t("r4Wins")}</span></div></div>
+        <div class="row" style="justify-content:space-between"><span class="small" style="font-weight:700">${t("r4Diff")}</span><span class="diff d0" id="df"></span></div>
+        <div class="stats"><div class="stat"><b class="num" id="sR">0</b><span>${t("r4Route")}</span></div><div class="stat"><b class="num" id="sL">0/${MAXL}</b><span>${t("lava")}</span></div><div class="stat"><b class="num" id="sA">0</b><span>${t("r4Attempt")}</span></div></div>
         <div><p class="small" style="font-weight:700;margin-bottom:6px">${t("r4Chart")}</p><div class="chart" id="chart" aria-hidden="true"></div>
           <div class="legend" style="margin-top:8px"><span><b style="background:var(--success)"></b>${t("legWin")}</span><span><b style="background:#F87171"></b>${t("legLava")}</span><span><b style="background:#CBD5E1"></b>${t("legTime")}</span></div></div>
         <p class="small muted">${t("r4Memory")}</p>
       </div></div>
     <div class="btnrow center" style="margin-top:22px"><button class="btn lg" id="bT">${I("play")}${t("r4Train")}</button></div></div></main>`);
   const Q = Array.from({length:N*N},()=>[0,0,0,0]);
-  let placing=true, ep=0, wins=0, burns=0, trail=new Set();
+  let placing=true, ep=0, wins=0, trail=new Set();
   const grid=$("#grid");
   grid.innerHTML = Array.from({length:N*N},(_,s)=>`<button class="cell" data-s="${s}" aria-label="${s===START?"Start":s===GOAL?"Cookie":"Square "+(s+1)}"></button>`).join("");
   const cells=[...grid.children];
@@ -872,7 +964,18 @@ function round4(){
       c.innerHTML = s===bot ? `<span class="bot">${I(burnt?"x":"bot")}</span>` : isG?I("cookie"):isL?I("flame"):"";
     });
   }
-  const st = () => { $("#sL").textContent=`${lava.size}/${MAXL}`; $("#sA").textContent=ep; $("#sW").textContent=wins; };
+  function dist(){
+    const seen=new Map([[START,0]]), q=[START];
+    while(q.length){ const s=q.shift(); if(s===GOAL) return seen.get(s); const x=s%N,y=Math.floor(s/N);
+      D.forEach(([dx,dy])=>{ const nx=x+dx,ny=y+dy; if(nx<0||ny<0||nx>=N||ny>=N) return; const ns=ny*N+nx; if(!lava.has(ns)&&!seen.has(ns)){ seen.set(ns,seen.get(s)+1); q.push(ns); } }); }
+    return 0;
+  }
+  const level = d => d===0?-1 : d<=12?0 : d<=16?1 : d<=22?2 : 3;
+  const st = () => {
+    const d=dist(), lv=level(d), df=$("#df");
+    $("#sR").textContent=d||"–"; $("#sL").textContent=`${lava.size}/${MAXL}`; $("#sA").textContent=ep;
+    df.className="diff d"+Math.max(0,lv); df.textContent = lv<0 ? t("r4Blocked").split(".")[0] : [t("dEasy"),t("dMed"),t("dHard"),t("dExp")][lv];
+  };
   render(START); st();
   grid.onclick = e => {
     const c=e.target.closest(".cell"); if(!c||!placing) return;
@@ -880,12 +983,6 @@ function round4(){
     if(lava.has(s)) lava.delete(s); else { if(lava.size>=MAXL){ say(t("r4Max"),"wow"); return; } lava.add(s); }
     tone(lava.has(s)?300:500,.07,"triangle",.07); render(START); st();
   };
-  function reachable(){
-    const seen=new Set([START]), q=[START];
-    while(q.length){ const s=q.shift(); if(s===GOAL) return true; const x=s%N,y=Math.floor(s/N);
-      D.forEach(([dx,dy])=>{ const nx=x+dx,ny=y+dy; if(nx<0||ny<0||nx>=N||ny>=N) return; const ns=ny*N+nx; if(!lava.has(ns)&&!seen.has(ns)){ seen.add(ns); q.push(ns); } }); }
-    return false;
-  }
   function env(s,a){
     const x=s%N+D[a][0], y=Math.floor(s/N)+D[a][1];
     if(x<0||y<0||x>=N||y>=N) return {s, r:-1, done:false};
@@ -898,42 +995,43 @@ function round4(){
   const chart=$("#chart");
   async function episode(eps, anim){
     let s=START, steps=0, res="time"; trail=new Set([START]);
-    while(steps<60){
+    while(steps<100){
       const a = Math.random()<eps ? rnd(4) : best(s);
       const r = env(s,a);
-      Q[s][a] += .5*(r.r + (r.done?0:.9*Math.max(...Q[r.s])) - Q[s][a]);
+      Q[s][a] += .5*(r.r + (r.done?0:.95*Math.max(...Q[r.s])) - Q[s][a]);
       s=r.s; steps++;
-      if(anim){ trail.add(s); render(s, r.lava); if(r.lava) sfx.bad(); else if(r.win) sfx.good(); else sfx.blip(); await sleep(r.done?600:55); if(id!==RUN) return null; }
+      if(anim){ trail.add(s); render(s, r.lava); if(r.lava) sfx.bad(); else if(r.win) sfx.good(); else sfx.blip(); await sleep(r.done?550:45); if(id!==RUN) return null; }
       if(r.done){ res=r.win?"win":"lava"; break; }
     }
-    ep++; if(res==="win") wins++; if(res==="lava") burns++;
-    chart.insertAdjacentHTML("beforeend", `<i class="${res}" style="height:${Math.max(4,steps/60*100)}%"></i>`);
+    ep++; if(res==="win") wins++;
+    if(ep<=400) chart.insertAdjacentHTML("beforeend", `<i class="${res}" style="height:${Math.max(4,steps/100*100)}%"></i>`);
     return res;
   }
   async function finalRun(){
     let s=START; trail=new Set([START]); render(s); await sleep(400);
-    for(let i=0;i<30;i++){
+    for(let i=0;i<45;i++){
       const q=Q[s], a=q.indexOf(Math.max(...q)), r=env(s,a); s=r.s; trail.add(s);
-      render(s, r.lava); tone(500+i*30,.05,"triangle",.06); await sleep(240); if(id!==RUN) return null;
+      render(s, r.lava); tone(500+i*20,.05,"triangle",.06); await sleep(190); if(id!==RUN) return null;
       if(r.done) return !!r.win;
     }
     return false;
   }
   $("#bT").onclick = async () => {
-    if(!reachable()){ say(t("r4Blocked"),"sad"); sfx.bad(); grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake"); return; }
+    const d=dist();
+    if(!d){ say(t("r4Blocked"),"sad"); sfx.bad(); grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake"); return; }
     placing=false; $("#bT").parentElement.style.display="none"; sfx.click();
     say(t("r4Watch"),"think");
-    for(let i=0;i<2;i++){ if(await episode(1,true)===null) return; st(); await sleep(300); if(id!==RUN) return; }
+    for(let i=0;i<2;i++){ if(await episode(1,true)===null) return; st(); await sleep(250); if(id!==RUN) return; }
     say(t("r4Fast"),"wow");
-    for(let i=0;i<148;i++){ await episode(Math.max(.05,1-ep/90),false); if(i%2===0){ trail=new Set(); render(null); st(); await sleep(18); if(id!==RUN) return; } }
-    st(); say(t("r4Final"),"normal"); await sleep(700); if(id!==RUN) return;
+    for(let i=0;i<300;i++){ await episode(Math.max(.05,1-ep/180),false); if(i%3===0){ trail=new Set(); render(null); st(); await sleep(14); if(id!==RUN) return; } }
+    st(); say(t("r4Final"),"normal"); await sleep(600); if(id!==RUN) return;
     let ok = await finalRun(); if(ok===null) return;
-    if(!ok){
+    for(let tries=0; !ok && tries<2; tries++){
       say(t("r4More"),"think");
-      for(let i=0;i<120;i++){ await episode(.15,false); if(i%3===0){ trail=new Set(); render(null); st(); await sleep(14); if(id!==RUN) return; } }
+      for(let i=0;i<200;i++){ await episode(.15,false); if(i%4===0){ trail=new Set(); render(null); st(); await sleep(10); if(id!==RUN) return; } }
       st(); ok = await finalRun(); if(ok===null) return;
     }
-    S.scores[3] = 60 + lava.size*5; $("#tot").textContent=total(); floatPts(S.scores[3], grid);
+    S.scores[3] = ok ? Math.min(100, 20+4*d) : Math.min(50, 10+2*d); $("#tot").textContent=total(); floatPts(S.scores[3], grid);
     const line = ok ? t("r4Win") : t("r4Meh");
     say(line, ok?"happy":"sad"); if(ok) sfx.win();
     const b=document.createElement("div"); b.className="btnrow center"; b.style.marginTop="22px"; b.innerHTML=`<button class="btn lg" id="nx">${t("next")}${I("right")}</button>`;
@@ -954,35 +1052,6 @@ window.addEventListener("message", e=>{
     showLesson(4, fmt(t("r5Done"),{n,m}), n/m>=.6?"happy":"sad");
   } else if(d.type==="dash-idle"){ S.name=""; showTitle(); }
 });
-
-/* ---------- CERTIFICATE ---------- */
-function showFinal(){
-  const sc=total(), played=S.done.filter(Boolean).length; let rk=RANKS[0]; RANKS.forEach(r=>{ if(sc>=r[0]) rk=r; });
-  S.lbTs = S.lbTs || Date.now(); lbUpsert({n:S.name, a:S.av, s:sc, d:new Date().toDateString(), ts:S.lbTs});
-  const date=new Date().toLocaleDateString(S.lang==="ms"?"ms-MY":"en-GB",{day:"numeric",month:"long",year:"numeric"});
-  screen("final", header("hub")+`<main class="wrap" style="max-width:900px"><div class="stack enter" style="gap:20px">
-    <div class="cert">
-      <div class="seal">${I("award")}</div>
-      <p class="eyebrow">${t("certTitle")}</p>
-      <p class="muted" style="margin-top:14px">${t("certify")}</p>
-      <div class="who">${esc(S.name)}</div>
-      <p class="muted">${t("certBody")}</p>
-      <span class="rank">${L(rk[1])}</span>
-      <div class="meta"><div><b class="num">${sc}</b><span>${t("total")}</span></div><div><b class="num">${played}/5</b><span>${t("gamesPlayed")}</span></div><div><b>${date}</b><span>${t("date")}</span></div></div>
-      <p class="by">${esc(CONFIG.by)} · ${esc(CONFIG.event)}</p>
-    </div>
-    <p class="center muted row" style="justify-content:center;font-weight:600">${I("camera")}${t("photo")}</p>
-    <div class="below" style="margin-top:0">
-      <div class="card"><h3>${t("recap")}</h3><ul class="clean checks" style="margin-top:8px">${ROUNDS.filter((r,i)=>S.done[i]).map(r=>`<li><span class="ck">${I("check")}</span>${L(r.recap)}</li>`).join("")}</ul></div>
-      ${lbHTML(8, S.lbTs)}
-    </div>
-    <div class="band"><div>${L(CONFIG.cta)}<span>${L(CONFIG.ctaSub)}</span></div>${I("ml")}</div>
-    <div class="btnrow center">${played<5?`<button class="btn lg secondary" id="more">${I("grid")}${t("more")}</button>`:""}<button class="btn lg accent" id="again">${I("refresh")}${t("again")}</button></div>
-  </div></main>`);
-  confetti(); sfx.win();
-  if($("#more")) $("#more").onclick=()=>{ sfx.click(); showHub(); };
-  $("#again").onclick=()=>{ S.name=""; showTitle(); };
-}
 
 /* ---------- idle reset (booth attract mode) ---------- */
 let lastAct=Date.now();
