@@ -31,7 +31,7 @@ These are real AI techniques: Game 1 trains a small Naive Bayes classifier on th
 - **Ordering and points:** pairs are tagged easy, medium or hard. Each run goes from easy to hard, and harder pairs score more.
 - **Run length:** inside the dashboard, it has 6 forks and 3 lives. Opened on its own at `ai-or-real/index.html`, it has 10 forks, its own title screen and its own leaderboard.
 - **Timing settings:** `WAIT_BASE`, `WAIT_MIN`, `START_SPEED`, `MAX_SPEED`, `SLOW_A` and `CRAWL` in `ai-or-real/index.html`.
-- **Pictures:** 12 pairs (24 images, about 3.5 MB) from Wikimedia Commons. The AI images come from Commons' AI-generated categories. The real photos come from Commons "Quality images", which must be genuine photographs.
+- **Pictures:** 26 pairs (52 images, about 7 MB). Each round uses 10 of them (6 in the main game), and the game remembers which pairs this device has already shown, so a replay shows new pictures until all have been used. They come from Wikimedia Commons. The AI images come from Commons' AI-generated categories. The real photos come from Commons "Quality images", which must be genuine photographs.
 - **Photo credits:** licences are listed on the Photo credits screen of the standalone game. Keep that screen: the CC BY / CC BY-SA licences require it.
 - **Adding pairs:** put `name-real.jpg` and `name-ai.jpg` in `ai-or-real/img/`, then add an entry to `PAIRS` with a difficulty (`"d": 1`, `2` or `3`) and a clue in both languages.
 
