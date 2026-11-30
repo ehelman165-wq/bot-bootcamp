@@ -431,6 +431,16 @@ h1,h2{font-weight:700;letter-spacing:0} h3{font-weight:600;letter-spacing:0}
   .trophy{grid-template-columns:auto 1fr}
   .trophy .btn{grid-column:1/-1}
 }
+/* ----- play-on-your-phone QR ----- */
+.qrcard{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:#FFF7D1}
+.qrcard img,.qrbox img{display:block;border-radius:14px;border:3px solid var(--ink);background:#fff;image-rendering:pixelated}
+.qrcard img{width:150px;height:150px}
+.qrcard h3{font-size:1.5rem}
+.qrurl{margin-top:6px;font-weight:800;font-size:.85rem;color:var(--fg-2);word-break:break-all}
+.qrpop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(30,27,75,.45);backdrop-filter:blur(3px)}
+.qrbox{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.qrbox img{width:min(300px,70vw);height:auto;aspect-ratio:1}
+@media (max-width:700px){.qr-only{display:none!important}}
 @media (prefers-reduced-motion:reduce){.world .cloud{animation:none!important}}
 </style>
 </head>
@@ -513,6 +523,9 @@ const TX = {
   game:["Game","Permainan"], min:["min","min"],
   go:["Start game","Mula permainan"], next:["Continue","Teruskan"], pts:["points","mata"],
   learned:["What you just learned","Apa yang anda baru pelajari"],
+  qrT:["Play on your phone","Main di telefon anda"],
+  qrP:["Point your phone camera at the code, then tap the link that pops up.","Halakan kamera telefon pada kod ini, kemudian ketik pautan yang muncul."],
+  qrBtn:["Play on your phone (QR code)","Main di telefon (kod QR)"], close:["Close","Tutup"], qrBig:["Show bigger","Tunjuk lebih besar"],
   mapSub:["Tap a level to play. Earn up to 3 stars in each!","Ketik satu tahap untuk bermain. Kumpul sehingga 3 bintang setiap satu!"],
   playHere:["Play!","Main!"], levelDone:["Level complete!","Tahap selesai!"], newSkill:["New skill unlocked","Kemahiran baharu dibuka"],
   toMap:["Back to map","Kembali ke peta"], replayL:["Play again","Main lagi"], starsT:["stars","bintang"],
@@ -743,6 +756,7 @@ const IC = {
   pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2.5 10h19"/><path d="M9 6.5c0-1 1-1 1-2.2M14 6.5c0-1 1-1 1-2.2"/>',
   snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
   gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/>',
+  qr:'<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 19.5h1.5M19.5 14v1.5"/>',
   cup:'<path d="M6.5 7h11l-1.6 13.5H8.1z"/><path d="M5.5 7h13"/><path d="M12.5 7l1.5-4h2.5"/>'
 };
 const I = (n, cls="i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
@@ -823,6 +837,7 @@ function monster(m, size=120){
 function ctrls(withLang){
   return `${withLang?`<div class="seg" role="group" aria-label="Language"><button data-act="lang" data-v="en" aria-pressed="${S.lang==="en"}">EN</button><button data-act="lang" data-v="ms" aria-pressed="${S.lang==="ms"}">BM</button></div>`:""}
     <button class="ibtn" data-act="mute" aria-label="${S.muted?t("soundOff"):t("sound")}" aria-pressed="${!S.muted}">${I(S.muted?"mute":"vol")}</button>
+    ${withLang?`<button class="ibtn qr-only" data-act="qr" aria-label="${t("qrBtn")}" title="${t("qrBtn")}">${I("qr")}</button>`:""}
     <button class="ibtn hide-sm" data-act="full" aria-label="${t("fullscreen")}">${I("max")}</button>`;
 }
 const brand = () => `<button class="brand" data-act="home" aria-label="${t("home")}"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="22" rx="8" fill="#4F46E5"/><rect x="8" y="11" width="16" height="10" rx="4" fill="#1E1B4B"/><circle cx="12.5" cy="16" r="2" fill="#A5F3FC"/><circle cx="19.5" cy="16" r="2" fill="#A5F3FC"/><path d="M16 6V2.5" stroke="#1E1B4B" stroke-width="2" stroke-linecap="round"/></svg><span class="wm">Bot Bootcamp</span></button>`;
@@ -907,6 +922,8 @@ document.addEventListener("click", e=>{
   else if(a==="hub"){ sfx.click(); showHub(); }
   else if(a==="mute"){ S.muted=!S.muted; b.innerHTML=I(S.muted?"mute":"vol"); b.setAttribute("aria-pressed",String(!S.muted)); b.setAttribute("aria-label",S.muted?t("soundOff"):t("sound")); }
   else if(a==="lang"){ S.lang=b.dataset.v; localStorage.setItem("bb_lang",S.lang); sfx.click(); ({title:showTitle,name:showName,hub:showHub}[S.cur]||showTitle)(); }
+  else if(a==="qr"){ sfx.click(); showQR(); }
+  else if(a==="qrclose"){ if(b.id==="qrpop" && e.target!==b) return; closeQR(); }
   else if(a==="full"){ const d=document.documentElement; if(!document.fullscreenElement) (d.requestFullscreen||d.webkitRequestFullscreen||(()=>{})).call(d); else document.exitFullscreen(); }
   else if(a==="reset"){ if(confirm(t("resetQ"))){ const d=new Date().toDateString(); localStorage.setItem(LBK, JSON.stringify(lbAll().filter(x=>x.d!==d))); showTitle(); } }
 });
@@ -914,6 +931,25 @@ document.addEventListener("click", e=>{
 /* nicknames show on a shared public screen, so filter obvious rude words (EN + BM) */
 const BAD=/(fuck|fuk|fck|shit|bitch|bastard|asshole|cunt|nigg|porn|pussy|babi|bangang|bangsat|celaka|pukimak|puki|kimak|lancau|pantat|butoh|haramjadah|sundal|keparat|bodoh)/i;
 const cleanName = v => BAD.test(v.replace(/[^a-z]/gi,"")) ? "" : v;
+
+/* ---------------- "play on your phone" QR pop-up ---------------- */
+const PLAY_URL="https://ehelman165-wq.github.io/bot-bootcamp/";
+let qrLast=null;
+function showQR(){
+  if($("#qrpop")) return;
+  qrLast=document.activeElement;
+  document.body.insertAdjacentHTML("beforeend", `<div class="qrpop" id="qrpop" role="dialog" aria-modal="true" aria-labelledby="qrh" data-act="qrclose">
+    <div class="card qrbox enter">
+      <h2 id="qrh">${t("qrT")}</h2>
+      <img src="qr-play.png" alt="QR code: ${PLAY_URL}" width="300" height="300">
+      <p class="muted">${t("qrP")}</p>
+      <p class="qrurl">${PLAY_URL.replace("https://","")}</p>
+      <button class="btn lg accent" data-act="qrclose" id="qrx">${I("x")}${t("close")}</button>
+    </div></div>`);
+  $("#qrx").focus();
+}
+function closeQR(){ const el=$("#qrpop"); if(el){ el.remove(); if(qrLast&&qrLast.focus) qrLast.focus(); } }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeQR(); });
 
 /* ---------------- screens ---------------- */
 function showTitle(){
@@ -928,6 +964,7 @@ function showTitle(){
       <div class="facts" style="justify-content:center"><span class="fact">${I("grid")}${t("fGames")}</span><span class="fact">${I("clock")}${t("fTime")}</span><span class="fact">${I("users")}${t("fAge")}</span></div>
     </section>
     <section class="below">
+      <div class="card qrcard qr-only"><img src="qr-play.png" alt="QR code: ${PLAY_URL}" width="150" height="150"><div><h3>${t("qrT")}</h3><p class="muted" style="margin-top:6px">${t("qrP")}</p><p class="qrurl">${PLAY_URL.replace("https://","")}</p></div><button class="btn accent" data-act="qr">${I("qr")}${t("qrBig")}</button></div>
       <div class="card"><h3>${t("inside")}</h3>
         <ul class="clean games-mini" style="margin-top:14px">${ROUNDS.map(r=>`<li><span class="gtag" style="${tint(r)}">${I(r.icon)}</span><span>${L(r.title)}<span class="muted small"> · ${L(r.tag)}</span></span></li>`).join("")}</ul>
       </div>
